@@ -5,8 +5,8 @@
 
 import React, { useState } from 'react';
 import { PageId } from '../types';
-import { SHOW_KEM_PRO } from '../config';
-import { Heart, Sparkles, Instagram, Linkedin, Mail, ShieldAlert, Share2, Check, BookOpen } from 'lucide-react';
+import { SHOW_KEM_PRO, WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
+import { Heart, Sparkles, Instagram, Linkedin, Mail, ShieldAlert, Share2, Check, BookOpen, MessageCircle } from 'lucide-react';
 
 interface FooterProps {
   setCurrentPage: (page: PageId) => void;
@@ -155,6 +155,16 @@ Visítanos en: https://kemnutritionacademy.com/`;
               </li>
               <li>
                 <button 
+                  onClick={() => handleNavClick('kem-pediatric')}
+                  className="flex items-center gap-1.5 hover:text-[#5DA88C] transition-colors cursor-pointer text-stone-400 text-left"
+                  id="footer-shortcut-pediatric"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#5DA88C]" />
+                  KEM Pediatric
+                </button>
+              </li>
+              <li>
+                <button 
                   onClick={() => handleNavClick('kem-pro')}
                   className="flex items-center gap-1.5 hover:text-[#8C6CE6] transition-colors cursor-pointer text-stone-400 text-left"
                   id="footer-shortcut-pro"
@@ -211,6 +221,20 @@ Visítanos en: https://kemnutritionacademy.com/`;
                   LinkedIn
                 </a>
               </li>
+              {WHATSAPP_NUMBER.trim().length > 0 && (
+                <li className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-[#6FA987]" />
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER.trim()}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline hover:text-white transition-colors"
+                    id="footer-whatsapp-link"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

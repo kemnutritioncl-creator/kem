@@ -6,6 +6,8 @@
 import React, { useState, useEffect } from 'react';
 import { PageId, CheckoutUrls } from '../types';
 import { momModules, momFaqs, OPINIONES_KEM_MOM } from '../data';
+import ConsultationOptions from './ConsultationOptions';
+import ChristmasGiftSection from './ChristmasGiftSection';
 import { 
   Heart, 
   ArrowRight, 
@@ -104,7 +106,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-carbon-title font-semibold tracking-tight">
-                Vive tu embarazo con <span className="text-naranja font-bold">confianza</span>, no con dudas
+                Acompaña tu embarazo con <span className="text-naranja font-bold">información clara</span>, no con dudas
               </h1>
 
               <p className="text-base sm:text-lg text-[#514F5C] leading-relaxed max-w-3xl">
@@ -162,7 +164,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             </h2>
 
             <p className="text-sm sm:text-base text-stone-600 font-light leading-relaxed">
-              Este programa está pensado para mujeres que buscan embarazarse, gestantes y mamás, y también para quien las acompaña en este proceso, que desean transitar la preconcepción, fertilidad, embarazo activo, posparto o lactancia libre de agobios.
+              Este programa está pensado para mujeres que buscan embarazarse, gestantes y mamás, y también para quien las acompaña en este proceso, que desean transitar la preconcepción, fertilidad, embarazo activo, posparto o lactancia con información clara y ordenada.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -203,7 +205,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
               <span className="text-xl font-serif text-[#6FA987] font-extrabold block mb-2">02</span>
               <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Síntomas sin respuesta</h4>
-              <p className="text-xs text-stone-500 leading-relaxed font-light">Náuseas constantes, reflujo insoportable, acidez y un estreñimiento molesto que te hace sentir pesada y nadie te enseña a aliviar de verdad.</p>
+              <p className="text-xs text-stone-500 leading-relaxed font-light">Náuseas constantes, reflujo insoportable, acidez y un estreñimiento molesto que te hace sentir pesada y nadie te explica cómo aliviar.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
               <span className="text-xl font-serif text-violeta font-extrabold block mb-2">03</span>
@@ -220,12 +222,12 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
           <div className="w-12 h-12 rounded-full bg-verde/10 text-verde flex items-center justify-center mx-auto">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <p className="text-stone-400 font-mono text-xs uppercase tracking-widest font-bold">Nuestra promesa</p>
+          <p className="text-stone-400 font-mono text-xs uppercase tracking-widest font-bold">Nuestro enfoque</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
-            La transformación KEM Mom
+            Qué ofrece KEM Mom
           </h2>
           <blockquote className="text-xl sm:text-2xl font-serif italic text-stone-700 max-w-3xl mx-auto leading-relaxed">
-            "Al terminar este programa vas a sentirte más segura y confiada para decidir sobre tu alimentación y la de tu bebé, con claridad, paz mental y completamente libre de juicios."
+            "Este programa reúne información clínica ordenada por etapa para entregarte herramientas prácticas al decidir sobre tu alimentación y la de tu bebé."
           </blockquote>
         </div>
       </section>
@@ -245,7 +247,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
               <div className="w-10 h-10 rounded-lg bg-naranja/10 text-naranja flex items-center justify-center"><Play className="w-5 h-5" /></div>
               <h4 className="font-serif font-bold text-base text-carbon-title">Presentaciones y videos resumen</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Cada módulo incluye presentaciones y videos resumen, para revisar a tu propio ritmo sin abrumarte del cansancio diario.</p>
+              <p className="text-xs text-stone-500 leading-relaxed">Cada sección incluye presentaciones y videos resumen, para revisar a tu propio ritmo sin abrumarte del cansancio diario.</p>
             </div>
 
             <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
@@ -376,7 +378,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   </div>
                   <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
                     <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">aliviarlos de forma natural y sin culpa.</span>
+                    <span className="text-xs text-stone-700 leading-relaxed">abordarlos con estrategias prácticas de alimentación.</span>
                   </div>
                 </div>
               </div>
@@ -389,7 +391,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
               </div>
               <div className="space-y-3">
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
-                  Enfrenta la diabetes gestacional sin miedo
+                  Aborda la diabetes gestacional con información clara
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
@@ -539,7 +541,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             {[
               {
                 src: '/aula/aula-inicio.webp',
-                alt: 'Captura del inicio del espacio privado KEM Mom con el porcentaje de avance y el acceso a los módulos del programa',
+                alt: 'Captura del inicio del espacio privado KEM Mom con el porcentaje de avance y el acceso al material por sección del programa',
                 caption: 'Tu avance y por dónde seguir'
               },
               {
@@ -581,6 +583,8 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         </div>
       </section>
 
+      <ChristmasGiftSection variant="mom" />
+
       {/* 7. Planes y Precios */}
       <section className="py-12 sm:py-20 bg-[#FBF9F6]" id="planes-precios">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -617,7 +621,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <ul className="space-y-3 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Acceso por 12 meses a los 8 módulos, con presentaciones y videos resumen.</span>
+                    <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
@@ -672,7 +676,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <ul className="space-y-3 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
-                    <span>Acceso por 12 meses a los 8 módulos, con presentaciones y videos resumen.</span>
+                    <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
@@ -720,14 +724,9 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   </p>
                 </div>
 
-                <div className="space-y-2 bg-stone-50 p-4 rounded-xl border border-stone-100">
-                  <div className="flex flex-col items-center justify-center text-center gap-1">
-                    <div className="flex items-baseline justify-center gap-1.5">
-                      <span className="text-xs font-bold text-stone-400 font-sans">CLP</span>
-                      <span className="text-3xl font-serif font-extrabold text-[#2D3142] tracking-tight whitespace-nowrap">${priceConsulta}</span>
-                    </div>
-                    <span className="text-xs text-stone-500 font-medium">Por sesión</span>
-                  </div>
+                <div className="space-y-3">
+                  <ConsultationOptions compact accent="default" showOnlineAgenda={false} />
+
                   <div className="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 flex items-start gap-1.5 leading-snug text-left">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                     <span><strong>Beneficiarias Fonasa:</strong> $30.000, enviando el certificado de afiliación vigente antes de pagar.</span>
@@ -752,7 +751,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   </li>
                   <li className="flex items-start gap-2 text-stone-400">
                     <X className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>No incluye acceso a los 8 módulos de KEM Mom.</span>
+                    <span>No incluye acceso al material de las 8 secciones de KEM Mom.</span>
                   </li>
                 </ul>
               </div>
@@ -765,7 +764,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   className="block text-center w-full py-3.5 px-4 rounded-full bg-[#2D3142] hover:bg-[#1E212D] text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-sm hover:shadow-md cursor-pointer"
                   id="mom-checkout-consulta"
                 >
-                  Agenda tu consulta online aquí
+                  AGENDA AQUÍ
                 </a>
               </div>
 
@@ -936,9 +935,9 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       <section className="py-12 sm:py-20 bg-gradient-to-tr from-[#2D3142] to-stone-900 text-white text-center relative overflow-hidden">
         <div className="absolute top-1/2 left-1/4 w-80 h-80 bg-naranja/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Inicia hoy tu embarazo sin preocupaciones</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Conoce los planes de KEM Mom</h2>
           <p className="text-sm text-stone-300 max-w-xl mx-auto font-light">
-            Empieza hoy tu embarazo con más claridad y tranquilidad.
+            Revisa los contenidos por sección, guías y modalidades de acompañamiento disponibles.
           </p>
           <div className="pt-2">
             <a

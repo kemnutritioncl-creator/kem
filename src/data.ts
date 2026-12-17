@@ -3,8 +3,61 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CourseModule, Testimonial, FaqItem, OpinionKemMom } from './types';
+import { CourseModule, Testimonial, FaqItem, OpinionKemMom, KemLine } from './types';
 import { SHOW_KEM_PRO } from './config';
+
+export const KEM_LINES: KemLine[] = [
+  {
+    id: 'kem-mom',
+    nombre: 'KEM Mom',
+    color: 'naranja',
+    texto: 'Acompañamiento nutricional desde la preconcepción hasta la lactancia, ordenado por etapa y basado en las guías del MINSAL.',
+    imagen: '/img/kem-mom.webp',
+    imagenAlt: 'Mujer gestante en una cocina luminosa armando un plato saludable con verduras, legumbres y fruta',
+    pagina: 'kem-mom',
+    textoBotonPagina: 'IR A KEM MOM',
+    muestraAgenda: true,
+  },
+  {
+    id: 'kem-pediatric',
+    nombre: 'KEM Pediatric',
+    color: 'teal',
+    texto: 'Atención nutricional para niñas y niños, con foco en selectividad alimentaria y alimentación infantil. Recibo derivaciones de otros profesionales.',
+    imagen: '/img/kem-pediatric.webp',
+    imagenAlt: 'Niña de unos cuatro años comiendo alimentos variados en la mesa familiar junto a un adulto',
+    pagina: 'kem-pediatric',
+    textoBotonPagina: 'IR A KEM PEDIATRIC',
+    muestraAgenda: true,
+  },
+  {
+    id: 'kem-adult',
+    nombre: 'KEM Adult',
+    color: 'carbon',
+    texto: 'Nutrición clínica para personas adultas, con atención por derivación profesional.',
+    imagen: '/img/kem-adult.webp',
+    imagenAlt: 'Persona adulta de unos cincuenta años preparando una comida saludable con verduras y legumbres en la cocina de su casa',
+    muestraAgenda: true,
+    etiqueta: 'Próximamente más contenido',
+  },
+  SHOW_KEM_PRO
+    ? {
+        id: 'kem-pro',
+        nombre: 'KEM Pro',
+        color: 'violeta',
+        texto: 'Programa clínico en nutrición materna para nutricionistas titulados.',
+        pagina: 'kem-pro',
+        textoBotonPagina: 'IR A KEM PRO',
+        muestraAgenda: false,
+      }
+    : {
+        id: 'kem-pro',
+        nombre: 'Próximamente',
+        color: 'violeta',
+        texto: 'Próximamente, nuevas líneas de KEM Nutrition',
+        muestraAgenda: false,
+        neutra: true,
+      },
+];
 
 export const universities = [
   { 
@@ -182,14 +235,14 @@ export const OPINIONES_KEM_MOM: OpinionKemMom[] = [];
 
 export const generalFaqs: FaqItem[] = [
   {
-    question: "¿Qué es KEM Nutrition Academy?",
+    question: "¿Qué es KEM Nutrition?",
     answer: SHOW_KEM_PRO
-      ? "Es un espacio de acompañamiento nutricional dirigido por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. A través de KEM Mom acompañamos a gestantes y mamás para que vivan su proceso con tranquilidad. Próximamente, KEM Pro estará disponible para nutricionistas titulados."
-      : "Es un espacio de acompañamiento nutricional dirigido por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. A través de KEM Mom acompañamos a gestantes y mamás para que vivan su proceso con tranquilidad."
+      ? "Es una consulta y academia de nutrición clínica dirigida por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. Reúne atención clínica y programas por etapas de la vida: KEM Mom, KEM Pediatric, KEM Adult y, próximamente, KEM Pro."
+      : "Es una consulta y academia de nutrición clínica dirigida por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. Reúne atención clínica y acompañamiento por etapas de la vida: KEM Mom, KEM Pediatric y KEM Adult."
   },
   {
-    question: "¿Los programas son en vivo o grabados?",
-    answer: "Los planes Esenciales son grabados (asíncronos), para que avances a tu ritmo desde cualquier dispositivo. Los planes de Acompañamiento incluyen además 3 sesiones individuales con Katherinne y soporte por correo durante 3 meses."
+    question: "¿Cómo puedo agendar una consulta?",
+    answer: "Puedes agendar directamente desde el botón AGENDA AQUÍ, donde verás los horarios disponibles en Calendly."
   },
   {
     question: "¿Qué métodos de pago están disponibles?",
@@ -199,16 +252,20 @@ export const generalFaqs: FaqItem[] = [
 
 export const momFaqs: FaqItem[] = [
   {
+    question: "¿El programa es en vivo o grabado?",
+    answer: "El Plan Esencial es grabado (asíncrono), para que avances a tu ritmo desde cualquier dispositivo. El Plan Completo + Acompañamiento incluye además 3 sesiones individuales con Katherinne y soporte por correo durante 3 meses."
+  },
+  {
     question: "Ya hay mucha información gratis en internet, ¿por qué pagar por un programa?",
     answer: "En internet abunda la sobreinformación y los consejos contradictorios que generan confusión y dudas. Este programa condensa evidencia científica actualizada, seleccionada por una nutricionista clínica, dándote respuestas claras y prácticas adaptadas a tu vida real, sin mitos ni restricciones innecesarias."
   },
   {
     question: "Tengo muy poco tiempo y energía durante el embarazo, ¿cómo lo haré?",
-    answer: "Cada módulo tiene presentaciones y videos resumen directos al grano, para que avances a tu ritmo. Además, tienes checklists y resúmenes que puedes consultar en un minuto para resolver dudas inmediatas sobre porciones, suplementos o síntomas."
+    answer: "Cada sección tiene presentaciones y videos resumen directos al grano, para que avances a tu ritmo. Además, tienes checklists y resúmenes que puedes consultar en un minuto para resolver dudas inmediatas sobre porciones, suplementos o síntomas."
   },
   {
     question: "No sé si este programa se adapta a mi caso específico (diabetes gestacional, hipotiroidismo, etc.)",
-    answer: "Contamos con módulos exclusivos dedicados a patologías comunes de la gestación como diabetes gestacional, reflujo, resistencia a la insulina y estreñimiento. Si deseas un análisis individual, el Plan de Acompañamiento incluye una sesión clínica individual al mes con Katherinne, durante 3 meses."
+    answer: "Contamos con contenidos exclusivos dedicados a patologías comunes de la gestación como diabetes gestacional, reflujo, resistencia a la insulina y estreñimiento. Si deseas un análisis individual, el Plan de Acompañamiento incluye una sesión clínica individual al mes con Katherinne, durante 3 meses."
   },
   {
     question: "El precio representa una inversión importante, ¿vale la pena?",

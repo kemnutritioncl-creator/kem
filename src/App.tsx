@@ -10,11 +10,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { PageId } from './types';
-import { PRICES, CHECKOUT_URLS, SHOW_KEM_PRO } from './config';
+import { PRICES, CHECKOUT_URLS, SHOW_KEM_PRO, WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from './config';
+import { MessageCircle } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomeView from './components/HomeView';
 import MomView from './components/MomView';
+import PediatricView from './components/PediatricView';
 import ProView from './components/ProView';
 import TermsView from './components/TermsView';
 import PrivacyView from './components/PrivacyView';
@@ -60,6 +62,7 @@ export default function App() {
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash === 'kem-mom') setCurrentPage('kem-mom');
+      else if (hash === 'kem-pediatric') setCurrentPage('kem-pediatric');
       else if (hash === 'kem-pro') setCurrentPage('kem-pro');
       else if (hash === 'terminos') setCurrentPage('terminos');
       else if (hash === 'privacidad') setCurrentPage('privacidad');
@@ -71,6 +74,7 @@ export default function App() {
     // Initial check on load
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash === 'kem-mom') setCurrentPage('kem-mom');
+    else if (initialHash === 'kem-pediatric') setCurrentPage('kem-pediatric');
     else if (initialHash === 'kem-pro') setCurrentPage('kem-pro');
     else if (initialHash === 'terminos') setCurrentPage('terminos');
     else if (initialHash === 'privacidad') setCurrentPage('privacidad');
@@ -80,16 +84,18 @@ export default function App() {
 
   // Sync dynamic SEO metadata and document title for Google Search & social cards
   useEffect(() => {
-    let title = "KEM Nutrition Academy | Nutrición en la maternidad y consulta clínica";
-    let desc = SHOW_KEM_PRO
-      ? "Acompañamiento nutricional en embarazo, posparto y lactancia por Katherinne Elgueta Mora, nutricionista clínica. Consulta 1:1, programa KEM Mom, KEM Pro (próximamente) y guía gratuita."
-      : "Acompañamiento nutricional en embarazo, posparto y lactancia por Katherinne Elgueta Mora, nutricionista clínica. Consulta 1:1, programa KEM Mom y guía gratuita.";
+    let title = "KEM Nutrition | Nutrición clínica por etapas de la vida";
+    let desc = "Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica (INTA, Universidad de Chile).";
     let canonicalUrl = "https://kemnutritionacademy.com/";
 
     if (currentPage === 'kem-mom') {
       title = "KEM Mom | Nutrición y acompañamiento en embarazo y maternidad";
       desc = "Programas y consulta de nutrición personalizada para embarazo, preconcepción y posparto con Katherinne Elgueta Mora en KEM Nutrition Academy.";
       canonicalUrl = "https://kemnutritionacademy.com/#kem-mom";
+    } else if (currentPage === 'kem-pediatric') {
+      title = "KEM Pediatric | Nutrición infantil con base clínica y mirada familiar";
+      desc = "Atención nutricional presencial y online para niñas y niños en selectividad alimentaria, alimentación complementaria, crecimiento y derivaciones profesionales.";
+      canonicalUrl = "https://kemnutritionacademy.com/#kem-pediatric";
     } else if (currentPage === 'kem-pro') {
       if (SHOW_KEM_PRO) {
         title = "KEM Pro | Próximamente, programa clínico para nutricionistas";
@@ -163,6 +169,9 @@ export default function App() {
             setCurrentPage={handlePageChange}
           />
         )}
+        {currentPage === 'kem-pediatric' && (
+          <PediatricView />
+        )}
         {currentPage === 'kem-pro' && (
           <ProView 
             urls={CHECKOUT_URLS} 
@@ -185,6 +194,20 @@ export default function App() {
         setCurrentPage={handlePageChange} 
         onScrollToTeacher={handleScrollToTeacher}
       />
+
+      {WHATSAPP_NUMBER.trim().length > 0 && (
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER.trim()}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title="WhatsApp"
+          id="floating-whatsapp-btn"
+          className="fixed bottom-5 right-5 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white shadow-lg hover:shadow-xl transition-all flex items-center justify-center hover:scale-105 active:scale-95"
+        >
+          <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" />
+        </a>
+      )}
 
     </div>
   );

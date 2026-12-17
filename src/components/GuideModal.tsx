@@ -212,7 +212,7 @@ https://kemnutritionacademy.com/`;
                 </div>
 
                 <div className="text-xs text-stone-500 pt-2">
-                  Por <strong>Katherinne Elgueta Mora</strong>, nutricionista especialista en nutrición materno infantil. <br/>
+                  Por <strong>Katherinne Elgueta Mora</strong>, nutricionista, magíster en Alimentación y Nutrición con mención en Nutrición Clínica Pediátrica. <br/>
                   <span className="text-stone-400">Edición 2026. Basada en Guía Perinatal MINSAL y revisiones sistemáticas vigentes.</span>
                 </div>
               </div>

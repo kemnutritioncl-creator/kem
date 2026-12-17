@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { PageId } from '../types';
-import { CALENDLY_URL, SHOW_KEM_PRO } from '../config';
+import { CALENDLY_URL } from '../config';
 import { Menu, X, Heart, Sparkles, Calendar } from 'lucide-react';
 
 interface NavbarProps {
@@ -98,43 +98,34 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               )}
             </button>
             <button
-              onClick={() => handleNavClick('kem-pro')}
+              onClick={() => handleNavClick('kem-pediatric')}
               className={`font-sans text-sm font-medium tracking-wide transition-colors relative py-2 cursor-pointer ${
-                currentPage === 'kem-pro' ? 'text-violeta font-semibold' : 'text-carbon-body hover:text-violeta'
+                currentPage === 'kem-pediatric' ? 'text-[#5DA88C] font-semibold' : 'text-carbon-body hover:text-[#5DA88C]'
               }`}
-              id="nav-link-pro"
+              id="nav-link-pediatric"
             >
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 inline text-violeta" />
-                {SHOW_KEM_PRO ? 'KEM Pro' : 'Próximamente'}
+                <Sparkles className="w-3.5 h-3.5 inline text-[#5DA88C]" />
+                KEM Pediatric
               </span>
-              {currentPage === 'kem-pro' && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-violeta rounded-full" />
+              {currentPage === 'kem-pediatric' && (
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#5DA88C] rounded-full" />
               )}
-            </button>
-            <button
-              onClick={handleTeacherClick}
-              className="font-sans text-sm font-medium tracking-wide text-carbon-body hover:text-carbon-title cursor-pointer py-2"
-              id="nav-link-teacher"
-            >
-              Sobre Katherinne
             </button>
           </div>
 
           {/* Contact CTA */}
           <div className="hidden md:flex items-center gap-3">
-            {currentPage !== 'kem-pro' && (
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
-                id="nav-agenda-btn"
-              >
-                <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Agenda aquí</span>
-              </a>
-            )}
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
+              id="nav-agenda-btn"
+            >
+              <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+              <span>AGENDA AQUÍ</span>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -170,40 +161,31 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
             }`}
             id="mobile-nav-mom"
           >
-            KEM Mom (para gestantes y familias)
+            KEM Mom
           </button>
           <button
-            onClick={() => handleNavClick('kem-pro')}
+            onClick={() => handleNavClick('kem-pediatric')}
             className={`w-full text-left px-4 py-3 rounded-xl font-sans text-base font-medium transition-colors ${
-              currentPage === 'kem-pro' ? 'bg-violeta/10 text-violeta font-semibold' : 'text-carbon-body hover:bg-stone-50'
+              currentPage === 'kem-pediatric' ? 'bg-[#5DA88C]/15 text-[#4B8E74] font-semibold' : 'text-carbon-body hover:bg-stone-50'
             }`}
-            id="mobile-nav-pro"
+            id="mobile-nav-pediatric"
           >
-            {SHOW_KEM_PRO ? 'KEM Pro (para profesionales)' : 'Próximamente'}
-          </button>
-          <button
-            onClick={handleTeacherClick}
-            className="w-full text-left px-4 py-3 rounded-xl font-sans text-base font-medium text-carbon-body hover:bg-stone-50 transition-colors"
-            id="mobile-nav-teacher"
-          >
-            Sobre Katherinne
+            KEM Pediatric
           </button>
 
-          {currentPage !== 'kem-pro' && (
-            <div className="pt-4 border-t border-stone-100 flex flex-col gap-2.5 px-4">
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="w-full text-center py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
-                id="mobile-nav-agenda"
-              >
-                <Calendar className="w-4 h-4 text-emerald-600" />
-                <span>Agenda tu consulta aquí</span>
-              </a>
-            </div>
-          )}
+          <div className="pt-4 border-t border-stone-100 flex flex-col gap-2.5 px-4">
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="w-full text-center py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
+              id="mobile-nav-agenda"
+            >
+              <Calendar className="w-4 h-4 text-emerald-600" />
+              <span>AGENDA AQUÍ</span>
+            </a>
+          </div>
         </div>
       )}
     </nav>

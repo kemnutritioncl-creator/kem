@@ -3,7 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type PageId = 'home' | 'kem-mom' | 'kem-pro' | 'terminos' | 'privacidad';
+export type PageId = 'home' | 'kem-mom' | 'kem-pediatric' | 'kem-pro' | 'terminos' | 'privacidad';
+
+export type KemLineColor = 'naranja' | 'teal' | 'carbon' | 'violeta';
+
+export interface KemLine {
+  id: string;
+  nombre: string;
+  color: KemLineColor;
+  texto: string;
+  imagen?: string;
+  imagenAlt?: string;
+  pagina?: PageId;
+  textoBotonPagina?: string;
+  muestraAgenda: boolean;
+  etiqueta?: string;
+  neutra?: boolean;
+}
 
 export interface CheckoutUrls {
   momEsencial: string;
