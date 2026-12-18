@@ -97,11 +97,11 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
       return (
         <div
           key={line.id}
-          className="h-full bg-stone-50/70 rounded-[32px] border border-stone-200/70 p-6 lg:p-10 shadow-sm relative overflow-hidden flex flex-col justify-between"
+          className="md:col-span-2 min-h-[120px] bg-stone-50/70 rounded-[32px] border border-stone-200/60 py-6 px-6 lg:px-10 shadow-lg relative overflow-hidden flex flex-col items-center justify-center text-center"
           id={`line-card-${line.id}`}
         >
           <div className="absolute right-0 top-0 w-56 h-56 bg-violeta/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="space-y-4 relative z-10">
+          <div className="space-y-3 relative z-10 flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-200/60 border border-stone-300/60 text-stone-600">
               <Sparkles className="w-3.5 h-3.5" />
               <span className="text-xs font-bold uppercase tracking-wider">Próximamente</span>

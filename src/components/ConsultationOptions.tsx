@@ -17,12 +17,14 @@ import { Video, MapPin, Calendar, ExternalLink } from 'lucide-react';
 
 interface ConsultationOptionsProps {
   compact?: boolean;
+  stacked?: boolean;
   accent?: 'default' | 'teal' | 'naranja';
   showOnlineAgenda?: boolean;
 }
 
 export default function ConsultationOptions({
   compact = false,
+  stacked = false,
   accent = 'default',
   showOnlineAgenda = true,
 }: ConsultationOptionsProps) {
@@ -45,19 +47,22 @@ export default function ConsultationOptions({
   const hasPresencialCalendly = CALENDLY_PRESENCIAL_URL.trim().length > 0;
   const hasDireccion = LUGAR_PRESENCIAL.direccion.trim().length > 0;
 
+  const gridClass = stacked
+    ? 'grid grid-cols-1 gap-3 text-left items-stretch'
+    : compact
+      ? 'grid grid-cols-1 lg:grid-cols-2 gap-3 text-left items-stretch'
+      : 'grid grid-cols-1 md:grid-cols-2 gap-6 text-left items-stretch';
+
+  const baseActionBtnClass =
+    'w-full min-h-[48px] py-2.5 px-3 rounded-xl font-bold text-[14px] leading-snug text-center uppercase tracking-[0.02em] transition-colors flex items-center justify-center gap-1.5 whitespace-normal break-words';
+
   return (
-    <div
-      className={
-        compact
-          ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 text-left items-stretch'
-          : 'grid grid-cols-1 md:grid-cols-2 gap-6 text-left items-stretch'
-      }
-    >
+    <div className={gridClass}>
       {/* a) Consulta online */}
       <div
         className={
           compact
-            ? 'h-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 flex flex-col justify-between gap-3'
+            ? 'h-full p-3 rounded-2xl bg-stone-50 border border-stone-200/80 flex flex-col justify-between gap-3'
             : 'h-full p-6 sm:p-8 rounded-2xl bg-[#FBF9F6] border border-stone-200/70 flex flex-col justify-between gap-5 shadow-xs'
         }
       >
@@ -85,15 +90,13 @@ export default function ConsultationOptions({
           </div>
         </div>
 
-        <div className="space-y-2 pt-1">
+        <div className="flex flex-col gap-2 pt-1">
           {hasOnlinePay ? (
             <a
               href={CONSULTA_ONLINE_PAGO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full text-center rounded-full font-bold uppercase tracking-wider transition-all inline-flex items-center justify-center ${
-                compact ? 'min-h-[42px] py-2 px-3 text-[10px] leading-tight' : 'h-11 px-4 text-xs'
-              } ${accentBtnClass}`}
+              className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
               PAGAR CONSULTA ONLINE
             </a>
@@ -102,9 +105,7 @@ export default function ConsultationOptions({
               type="button"
               disabled
               aria-disabled="true"
-              className={`w-full text-center rounded-full font-semibold bg-stone-200 text-stone-500 cursor-not-allowed ${
-                compact ? 'py-2.5 px-3 text-[11px] leading-tight' : 'h-11 px-4 text-xs'
-              }`}
+              className="w-full min-h-[48px] py-2.5 px-3 rounded-xl font-semibold text-[14px] leading-snug text-center bg-stone-200 text-stone-500 cursor-not-allowed flex items-center justify-center"
             >
               Disponible pronto
             </button>
@@ -115,11 +116,9 @@ export default function ConsultationOptions({
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full text-center rounded-full font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all inline-flex items-center justify-center gap-1.5 ${
-                compact ? 'py-2 px-3 text-[10px]' : 'h-11 px-4 text-xs'
-              }`}
+              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
-              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              <Calendar className="w-4 h-4 shrink-0" />
               <span>AGENDA AQUÍ</span>
             </a>
           )}
@@ -130,7 +129,7 @@ export default function ConsultationOptions({
       <div
         className={
           compact
-            ? 'h-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 flex flex-col justify-between gap-3'
+            ? 'h-full p-3 rounded-2xl bg-stone-50 border border-stone-200/80 flex flex-col justify-between gap-3'
             : 'h-full p-6 sm:p-8 rounded-2xl bg-[#FBF9F6] border border-stone-200/70 flex flex-col justify-between gap-5 shadow-xs'
         }
       >
@@ -180,15 +179,13 @@ export default function ConsultationOptions({
           </div>
         </div>
 
-        <div className="space-y-2 pt-1">
+        <div className="flex flex-col gap-2 pt-1">
           {hasPresencialPay ? (
             <a
               href={CONSULTA_PRESENCIAL_PAGO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full text-center rounded-full font-bold uppercase tracking-wider transition-all inline-flex items-center justify-center ${
-                compact ? 'min-h-[42px] py-2 px-3 text-[10px] leading-tight' : 'h-11 px-4 text-xs'
-              } ${accentBtnClass}`}
+              className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
               PAGAR CONSULTA PRESENCIAL
             </a>
@@ -197,9 +194,7 @@ export default function ConsultationOptions({
               type="button"
               disabled
               aria-disabled="true"
-              className={`w-full text-center rounded-full font-semibold bg-stone-200 text-stone-500 cursor-not-allowed ${
-                compact ? 'py-2.5 px-3 text-[11px] leading-tight' : 'h-11 px-4 text-xs'
-              }`}
+              className="w-full min-h-[48px] py-2.5 px-3 rounded-xl font-semibold text-[14px] leading-snug text-center bg-stone-200 text-stone-500 cursor-not-allowed flex items-center justify-center"
             >
               Disponible pronto
             </button>
@@ -210,11 +205,9 @@ export default function ConsultationOptions({
               href={CALENDLY_PRESENCIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full text-center rounded-full font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all inline-flex items-center justify-center gap-1.5 ${
-                compact ? 'py-2 px-3 text-[10px]' : 'h-11 px-4 text-xs'
-              }`}
+              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
-              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              <Calendar className="w-4 h-4 shrink-0" />
               <span>AGENDAR PRESENCIAL</span>
             </a>
           )}

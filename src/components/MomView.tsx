@@ -586,21 +586,21 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       <ChristmasGiftSection variant="mom" />
 
       {/* 7. Planes y Precios */}
-      <section className="py-12 sm:py-20 bg-[#FBF9F6]" id="planes-precios">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-10 sm:py-12 bg-[#FBF9F6]" id="planes-precios">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
-          <div className="text-center space-y-3">
+          <div className="text-center space-y-2">
             <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">Precios transparentes</span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Elige el nivel de acompañamiento</h2>
             <p className="text-sm text-stone-500 max-w-md mx-auto font-light">Valores en pesos chilenos (CLP). Pago seguro vía Flow.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-start">
             
             {/* Card 1: Plan Esencial */}
-            <div className="bg-white rounded-3xl border border-stone-200/70 p-8 flex flex-col justify-between shadow-xs hover:border-naranja/40 hover:shadow-md transition-all text-left">
+            <div className="bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-naranja/40 hover:shadow-md transition-all text-left">
               
-              <div className="space-y-6 text-left">
+              <div className="space-y-4 text-left">
                 <div>
                   <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold uppercase tracking-wider inline-block">
                     Plan Esencial (asíncrono)
@@ -609,7 +609,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <p className="text-xs text-stone-500 mt-1 text-left">Avanza a tu ritmo.</p>
                 </div>
 
-                <div className="bg-stone-50 p-4 rounded-xl border border-stone-100 flex flex-col items-center justify-center text-center gap-1">
+                <div className="bg-stone-50 p-3 rounded-xl border border-stone-100 flex flex-col items-center justify-center text-center gap-0.5">
                   <div className="flex items-baseline justify-center gap-1.5">
                     <span className="text-xs font-bold text-stone-400 font-sans">CLP</span>
                     <span className="text-3xl font-serif font-extrabold text-[#2D3142] tracking-tight whitespace-nowrap">${priceEsencial}</span>
@@ -618,7 +618,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <span className="text-[11px] text-stone-500 font-normal">Paga en cuotas con tu tarjeta de crédito, según las condiciones de tu banco</span>
                 </div>
 
-                <ul className="space-y-3 text-xs text-stone-600 leading-relaxed font-sans text-left">
+                <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
                     <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
@@ -634,13 +634,13 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </ul>
               </div>
 
-              <div className="pt-8">
+              <div className="mt-4">
                 <a
                   href={urls.momEsencial}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => handleCheckoutClick(e, 'KEM Mom Esencial', urls.momEsencial)}
-                  className="block text-center w-full py-3.5 rounded-full bg-stone-900 text-white font-bold text-xs tracking-wider uppercase hover:bg-stone-800 transition-colors cursor-pointer"
+                  className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-stone-900 text-white font-bold text-[14px] tracking-[0.02em] uppercase hover:bg-stone-800 transition-colors cursor-pointer flex items-center justify-center text-center leading-snug"
                   id="mom-checkout-esencial"
                 >
                   Inscribirme al Plan Esencial
@@ -650,12 +650,12 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             </div>
 
             {/* Card 2: Plan Acompañamiento - DESTACADO */}
-            <div className="bg-white rounded-3xl border-2 border-naranja p-8 flex flex-col justify-between shadow-xl relative transform md:scale-102 ring-2 ring-naranja/20 text-left">
+            <div className="bg-white rounded-3xl border-2 border-naranja py-5 px-6 sm:p-6 flex flex-col shadow-xl relative transform md:scale-102 ring-2 ring-naranja/20 text-left">
               <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-naranja text-white font-mono text-[9px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
                 Altamente recomendado
               </div>
 
-              <div className="space-y-6 text-left">
+              <div className="space-y-4 text-left">
                 <div>
                   <span className="px-3 py-1 rounded-full bg-naranja/10 text-naranja text-[10px] font-bold uppercase tracking-wider inline-block">
                     Plan Completo + Acompañamiento (para gestantes y familias)
@@ -664,7 +664,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <p className="text-xs text-stone-500 mt-1 text-left">Todo el programa más seguimiento individual con Katherinne.</p>
                 </div>
 
-                <div className="bg-gradient-to-tr from-naranja/5 to-naranja/15 p-4 rounded-xl border border-naranja/10 flex flex-col items-center justify-center text-center gap-1">
+                <div className="bg-gradient-to-tr from-naranja/5 to-naranja/15 p-3 rounded-xl border border-naranja/10 flex flex-col items-center justify-center text-center gap-0.5">
                   <div className="flex items-baseline justify-center gap-1.5">
                     <span className="text-xs font-bold text-naranja font-sans">CLP</span>
                     <span className="text-3xl font-serif font-extrabold text-[#2D3142] tracking-tight whitespace-nowrap">${priceAcompañamiento}</span>
@@ -673,7 +673,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <span className="text-[11px] text-stone-500 font-normal">Paga en cuotas con tu tarjeta de crédito, según las condiciones de tu banco</span>
                 </div>
 
-                <ul className="space-y-3 text-xs text-stone-600 leading-relaxed font-sans text-left">
+                <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
                     <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
@@ -693,39 +693,39 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </ul>
               </div>
 
-              <div className="pt-8">
+              <div className="mt-4">
                 <a
                   href={urls.momAcompañamiento}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => handleCheckoutClick(e, 'KEM Mom Acompañamiento', urls.momAcompañamiento)}
-                  className="w-full py-4.5 px-6 rounded-full bg-gradient-to-r from-[#F2994A] via-orange-500 to-[#E86A58] text-white font-extrabold text-sm tracking-wider uppercase shadow-xl hover:shadow-2xl hover:shadow-orange-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ring-4 ring-orange-300/60 flex items-center justify-center gap-2 cursor-pointer group"
+                  className="w-full min-h-[48px] py-3.5 px-3 rounded-xl bg-gradient-to-r from-[#F2994A] via-orange-500 to-[#E86A58] text-white font-extrabold text-[14px] tracking-[0.02em] uppercase shadow-xl hover:shadow-2xl hover:shadow-orange-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ring-4 ring-orange-300/60 flex items-center justify-center gap-1.5 text-center leading-snug cursor-pointer group"
                   id="mom-checkout-acompanamiento"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-100 group-hover:rotate-12 transition-transform" />
+                  <Sparkles className="w-4 h-4 text-amber-100 group-hover:rotate-12 transition-transform shrink-0" />
                   <span>Inscribirme al Plan Completo</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                 </a>
               </div>
 
             </div>
 
             {/* Card 3: Consulta Clínica Individual */}
-            <div className="bg-white rounded-3xl border border-stone-200/70 p-8 flex flex-col justify-between shadow-xs hover:border-verde/40 hover:shadow-md transition-all text-left">
+            <div className="bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-verde/40 hover:shadow-md transition-all text-left">
               
-              <div className="space-y-6 text-left">
+              <div className="space-y-4 text-left">
                 <div>
                   <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold uppercase tracking-wider inline-block">
                     Sesión individual online
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2 text-left">Consulta clínica 1:1</h3>
-                  <p className="text-xs text-stone-600 mt-2 leading-relaxed text-left">
+                  <p className="text-xs text-stone-600 mt-1.5 leading-relaxed text-left">
                     Consulta nutricional online individual de 45 a 60 minutos. Evaluación clínica completa, análisis de tus exámenes y generación de indicaciones nutricionales según tus objetivos.
                   </p>
                 </div>
 
-                <div className="space-y-3">
-                  <ConsultationOptions compact accent="default" showOnlineAgenda={false} />
+                <div className="space-y-2.5">
+                  <ConsultationOptions compact stacked accent="default" showOnlineAgenda={false} />
 
                   <div className="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 flex items-start gap-1.5 leading-snug text-left">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -736,7 +736,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   </p>
                 </div>
 
-                <ul className="space-y-3 text-xs text-stone-600 leading-relaxed font-sans text-left">
+                <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
                     <span>Consulta nutricional online individual de 45 a 60 minutos.</span>
@@ -756,12 +756,12 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </ul>
               </div>
 
-              <div className="pt-8">
+              <div className="mt-4">
                 <a
                   href={urls.momConsulta}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-center w-full py-3.5 px-4 rounded-full bg-[#2D3142] hover:bg-[#1E212D] text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-sm hover:shadow-md cursor-pointer"
+                  className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#2D3142] hover:bg-[#1E212D] text-white font-bold text-[14px] tracking-[0.02em] uppercase transition-colors shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center text-center leading-snug"
                   id="mom-checkout-consulta"
                 >
                   AGENDA AQUÍ
