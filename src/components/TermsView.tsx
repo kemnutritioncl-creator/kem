@@ -33,7 +33,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                 Términos y condiciones
               </h1>
               <p className="text-xs text-stone-500">
-                Última actualización: noviembre de 2026
+                Última actualización: diciembre de 2026
               </p>
             </header>
 
@@ -52,7 +52,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   2. Servicios
                 </h2>
                 <p>
-                  KEM Nutrition Academy ofrece el programa KEM Mom en dos modalidades (Plan Esencial y Plan Completo + Acompañamiento) y la consulta clínica individual online. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
+                  KEM Nutrition ofrece KEM Mom, un acompañamiento nutricional, en dos modalidades (Plan Esencial y Plan Completo + Acompañamiento) y la consulta clínica individual online. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
                 </p>
               </section>
 
@@ -70,7 +70,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   4. Acceso al programa
                 </h2>
                 <p>
-                  Una vez confirmado el pago, habilitamos tu acceso al aula virtual con el correo que indicaste, dentro de 2 días hábiles. El acceso es personal e intransferible y dura 12 meses desde su habilitación. Ingresas con tu cuenta de Google o con un enlace que llega a tu correo.
+                  Una vez confirmado el pago, habilitamos tu acceso a la plataforma de contenidos con el correo que indicaste, dentro de 2 días hábiles. El acceso es personal e intransferible y dura 12 meses desde su habilitación. Ingresas con tu cuenta de Google o con un enlace que llega a tu correo.
                 </p>
               </section>
 
@@ -106,7 +106,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   8. Propiedad intelectual y uso del material
                 </h2>
                 <p>
-                  Todo el contenido del programa (clases, láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
+                  Todo el contenido de KEM Mom (láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
                 </p>
               </section>
 

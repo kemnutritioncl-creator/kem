@@ -19,6 +19,9 @@ const giftTheme = {
   badgeIcon: 'text-[#F2994A]',
   title: 'text-white',
   description: 'text-white/90',
+  countdownLabel: 'text-white/90',
+  countdownBox: 'bg-[#132C22]/85 border border-[#8FC4A4]/50 text-white',
+  countdownUnit: 'text-white/90',
   card: 'bg-white border border-white/20 shadow-lg',
   cardFeatured: 'bg-white border-2 border-[#F2994A] shadow-xl',
   cardLabel: 'text-[#1B3D30]',
@@ -30,18 +33,51 @@ const giftTheme = {
   button: 'bg-[#CF5F13] hover:bg-[#B54E0A] text-white shadow-md',
 } as const;
 
-function isGiftPromoActive(): boolean {
+interface TimeLeft {
+  dias: number;
+  horas: number;
+  minutos: number;
+  segundos: number;
+}
+
+function getRemainingMs(): number {
   const deadline = new Date(REGALO_NAVIDAD.activoHasta).getTime();
-  return !Number.isNaN(deadline) && Date.now() <= deadline;
+  if (Number.isNaN(deadline)) {
+    return 0;
+  }
+  return Math.max(0, deadline - Date.now());
+}
+
+function formatTimeLeft(ms: number): TimeLeft {
+  const totalSeconds = Math.floor(ms / 1000);
+  const dias = Math.floor(totalSeconds / 86_400);
+  const horas = Math.floor((totalSeconds % 86_400) / 3_600);
+  const minutos = Math.floor((totalSeconds % 3_600) / 60);
+  const segundos = totalSeconds % 60;
+  return { dias, horas, minutos, segundos };
+}
+
+function padTwo(value: number): string {
+  return String(value).padStart(2, '0');
 }
 
 const ChristmasGiftSection: React.FC<ChristmasGiftSectionProps> = ({ variant = 'home' }) => {
-  const [active, setActive] = useState<boolean>(() => isGiftPromoActive());
+  const [active, setActive] = useState<boolean>(() => getRemainingMs() > 0);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => formatTimeLeft(getRemainingMs()));
 
   useEffect(() => {
-    const check = () => setActive(isGiftPromoActive());
-    check();
-    const interval = window.setInterval(check, 60_000);
+    const updateCountdown = () => {
+      const remaining = getRemainingMs();
+      if (remaining <= 0) {
+        setActive(false);
+        return;
+      }
+      setActive(true);
+      setTimeLeft(formatTimeLeft(remaining));
+    };
+
+    updateCountdown();
+    const interval = window.setInterval(updateCountdown, 1_000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -53,6 +89,13 @@ const ChristmasGiftSection: React.FC<ChristmasGiftSectionProps> = ({ variant = '
     variant === 'home'
       ? `py-10 sm:py-14 ${giftTheme.sectionBgHome}`
       : `py-12 sm:py-16 ${giftTheme.sectionBgMom}`;
+
+  const countdownItems = [
+    { label: 'Días', value: padTwo(timeLeft.dias) },
+    { label: 'Horas', value: padTwo(timeLeft.horas) },
+    { label: 'Minutos', value: padTwo(timeLeft.minutos) },
+    { label: 'Segundos', value: padTwo(timeLeft.segundos) },
+  ];
 
   return (
     <section className={sectionBg} id="regalo-navidad">
@@ -70,6 +113,32 @@ const ChristmasGiftSection: React.FC<ChristmasGiftSectionProps> = ({ variant = '
           <p className={`text-sm sm:text-base font-light leading-relaxed ${giftTheme.description}`}>
             Regálale a una futura mamá acompañamiento nutricional para su embarazo. 15% de descuento de lanzamiento hasta el 23 de diciembre. Al pagar, escribe el nombre de quien recibe el regalo y te enviaremos por correo una gift card para entregar.
           </p>
+
+          <div className="pt-2 space-y-2.5 flex flex-col items-center">
+            <p className={`text-xs sm:text-sm font-medium ${giftTheme.countdownLabel}`}>
+              El 15% termina en
+            </p>
+            <div
+              className="grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-sm mx-auto"
+              role="timer"
+              aria-live="off"
+              aria-label={`Tiempo restante: ${timeLeft.dias} días, ${timeLeft.horas} horas, ${timeLeft.minutos} minutos y ${timeLeft.segundos} segundos`}
+            >
+              {countdownItems.map((item) => (
+                <div
+                  key={item.label}
+                  className={`rounded-2xl px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center min-w-0 ${giftTheme.countdownBox}`}
+                >
+                  <span className="font-serif text-xl sm:text-3xl font-bold leading-none tabular-nums">
+                    {item.value}
+                  </span>
+                  <span className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-tight sm:tracking-wider mt-1.5 leading-none ${giftTheme.countdownUnit}`}>
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">

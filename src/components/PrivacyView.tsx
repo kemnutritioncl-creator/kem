@@ -33,7 +33,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                 Política de privacidad
               </h1>
               <p className="text-xs text-stone-500">
-                Última actualización: noviembre de 2026
+                Última actualización: diciembre de 2026
               </p>
             </header>
 
@@ -52,7 +52,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   2. Qué datos recopilamos
                 </h2>
                 <p>
-                  Datos de identificación y contacto (nombre y correo), datos de tu uso del aula (avance en los módulos) y los datos de salud y alimentación que nos entregas voluntariamente en la ficha de ingreso y en las consultas. Los datos de tu tarjeta los procesa Flow; nosotros no los recibimos ni los guardamos.
+                  Datos de identificación y contacto (nombre y correo), datos de tu uso de la plataforma (avance en los contenidos) y los datos de salud y alimentación que nos entregas voluntariamente en la ficha de ingreso y en las consultas. Los datos de tu tarjeta los procesa Flow; nosotros no los recibimos ni los guardamos.
                 </p>
               </section>
 

@@ -256,7 +256,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
         {/* Bottom Credits block */}
         <div className="mt-8 border-t border-stone-800/40 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-500">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
-            <span>&copy; {new Date().getFullYear()} KEM Nutrition Academy. Todos los derechos reservados.</span>
+            <span>&copy; {new Date().getFullYear()} KEM Nutrition. Todos los derechos reservados.</span>
             <span aria-hidden="true">|</span>
             <a
               href="#terminos"

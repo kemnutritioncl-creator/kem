@@ -106,12 +106,12 @@ export default function App() {
       }
       canonicalUrl = "https://kemnutritionacademy.com/#kem-pro";
     } else if (currentPage === 'terminos') {
-      title = "Términos y condiciones | KEM Nutrition Academy";
-      desc = "Términos y condiciones de contratación de los programas y consultas clínicas de KEM Nutrition Academy (KEM NUTRITION SpA).";
+      title = "Términos y condiciones | KEM Nutrition";
+      desc = "Términos y condiciones de contratación de KEM Mom y las consultas clínicas de KEM Nutrition (KEM NUTRITION SpA).";
       canonicalUrl = "https://kemnutritionacademy.com/#terminos";
     } else if (currentPage === 'privacidad') {
-      title = "Política de privacidad | KEM Nutrition Academy";
-      desc = "Política de privacidad y tratamiento de datos personales y de salud de KEM Nutrition Academy (KEM NUTRITION SpA).";
+      title = "Política de privacidad | KEM Nutrition";
+      desc = "Política de privacidad y tratamiento de datos personales y de salud de KEM Nutrition (KEM NUTRITION SpA).";
       canonicalUrl = "https://kemnutritionacademy.com/#privacidad";
     }
 
