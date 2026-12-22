@@ -25,6 +25,15 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // KEM Adult no tiene página propia: lleva a su tarjeta en Inicio
+  const handleAdultClick = () => {
+    setCurrentPage('home');
+    setIsOpen(false);
+    setTimeout(() => {
+      document.getElementById('line-card-kem-adult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+  };
+
   const handleTeacherClick = () => {
     setIsOpen(false);
     onScrollToTeacher();
@@ -60,7 +69,7 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
                   <span className="font-serif font-semibold text-lg sm:text-xl tracking-tight text-carbon-title block leading-none">
                     KEM Nutrition
                   </span>
-                  <span className="text-[10px] font-mono tracking-widest text-[#6FA987] uppercase font-bold block mt-0.5">
+                  <span className="text-[10px] font-mono text-[#6FA987] font-bold block mt-0.5">
                     Academy
                   </span>
                 </div>
@@ -69,7 +78,7 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-4 lg:gap-8 whitespace-nowrap">
             <button
               onClick={() => handleNavClick('home')}
               className={`font-sans text-sm font-medium tracking-wide transition-colors relative py-2 cursor-pointer ${
@@ -112,6 +121,13 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
                 <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#5DA88C] rounded-full" />
               )}
             </button>
+            <button
+              onClick={handleAdultClick}
+              className="font-sans text-sm font-medium tracking-wide transition-colors relative py-2 cursor-pointer text-carbon-body hover:text-carbon-title"
+              id="nav-link-adult"
+            >
+              KEM Adult
+            </button>
           </div>
 
           {/* Contact CTA */}
@@ -120,11 +136,11 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
+              className="px-4 py-2.5 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
               id="nav-agenda-btn"
             >
               <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-              <span>AGENDA AQUÍ</span>
+              <span>Agenda aquí</span>
             </a>
           </div>
 
@@ -172,6 +188,13 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
           >
             KEM Pediatric
           </button>
+          <button
+            onClick={handleAdultClick}
+            className="w-full text-left px-4 py-3 rounded-xl font-sans text-base font-medium transition-colors text-carbon-body hover:bg-stone-50"
+            id="mobile-nav-adult"
+          >
+            KEM Adult
+          </button>
 
           <div className="pt-4 border-t border-stone-100 flex flex-col gap-2.5 px-4">
             <a
@@ -179,11 +202,11 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="w-full text-center py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
+              className="w-full text-center py-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
               id="mobile-nav-agenda"
             >
               <Calendar className="w-4 h-4 text-emerald-600" />
-              <span>AGENDA AQUÍ</span>
+              <span>Agenda aquí</span>
             </a>
           </div>
         </div>

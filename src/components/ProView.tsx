@@ -112,7 +112,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
             <div className="lg:col-span-8 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-violeta/10 border border-violeta/20 text-violeta">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="text-xs font-bold uppercase tracking-wider">KEM Pro</span>
+                <span className="text-xs font-bold ">KEM Pro</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-carbon-title font-semibold tracking-tight">
@@ -190,7 +190,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
       {/* 3. El problema antes del programa */}
       <section className="py-12 sm:py-20 bg-stone-50 border-y border-stone-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
-          <span className="text-violeta font-mono text-xs uppercase tracking-widest font-bold">El desafío del egresado</span>
+          <span className="text-violeta font-mono text-xs font-bold">El desafío del egresado</span>
           <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight leading-snug">
             Del conocimiento a la consulta real
           </h2>
@@ -221,7 +221,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
           <div className="w-12 h-12 rounded-full bg-verde/10 text-verde flex items-center justify-center mx-auto">
             <UserCheck className="w-6 h-6" />
           </div>
-          <p className="text-stone-400 font-mono text-xs uppercase tracking-widest font-bold">Nuestra meta</p>
+          <p className="text-stone-400 font-mono text-xs font-bold">Nuestra meta</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
             La transformación KEM Pro
           </h2>
@@ -236,7 +236,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center space-y-3">
-            <span className="text-violeta font-mono text-xs uppercase tracking-widest font-bold">Herramientas profesionales</span>
+            <span className="text-violeta font-mono text-xs font-bold">Herramientas profesionales</span>
             <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight">Un arsenal clínico listo para usar</h2>
             <p className="text-sm text-stone-500 font-light">Garantizamos recursos de primer nivel que dinamizan tu productividad.</p>
           </div>
@@ -285,7 +285,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           <div className="text-center space-y-3">
-            <span className="text-violeta font-mono text-xs uppercase tracking-widest font-bold">Plan de estudios</span>
+            <span className="text-violeta font-mono text-xs font-bold">Plan de estudios</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-carbon-title tracking-tight text-center">
               De los fundamentos a tu consulta funcionando
             </h2>
@@ -308,11 +308,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">las bases fisiológicas y de evidencia.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">entiendes el porqué de cada requerimiento.</span>
                   </div>
                 </div>
@@ -330,11 +330,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">la evaluación antropométrica, clínica y dietética.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">sabes qué medir y cómo dejar el diagnóstico registrado.</span>
                   </div>
                 </div>
@@ -352,11 +352,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">la lectura de exámenes.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">interpretas hierro, vitamina D, glicemia y perfil, e indicas suplementos con seguridad.</span>
                   </div>
                 </div>
@@ -374,11 +374,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">el cálculo y el diseño de planes.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">construyes planes realistas que la paciente sigue.</span>
                   </div>
                 </div>
@@ -396,11 +396,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">el manejo metabólico.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">manejas la condición más temida sin derivar por inseguridad.</span>
                   </div>
                 </div>
@@ -418,11 +418,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">las molestias del embarazo y los criterios de derivación.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">resuelves lo cotidiano y sabes cuándo derivar.</span>
                   </div>
                 </div>
@@ -440,11 +440,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">el acompañamiento del puerperio y la lactancia.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">extiendes la atención más allá del parto y fidelizas.</span>
                   </div>
                 </div>
@@ -462,11 +462,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">formatos y registros listos.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">dejas de armar todo desde cero.</span>
                   </div>
                 </div>
@@ -484,11 +484,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">el razonamiento clínico aplicado.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">ya practicaste con casos antes de tener a la paciente al frente.</span>
                   </div>
                 </div>
@@ -506,11 +506,11 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
                   <div className="md:col-span-6 flex items-start gap-2 bg-violeta/5 p-3 rounded-xl border border-violeta/10">
-                    <span className="text-xs font-bold text-violeta uppercase tracking-wider shrink-0 mt-0.5">Dominas:</span>
+                    <span className="text-xs font-bold text-violeta shrink-0 mt-0.5">Dominas:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">cómo montar tu atención materna.</span>
                   </div>
                   <div className="md:col-span-6 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">En consulta:</span>
+                    <span className="text-xs font-bold text-[#4B7D60] shrink-0 mt-0.5">En consulta:</span>
                     <span className="text-xs text-stone-700 leading-relaxed">sales con un plan de implementación. Este módulo convierte la formación en un servicio que ofreces.</span>
                   </div>
                 </div>
@@ -522,7 +522,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
           {/* Franja "Por qué este programa sí se aplica" */}
           <div className="bg-stone-900 text-stone-100 rounded-3xl p-8 sm:p-12 shadow-xl border border-stone-800 space-y-8 mt-12 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
             <div className="text-center space-y-2">
-              <span className="text-violeta font-mono text-xs uppercase tracking-widest font-bold">Acompañamiento práctico</span>
+              <span className="text-violeta font-mono text-xs font-bold">Acompañamiento práctico</span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 Por qué este programa sí se aplica
               </h3>
@@ -591,7 +591,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center space-y-3">
-            <span className="text-violeta font-mono text-xs uppercase tracking-widest font-bold">Inversión profesional</span>
+            <span className="text-violeta font-mono text-xs font-bold">Inversión profesional</span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Elige el nivel de formación</h2>
           </div>
 
@@ -602,7 +602,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
               
               <div className="space-y-6">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold ">
                     Plan Esencial (asíncrono)
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2">Programa KEM Pro (para profesionales)</h3>
@@ -631,7 +631,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
 
               <div className="pt-8">
                 <span
-                  className="block text-center w-full py-3.5 rounded-full bg-stone-200 text-stone-500 font-bold text-xs tracking-wider uppercase cursor-not-allowed select-none"
+                  className="block text-center w-full py-3.5 rounded-full bg-stone-200 text-stone-500 font-bold text-xs cursor-not-allowed select-none"
                   id="pro-checkout-esencial"
                 >
                   Próximamente
@@ -642,13 +642,13 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
 
             {/* Card 2: Plan Acompañamiento - DESTACADO */}
             <div className="bg-white rounded-3xl border-2 border-violeta p-8 flex flex-col justify-between shadow-lg relative transform md:scale-102">
-              <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-violeta text-white font-mono text-[9px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-sm">
+              <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-violeta text-white font-mono text-[9px] font-bold px-4 py-1.5 rounded-full shadow-sm">
                 Formación recomendada
               </div>
 
               <div className="space-y-6">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-violeta/10 text-violeta text-[10px] font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-violeta/10 text-violeta text-[10px] font-bold ">
                     Plan Completo + Acompañamiento
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2">Diferenciación técnica</h3>
@@ -672,7 +672,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
 
               <div className="pt-8">
                 <span
-                  className="w-full py-4.5 px-6 rounded-full bg-stone-200 text-stone-500 font-extrabold text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-not-allowed select-none"
+                  className="w-full py-4.5 px-6 rounded-full bg-stone-200 text-stone-500 font-extrabold text-sm flex items-center justify-center gap-2 cursor-not-allowed select-none"
                   id="pro-checkout-acompanamiento"
                 >
                   <span>Próximamente</span>
@@ -686,7 +686,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
               
               <div className="space-y-6">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold ">
                     Sesión individual
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-carbon-title mt-2">Mentoría clínica 1:1 para profesionales</h3>
@@ -729,7 +729,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
 
               <div className="pt-8">
                 <span
-                  className="block text-center w-full py-3.5 rounded-full bg-stone-200 text-stone-500 font-bold text-xs tracking-wider uppercase cursor-not-allowed select-none"
+                  className="block text-center w-full py-3.5 rounded-full bg-stone-200 text-stone-500 font-bold text-xs cursor-not-allowed select-none"
                   id="pro-checkout-consulta"
                 >
                   Próximamente
@@ -788,7 +788,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
               <div className="absolute -bottom-1 -right-1 bg-[#6FA987] text-white p-1 rounded-full"><Award className="w-3.5 h-3.5" /></div>
             </div>
             <div className="space-y-3 text-center sm:text-left">
-              <span className="px-2 py-0.5 rounded-full bg-violeta/10 text-violeta text-[9px] font-bold uppercase tracking-wider font-mono">Quién te acompaña</span>
+              <span className="px-2 py-0.5 rounded-full bg-violeta/10 text-violeta text-[9px] font-bold font-mono">Quién te acompaña</span>
               <h4 className="font-serif text-lg font-bold text-carbon-title">Aprende con Katherinne Elgueta Mora</h4>
               <p className="text-xs text-[#514F5C] leading-relaxed font-light">
                 Nutricionista con magíster en el INTA (U. de Chile). No es teoría por teoría: cada contenido está pensado para que lo apliques en tu próxima consulta.
@@ -803,7 +803,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center space-y-3">
-            <span className="text-verde font-mono text-xs uppercase tracking-widest font-bold">Consultas técnicas</span>
+            <span className="text-verde font-mono text-xs font-bold">Consultas técnicas</span>
             <h2 className="font-serif text-3xl font-semibold text-carbon-title tracking-tight">Preguntas frecuentes - KEM Pro</h2>
             <p className="text-xs text-stone-505 font-light">Aclaramos rigurosamente cualquier objeción técnica de nuestro currículo.</p>
           </div>

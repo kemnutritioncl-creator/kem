@@ -12,10 +12,8 @@ export const KEM_LINES: KemLine[] = [
     nombre: 'KEM Mom',
     color: 'naranja',
     texto: 'Acompañamiento nutricional desde la preconcepción hasta la lactancia, ordenado por etapa y basado en las guías del MINSAL.',
-    imagen: '/img/kem-mom.webp',
-    imagenAlt: 'Mujer gestante en una cocina luminosa armando un plato saludable con verduras, legumbres y fruta',
     pagina: 'kem-mom',
-    textoBotonPagina: 'IR A KEM MOM',
+    textoBotonPagina: 'Ir a KEM Mom',
     muestraAgenda: true,
   },
   {
@@ -23,10 +21,8 @@ export const KEM_LINES: KemLine[] = [
     nombre: 'KEM Pediatric',
     color: 'teal',
     texto: 'Atención nutricional para niñas y niños, con foco en selectividad alimentaria y alimentación infantil. Recibo derivaciones de otros profesionales.',
-    imagen: '/img/kem-pediatric.webp',
-    imagenAlt: 'Niña de unos cuatro años comiendo alimentos variados en la mesa familiar junto a un adulto',
     pagina: 'kem-pediatric',
-    textoBotonPagina: 'IR A KEM PEDIATRIC',
+    textoBotonPagina: 'Ir a KEM Pediatric',
     muestraAgenda: true,
   },
   {
@@ -34,29 +30,19 @@ export const KEM_LINES: KemLine[] = [
     nombre: 'KEM Adult',
     color: 'carbon',
     texto: 'Nutrición clínica para personas adultas, online y presencial.',
-    imagen: '/img/kem-adult.webp',
-    imagenAlt: 'Persona adulta de unos cincuenta años preparando una comida saludable con verduras y legumbres en la cocina de su casa',
     muestraAgenda: true,
-    etiqueta: 'Próximamente más contenido',
   },
-  SHOW_KEM_PRO
-    ? {
+  ...(SHOW_KEM_PRO
+    ? [{
         id: 'kem-pro',
         nombre: 'KEM Pro',
         color: 'violeta',
         texto: 'Programa clínico en nutrición materna para nutricionistas titulados.',
         pagina: 'kem-pro',
-        textoBotonPagina: 'IR A KEM PRO',
+        textoBotonPagina: 'Ir a KEM Pro',
         muestraAgenda: false,
-      }
-    : {
-        id: 'kem-pro',
-        nombre: 'Próximamente',
-        color: 'violeta',
-        texto: 'Próximamente, nuevas líneas de KEM Nutrition',
-        muestraAgenda: false,
-        neutra: true,
-      },
+      } as KemLine]
+    : []),
 ];
 
 export const universities = [
@@ -231,6 +217,14 @@ export const proTestimonials: Testimonial[] = [
   }
 ];
 
+// Testimonios de "Lo que dicen": agregar nuevos objetos a esta lista
+export const MOM_TESTIMONIOS = [
+  {
+    texto: "Agradecerle por la información que me envió al correo. Estoy tratando de adecuarme a lo que me envió, paso a paso.",
+    firma: "E. R., paciente en gestación"
+  }
+];
+
 export const OPINIONES_KEM_MOM: OpinionKemMom[] = [];
 
 export const generalFaqs: FaqItem[] = [
@@ -242,7 +236,7 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     question: "¿Cómo puedo agendar una consulta?",
-    answer: "Puedes agendar directamente desde el botón AGENDA AQUÍ, donde verás los horarios disponibles en Calendly."
+    answer: "Puedes agendar directamente desde el botón Agenda aquí, donde verás los horarios disponibles en Calendly."
   },
   {
     question: "¿Qué métodos de pago están disponibles?",
@@ -251,6 +245,10 @@ export const generalFaqs: FaqItem[] = [
 ];
 
 export const momFaqs: FaqItem[] = [
+  {
+    question: "¿Qué diferencia hay entre los dos planes?",
+    answer: "Los dos incluyen 12 meses de acceso al material de las 8 etapas. El Plan Completo suma 3 sesiones individuales online conmigo, con pauta e indicaciones personalizadas, y respuesta a tus dudas por correo durante 3 meses. Si quieres que te acompañe de forma personal, es el plan para ti."
+  },
   {
     question: "¿El programa es en vivo o grabado?",
     answer: "El Plan Esencial es grabado (asíncrono), para que avances a tu ritmo desde cualquier dispositivo. El Plan Completo + Acompañamiento incluye además 3 sesiones individuales con Katherinne y soporte por correo durante 3 meses."

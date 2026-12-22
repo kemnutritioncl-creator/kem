@@ -1,3 +1,11 @@
+import { IMG_CONGRESO } from '../images';
+import { LOGO_MOM, LOGO_PEDIATRIC, LOGO_ADULT } from '../logos';
+
+const LINE_LOGOS: Record<string, string> = {
+  'kem-mom': LOGO_MOM,
+  'kem-pediatric': LOGO_PEDIATRIC,
+  'kem-adult': LOGO_ADULT,
+};
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -104,7 +112,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <div className="space-y-3 relative z-10 flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-200/60 border border-stone-300/60 text-stone-600">
               <Sparkles className="w-3.5 h-3.5" />
-              <span className="text-xs font-bold uppercase tracking-wider">Próximamente</span>
+              <span className="text-xs font-bold ">Próximamente</span>
             </div>
             <p className="font-serif text-xl sm:text-2xl text-carbon-title font-semibold leading-snug">
               {line.texto}
@@ -117,7 +125,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
     return (
       <div
         key={line.id}
-        className={`h-full bg-white rounded-[32px] border border-stone-200/60 ${style.borderHover} p-6 lg:p-10 shadow-lg transition-all relative overflow-hidden flex flex-col justify-between`}
+        className={`scroll-mt-28 h-full ${line.id === 'kem-adult' && !SHOW_KEM_PRO ? 'md:col-span-2' : ''} bg-white rounded-[32px] border border-stone-200/60 ${style.borderHover} p-6 lg:p-10 shadow-lg transition-all relative overflow-hidden flex flex-col justify-between`}
         id={`line-card-${line.id}`}
       >
         <div className={`absolute right-0 top-0 w-64 h-64 ${style.glow} rounded-full blur-3xl pointer-events-none`} />
@@ -135,26 +143,41 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${style.badge}`}>
-              {line.color === 'naranja' ? (
-                <Heart className="w-3.5 h-3.5 fill-naranja/10" />
-              ) : (
-                <Sparkles className="w-3.5 h-3.5" />
+          {LINE_LOGOS[line.id] ? (
+            <>
+              <h3>
+                <img src={LINE_LOGOS[line.id]} alt={line.nombre} width={900} height={565} className="w-full max-w-[300px] h-auto mx-auto" />
+              </h3>
+              {line.etiqueta && (
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-stone-100 border border-stone-200/80 text-stone-600 text-[11px] font-medium">
+                  {line.etiqueta}
+                </span>
               )}
-              <span className="text-xs font-bold uppercase tracking-wider">{line.nombre}</span>
-            </span>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${style.badge}`}>
+                  {line.color === 'naranja' ? (
+                    <Heart className="w-3.5 h-3.5 fill-naranja/10" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span className="text-xs font-bold ">{line.nombre}</span>
+                </span>
 
-            {line.etiqueta && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-stone-100 border border-stone-200/80 text-stone-600 text-[11px] font-medium">
-                {line.etiqueta}
-              </span>
-            )}
-          </div>
+                {line.etiqueta && (
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-stone-100 border border-stone-200/80 text-stone-600 text-[11px] font-medium">
+                    {line.etiqueta}
+                  </span>
+                )}
+              </div>
 
-          <h3 className="font-serif text-2xl sm:text-3xl text-carbon-title font-semibold leading-tight">
-            {line.nombre}
-          </h3>
+              <h3 className="font-serif text-2xl sm:text-3xl text-carbon-title font-semibold leading-tight">
+                {line.nombre}
+              </h3>
+            </>
+          )}
 
           <p className="text-base text-stone-600 leading-relaxed font-light">
             {line.texto}
@@ -174,7 +197,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                 setCurrentPage(line.pagina!);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`h-12 px-3.5 lg:px-5 rounded-full ${style.primaryBtn} font-bold text-[11px] xl:text-xs tracking-wide xl:tracking-wider uppercase shadow-md transition-all inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap cursor-pointer group`}
+              className={`h-12 px-3.5 lg:px-5 rounded-full ${style.primaryBtn} font-bold text-[11px] xl:text-xs tracking-wide shadow-md transition-all inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap cursor-pointer group`}
               id={`line-btn-${line.id}`}
             >
               <span>{line.textoBotonPagina || `IR A ${line.nombre.toUpperCase()}`}</span>
@@ -189,13 +212,13 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
               rel="noopener noreferrer"
               className={
                 line.pagina
-                  ? 'h-12 px-3.5 lg:px-5 rounded-full text-[11px] xl:text-xs font-bold tracking-wide xl:tracking-wider uppercase text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap'
-                  : `h-12 px-6 rounded-full ${style.primaryBtn} font-bold text-[11px] xl:text-xs tracking-wide xl:tracking-wider uppercase shadow-md transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap`
+                  ? 'h-12 px-3.5 lg:px-5 rounded-full text-[11px] xl:text-xs font-bold tracking-wide text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap'
+                  : 'h-12 px-6 rounded-full border-2 border-[#2D3142] text-[#2D3142] hover:bg-stone-50 font-bold text-xs transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap'
               }
               id={`line-agenda-${line.id}`}
             >
               <Calendar className="w-3.5 h-3.5 shrink-0" />
-              <span>AGENDA AQUÍ</span>
+              <span>Agenda aquí</span>
             </a>
           )}
         </div>
@@ -220,7 +243,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-stone-200/85 shadow-xs">
                 <span className="w-2.5 h-2.5 rounded-full bg-verde" />
-                <span className="text-xs font-bold tracking-wider text-carbon-title uppercase font-sans">
+                <span className="text-xs font-bold text-carbon-title font-sans">
                   KEM Nutrition
                 </span>
               </div>
@@ -241,11 +264,11 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   href={CALENDLY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#2D3142] hover:bg-[#1a1c27] text-white font-bold text-sm tracking-wider uppercase shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 group"
+                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#2D3142] hover:bg-[#1a1c27] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 group"
                   id="hero-agenda-btn"
                 >
                   <Calendar className="w-4 h-4 text-[#6FA987]" />
-                  <span>AGENDA AQUÍ</span>
+                  <span>Agenda aquí</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a
@@ -265,11 +288,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             {/* Right Column Interactive Dynamic Frame */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-80 h-[380px] sm:w-[350px] sm:h-[450px] lg:w-[410px] lg:h-[500px]">
-                {/* Decorative Halo behind frame */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-naranja via-verde to-violeta rounded-[42px] rotate-2 blur-xs scale-102 opacity-75 animate-float" />
-
-                {/* Image Wrap */}
-                <div className="absolute inset-2 bg-stone-100 rounded-[36px] overflow-hidden border-4 border-white shadow-xl flex flex-col justify-end">
+                <div className="absolute inset-2 rounded-[36px] overflow-hidden flex flex-col justify-end">
                   <img
                     src="https://lh3.googleusercontent.com/d/1iUpZgXRYoC2DVXyacp42xhxEFgqahxuC"
                     alt="Katherinne Elgueta Mora - KEM Nutrition"
@@ -278,7 +297,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   />
 
                   {/* Backdrop Overlay for credentials card */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-stone-200/50 shadow-lg">
+                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 p-4 rounded-2xl">
                     <div className="flex justify-between items-center gap-2">
                       <div>
                         <h4 className="font-serif font-bold text-sm sm:text-base text-stone-900 leading-tight">
@@ -304,9 +323,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
       <section className="py-12 sm:py-20 bg-gradient-to-br from-bg-warm to-white border-t border-stone-100" id="nuestras-lineas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold">
-              Áreas de atención
-            </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
               Nuestras líneas
             </h2>
@@ -318,31 +334,9 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Consulta nutricional: modalidad online y presencial */}
-      <section className="py-12 sm:py-20 bg-white border-t border-stone-100" id="consulta-modalidades">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
-          <div className="space-y-3">
-            <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold">
-              Atención clínica
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
-              Consulta nutricional
-            </h2>
-            <p className="text-base text-stone-600 font-light">
-              Consulta presencial y online.
-            </p>
-          </div>
-
-          <ConsultationOptions />
-        </div>
-      </section>
-
       {/* 3. Barra de respaldo (Sello de credibilidad) */}
       <section className="bg-gradient-to-b from-stone-50 to-white py-12 border-y border-stone-150/70" id="sello-docente-section">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-verde/10 text-verde text-xs font-bold uppercase tracking-wider font-sans">
-            Trayectoria y respaldo
-          </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-carbon-title tracking-tight">
             Más de 14 años de experiencia clínica y docente en nutrición, desde la gestación hasta la adultez
           </h2>
@@ -355,74 +349,32 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Photo representation */}
             <div className="lg:col-span-5 flex justify-center order-last lg:order-first animate-fade-in">
-              <div className="relative w-full max-w-sm aspect-4/5">
-                <div className="absolute inset-0 bg-stone-100 rounded-3xl overflow-hidden border-8 border-white shadow-xl flex flex-col justify-end">
-                  <img
-                    src="https://lh3.googleusercontent.com/d/1e_di3AMU0E7zMi907OMXM30fa5vMdVbG"
-                    alt="Katherinne Elgueta Mora"
-                    className="w-full h-full object-cover object-center"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent z-10" />
-
-                  <div className="relative z-20 text-white p-6 space-y-1">
-                    <span className="text-xs font-mono tracking-wider font-semibold text-naranja uppercase block">
-                      Enfoque en evidencia científica
-                    </span>
-                    <h4 className="font-serif font-bold text-xl block leading-none">
-                      Katherinne Elgueta Mora
-                    </h4>
-                    <p className="text-xs opacity-85 block font-light">
-                      Tu nutricionista clínica
-                    </p>
-                  </div>
-                </div>
-
-                {/* Absolute element overlays */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 bg-naranja/10 rounded-full blur-xl pointer-events-none" />
-                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-violeta/10 rounded-full blur-xl pointer-events-none" />
-              </div>
+              <img
+                src={IMG_CONGRESO}
+                alt="Katherinne Elgueta Mora junto a su póster en un congreso"
+                width="1050" height="1400" loading="lazy"
+                className="w-full max-w-sm h-auto rounded-3xl"
+              />
             </div>
 
             {/* Right Story details */}
             <div className="lg:col-span-7 space-y-6 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
-              <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold">
-                Quién te acompaña
-              </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
                 La profesional tras KEM Nutrition
               </h2>
 
               <p className="text-base text-carbon-body leading-relaxed font-light">
-                Mi trabajo combina tres cosas que rara vez van juntas: la práctica clínica directa, la actualización científica constante y la experiencia propia de la maternidad. Eso define cómo explico y cómo acompaño.
+                Soy nutricionista y mamá. Llevo más de 14 años atendiendo a niños, gestantes y adultos. Me gusta explicar simple y acompañar de cerca.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
-                <div className="space-y-2 bg-white p-4 rounded-xl border border-stone-100 shadow-2xs">
-                  <span className="text-naranja font-serif text-2xl font-bold">14+ años</span>
-                  <p className="text-xs text-stone-500">Experiencia clínica en todas las etapas de la vida, en niños, gestantes y adultos sanos y con patologías.</p>
-                </div>
-                <div className="space-y-2 bg-white p-4 rounded-xl border border-stone-100 shadow-2xs">
-                  <span className="text-[#6FA987] font-serif text-2xl font-bold">Postgrado</span>
-                  <p className="text-xs text-stone-500">Respaldo científico avanzado para acompañarte en cada etapa.</p>
-                </div>
-                <div className="space-y-2 bg-white p-4 rounded-xl border border-stone-100 shadow-2xs">
-                  <span className="text-violeta font-serif text-2xl font-bold">Clara</span>
-                  <p className="text-xs text-stone-500">Explicaciones simples para aplicar desde el primer día.</p>
-                </div>
-              </div>
-
               <div className="pt-4 border-t border-stone-200">
-                <h5 className="text-xs font-bold text-carbon-title uppercase tracking-wide mb-2">Credenciales científicas</h5>
+                <h5 className="text-xs font-bold text-carbon-title tracking-wide mb-2">Credenciales científicas</h5>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-stone-600">
                   <li className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Nutricionista, licenciada en Nutrición y Dietética.
                   </li>
                   <li className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, INTA, Universidad de Chile.
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Información ordenada y práctica para tu día a día.
                   </li>
                 </ul>
               </div>
@@ -442,9 +394,9 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           </div>
 
           <div className="space-y-3">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#6FA987] uppercase inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-white/10">
+            <span className="text-xs font-mono font-bold text-[#6FA987] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-white/10">
               <Sparkles className="w-3.5 h-3.5 text-[#6FA987]" />
-              Guía de inicio - Consulta gratuita
+              Guía gratuita
             </span>
 
             <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
@@ -452,7 +404,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </h3>
 
             <p className="text-sm sm:text-base text-stone-300 max-w-2xl mx-auto font-light leading-relaxed">
-              Dosis y cronología para preconcepción, embarazo y lactancia, con los valores que usa el sistema de salud chileno. Sin relleno, solo lo que necesitas saber.
+              Dosis y cronología para preconcepción, embarazo y lactancia, con los valores que usa el sistema de salud chileno.
             </p>
           </div>
 
@@ -480,7 +432,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <div className="flex justify-center pt-2">
             <button
               onClick={() => setShowGuideModal(true)}
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-naranja to-orange-500 hover:from-orange-500 hover:to-orange-600 font-bold text-sm tracking-wider uppercase text-white transition-all cursor-pointer shadow-xl hover:shadow-orange-500/40 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-naranja hover:bg-orange-500 font-bold text-sm text-white transition-all cursor-pointer shadow-xl hover:shadow-orange-500/40 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group"
               id="open-guide-btn"
             >
               <BookOpen className="w-4 h-4 text-amber-100 group-hover:rotate-12 transition-transform" />
@@ -528,7 +480,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
       <section className="py-12 sm:py-20 bg-bg-warm/40 border-y border-stone-150">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-carbon-title font-mono text-xs uppercase tracking-widest font-bold">
+            <span className="text-carbon-title font-mono text-xs font-bold">
               Preguntas frecuentes
             </span>
             <h2 className="font-serif text-3xl font-semibold tracking-tight">

@@ -1,3 +1,5 @@
+import { IMG_POSPARTO, IMG_GESTACION } from '../images';
+import { LOGO_MOM } from '../logos';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -5,7 +7,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { PageId, CheckoutUrls } from '../types';
-import { momModules, momFaqs, OPINIONES_KEM_MOM } from '../data';
+import { WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
+import { momModules, momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
 import ConsultationOptions from './ConsultationOptions';
 import ChristmasGiftSection from './ChristmasGiftSection';
 import { 
@@ -89,59 +92,49 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
   return (
     <div className="pt-24 font-sans overflow-x-hidden bg-gradient-to-b from-[#FDFBF7] to-white">
       
-      {/* 1. Hero Cálido */}
-      <section className="relative py-16 sm:py-24 overflow-hidden border-b border-orange-100/30">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-10 right-10 w-96 h-96 bg-naranja/10 rounded-full blur-3xl animate-pulse-slow" />
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-verde/5 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '4s' }} />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <div className="lg:col-span-8 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-naranja/10 border border-naranja/20 text-naranja">
-                <Heart className="w-3.5 h-3.5 fill-naranja/10" />
-                <span className="text-xs font-bold uppercase tracking-wider">KEM Mom</span>
-              </div>
-
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-carbon-title font-semibold tracking-tight">
+      {/* 1. Hero */}
+      <section className="py-10 sm:py-20 border-b border-orange-100/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <img src={LOGO_MOM} alt="KEM Mom" width={900} height={565} className="w-full max-w-[280px] h-auto mx-auto lg:mx-0" />
+              <p className="text-sm sm:text-base text-stone-600">¿Estás embarazada y no sabes si lo que comes está bien para ti y tu bebé?</p>
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-carbon-title font-semibold tracking-tight">
                 Acompaña tu embarazo con <span className="text-naranja font-bold">información clara</span>, no con dudas
               </h1>
-
-              <p className="text-base sm:text-lg text-[#514F5C] leading-relaxed max-w-3xl">
-                Un programa de acompañamiento nutricional para la preconcepción, el embarazo, el posparto y la lactancia. Basado en evidencia y explicado de forma simple para tu día a día.
+              <p className="text-base sm:text-lg text-[#514F5C] leading-relaxed">
+                Un acompañamiento nutricional personalizado con Katherinne Elgueta Mora, nutricionista clínica, desde la preconcepción hasta la lactancia. Sesiones individuales, tus dudas resueltas y material claro para cada etapa.
               </p>
-
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <a
-                  href="#planes-precios"
+                  href="#plan-completo"
                   onClick={(e) => {
                     e.preventDefault();
-                    document.getElementById('planes-precios')?.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('plan-completo')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-naranja hover:bg-orange-500 text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all"
+                  className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-naranja hover:bg-orange-500 text-white font-bold text-sm transition-colors"
                   id="mom-hero-cta"
                 >
-                  Ver planes
+                  Quiero que me acompañes
                 </a>
                 <a
-                  href="mailto:kemnutritioncl@gmail.com"
-                  className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-white border border-stone-200 text-carbon-title font-semibold text-sm hover:bg-stone-50 transition-colors"
-                  id="mom-hero-contact-email"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-white border border-stone-300 text-carbon-title font-semibold text-sm hover:bg-stone-50 transition-colors"
+                  id="mom-hero-whatsapp"
                 >
-                  Consultar por correo
+                  Escríbeme por WhatsApp
                 </a>
               </div>
             </div>
-
-            <div className="lg:col-span-4 flex justify-center">
+            <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-64 h-64 sm:w-72 sm:h-72 select-none">
                 <div className="absolute inset-0 bg-gradient-to-tr from-naranja/20 to-verde/10 rounded-full rotate-6 scale-105" />
                 <div className="absolute inset-0 bg-white rounded-full overflow-hidden border-2 border-stone-100 shadow-md">
-                  <img 
+                  <img
                     src="https://lh3.googleusercontent.com/d/1pBHcfrQ4Uf0MIzL3Fb-JsqAOaEyjK1m3"
-                    alt="KEM Mom Hero" 
+                    alt="Katherinne amamantando a su bebé, que lleva un sombrero que le cubre la cara"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -153,91 +146,11 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         </div>
       </section>
 
-      {/* 2. Para quién es */}
-      <section className="py-12 sm:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-6 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
-            <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold">Público objetivo</span>
-            
-            <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight">
-              ¿Este programa es idóneo para mí?
-            </h2>
-
-            <p className="text-sm sm:text-base text-stone-600 font-light leading-relaxed">
-              Este programa está pensado para mujeres que buscan embarazarse, gestantes y mamás, y también para quien las acompaña en este proceso, que desean transitar la preconcepción, fertilidad, embarazo activo, posparto o lactancia con información clara y ordenada.
-            </p>
-
-            <div className="space-y-3 pt-2">
-              <div className="flex gap-3">
-                <div className="w-5 h-5 rounded-full bg-naranja/10 text-naranja flex items-center justify-center shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" /></div>
-                <p className="text-xs sm:text-sm text-stone-600">Buscas información de nutrición validada clínicamente y no consejos anecdóticos de redes sociales.</p>
-              </div>
-              <div className="flex gap-3">
-                <div className="w-5 h-5 rounded-full bg-naranja/10 text-naranja flex items-center justify-center shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" /></div>
-                <p className="text-xs sm:text-sm text-stone-600">Te sientes cansada de las estrictas dietas restrictivas y buscas un camino balanceado y nutritivo.</p>
-              </div>
-              <div className="flex gap-3">
-                <div className="w-5 h-5 rounded-full bg-naranja/10 text-naranja flex items-center justify-center shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" /></div>
-                <p className="text-xs sm:text-sm text-stone-600">Quieres entender mejor las molestias digestivas, el cansancio, la anemia o la diabetes gestacional, y acompañar tu tratamiento con tu equipo de salud.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. El problema antes del programa */}
-      <section className="py-12 sm:py-20 bg-stone-50 border-y border-stone-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
-          <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">La realidad actual</span>
-          <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight leading-snug">
-            La incertidumbre y sobreinformación constante en el embarazo
-          </h2>
-          <p className="text-base text-[#514F5C] font-light max-w-3xl mx-auto">
-            Pasas horas en buscadores de internet sobre si puedes comer tal o cual alimento, con miedo de que algo le haga daño al desarrollo de tu bebé. Subes más peso del que esperabas, las náuseas no se te quitan con nada, te diagnostican diabetes gestacional, la acidez o estreñimiento no te deja ni comer tranquila y nadie te explica cómo suplementarte bien. Para colmo, el médico te recibe en pocos minutos, te manda a tomar vitaminas y ya, sin preguntar más detalles.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 text-left">
-            <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
-              <span className="text-xl font-serif text-naranja font-extrabold block mb-2">01</span>
-              <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Dudas con cada comida</h4>
-              <p className="text-xs text-stone-500 leading-relaxed font-light">¿Es seguro comer sushi? ¿Puedo tomar infusiones? Un mar de mitos cotidianos que te llenan de dudas antes de sentarte a la mesa.</p>
-            </div>
-            <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
-              <span className="text-xl font-serif text-[#6FA987] font-extrabold block mb-2">02</span>
-              <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Síntomas sin respuesta</h4>
-              <p className="text-xs text-stone-500 leading-relaxed font-light">Náuseas constantes, reflujo insoportable, acidez y un estreñimiento molesto que te hace sentir pesada y nadie te explica cómo aliviar.</p>
-            </div>
-            <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
-              <span className="text-xl font-serif text-violeta font-extrabold block mb-2">03</span>
-              <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Miedo a complicaciones</h4>
-              <p className="text-xs text-stone-500 leading-relaxed font-light">El susto por exámenes de glucosa alterados, temor al diagnóstico de diabetes gestacional o a no saber si estás subiendo más peso de lo normal.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. La transformación */}
-      <section className="py-12 sm:py-20 bg-white relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="w-12 h-12 rounded-full bg-verde/10 text-verde flex items-center justify-center mx-auto">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <p className="text-stone-400 font-mono text-xs uppercase tracking-widest font-bold">Nuestro enfoque</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
-            Qué ofrece KEM Mom
-          </h2>
-          <blockquote className="text-xl sm:text-2xl font-serif italic text-stone-700 max-w-3xl mx-auto leading-relaxed">
-            "Este programa reúne información clínica ordenada por etapa para entregarte herramientas prácticas al decidir sobre tu alimentación y la de tu bebé."
-          </blockquote>
-        </div>
-      </section>
-
       {/* 5. Qué incluye el programa */}
       <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-150">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center space-y-3">
-            <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">Qué incluye</span>
             <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight">¿Qué obtienes exactamente al inscribirte?</h2>
             <p className="text-sm text-stone-500 font-light">Herramientas estructuradas de calidad clínica adaptadas al hogar.</p>
           </div>
@@ -284,7 +197,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           <div className="text-center space-y-3">
-            <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold">Tu recorrido, etapa por etapa</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-carbon-title tracking-tight text-center">
               8 etapas, un mismo acompañamiento
             </h2>
@@ -305,16 +217,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Prepara tu cuerpo antes de buscar el embarazo
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">llegar sin déficits.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">priorizar ácido fólico, hierro, yodo, vitamina D y zinc, cuidar tu microbiota y ajustar hábitos de fertilidad.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -327,16 +229,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Sobrevive al primer trimestre sin dejar de nutrir a tu bebé
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">náuseas y cansancio.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">aliviar las náuseas con seguridad y sostener tu energía cuando baja el apetito.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -349,16 +241,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Deja de preguntarte si comes bien
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">la duda constante.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">armar comidas que cubren hierro, calcio, DHA, colina y fibra, y ordenar tu semana.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -371,16 +253,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Maneja las molestias del embarazo con comida
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">estreñimiento, acidez, reflujo y antojos.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">abordarlos con estrategias prácticas de alimentación.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -393,16 +265,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Aborda la diabetes gestacional con información clara
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">el susto del diagnóstico.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">entenderla, distribuir tus carbohidratos y acompañar tu monitoreo con calma.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -415,16 +277,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Llega al parto preparada para lo que viene
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">la recta final a ciegas.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">ajustar tu alimentación, entender la extracción prenatal de calostro y prepararte para la lactancia.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -437,16 +289,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Recupérate en el posparto sin olvidarte de ti
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">el puerperio en que la madre queda al final.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">reponer reservas, recuperar energía y cuidar tu bienestar físico y emocional.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -459,69 +301,17 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Alimenta tu lactancia sin caer en los mitos
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4">
-                  <div className="md:col-span-4 flex items-start gap-2 bg-orange-50/60 p-3 rounded-xl border border-orange-100/40">
-                    <span className="text-xs font-bold text-orange-700 uppercase tracking-wider shrink-0 mt-0.5">Resuelve:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed font-medium">las mil versiones sobre qué comer.</span>
-                  </div>
-                  <div className="md:col-span-8 flex items-start gap-2 bg-[#6FA987]/10 p-3 rounded-xl border border-[#6FA987]/10">
-                    <span className="text-xs font-bold text-[#4B7D60] uppercase tracking-wider shrink-0 mt-0.5">Logras:</span>
-                    <span className="text-xs text-stone-700 leading-relaxed">alimentarte bien, separar mitos de evidencia y sostener tu energía.</span>
-                  </div>
-                </div>
               </div>
             </div>
 
           </div>
 
-          {/* Franja "Por qué esto no es más información de internet" */}
-          <div className="bg-stone-900 text-stone-100 rounded-3xl p-8 sm:p-12 shadow-xl border border-stone-800 space-y-8 mt-12 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
-            <div className="text-center space-y-2">
-              <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">Diferenciación clave</span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Por qué esto no es más información de internet
-              </h3>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-4">
-              <div className="space-y-2.5">
-                <div className="w-8 h-8 rounded-full bg-naranja/20 text-naranja flex items-center justify-center font-bold text-sm">1</div>
-                <h4 className="font-serif font-bold text-white text-base">Ordenada y validada</h4>
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
-                  No necesitas más información, la necesitas ordenada por tu etapa y validada por una nutricionista clínica.
-                </p>
-              </div>
-              
-              <div className="space-y-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#6FA987]/20 text-[#6FA987] flex items-center justify-center font-bold text-sm">2</div>
-                <h4 className="font-serif font-bold text-white text-base">Al grano</h4>
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
-                  Videos cortos y directos. Ves solo lo de tu momento.
-                </p>
-              </div>
-              
-              <div className="space-y-2.5">
-                <div className="w-8 h-8 rounded-full bg-violeta/20 text-violeta flex items-center justify-center font-bold text-sm">3</div>
-                <h4 className="font-serif font-bold text-white text-base">Cobertura completa</h4>
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
-                  Cubre de la preconcepción a la lactancia y situaciones como diabetes gestacional. Tu etapa siempre está.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex justify-center pt-4">
-              <a
-                href="#planes-precios"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('planes-precios')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-naranja hover:bg-orange-500 text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all"
-              >
-                Ver los planes <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+          <img
+            src={IMG_POSPARTO}
+            alt="Katherinne en el posparto, llevando a su bebé en un portabebé sin que se vea su cara"
+            width="1050" height="1400" loading="lazy"
+            className="w-full max-w-sm mx-auto h-auto rounded-3xl"
+          />
 
         </div>
       </section>
@@ -530,7 +320,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       <section className="py-12 sm:py-20 bg-white border-t border-stone-200/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">Capturas reales</span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Así se ve tu espacio KEM Mom</h2>
             <p className="text-sm sm:text-base text-stone-500 font-light">
               Al comprar, entras a un espacio privado con tu correo. Esto es lo que vas a encontrar.
@@ -585,28 +374,142 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
 
       <ChristmasGiftSection variant="mom" />
 
+      {/* Así te acompaño */}
+      <section className="py-12 sm:py-20 bg-white border-t border-stone-100" id="asi-te-acompano">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Así te acompaño</h2>
+            <p className="text-base text-stone-600 leading-relaxed">Soy nutricionista clínica, con magíster en Alimentación y Nutrición (INTA, Universidad de Chile). En el Plan Completo te acompaño yo, de forma individual.</p>
+            {[
+              { Icon: Users, titulo: 'Sesiones conmigo', texto: '3 sesiones individuales online, con pauta e indicaciones personalizadas para tu etapa.' },
+              { Icon: Mail, titulo: 'Tus dudas resueltas', texto: 'me escribes por correo durante 3 meses y te respondo en 48 horas hábiles.' },
+              { Icon: BookOpen, titulo: 'Material para entre sesiones', texto: '12 meses de acceso a las 8 etapas, con videos cortos, guías y recetarios.' },
+            ].map(({ Icon, titulo, texto }) => (
+              <div key={titulo} className="flex gap-4 p-5 rounded-2xl border border-stone-200/70 bg-[#FBF9F6]">
+                <Icon className="w-5 h-5 text-naranja shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-sm text-stone-600 leading-relaxed"><strong className="text-carbon-title">{titulo}:</strong> {texto}</p>
+              </div>
+            ))}
+          </div>
+          <div className="lg:col-span-5">
+            <img
+              src={IMG_GESTACION}
+              alt="Katherinne embarazada en su casa"
+              width="1050" height="1400" loading="lazy"
+              className="w-full max-w-sm mx-auto h-auto rounded-3xl"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ¿Es para ti? */}
+      <section className="py-12 sm:py-16 bg-white border-t border-stone-100" id="es-para-ti">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight text-center">¿Es para ti?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl border border-stone-200/70 p-6 space-y-3">
+              <h3 className="font-serif text-lg font-bold text-carbon-title">Es para ti si:</h3>
+              {['Quieres saber qué comer en cada etapa, sin buscar en mil páginas.', 'Prefieres que una nutricionista te acompañe y te responda.', 'Estás planificando un embarazo, embarazada o en lactancia.'].map((t) => (
+                <p key={t} className="flex gap-2 text-sm text-stone-600"><Check className="w-4 h-4 text-verde shrink-0 mt-0.5" aria-hidden="true" />{t}</p>
+              ))}
+            </div>
+            <div className="rounded-2xl border border-stone-200/70 p-6 space-y-3">
+              <h3 className="font-serif text-lg font-bold text-carbon-title">No es para ti si:</h3>
+              {['Buscas una dieta para bajar de peso durante el embarazo.', 'Necesitas atención por una urgencia o una complicación médica.'].map((t) => (
+                <p key={t} className="flex gap-2 text-sm text-stone-600"><X className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />{t}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 7. Planes y Precios */}
       <section className="py-10 sm:py-12 bg-[#FBF9F6]" id="planes-precios">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           <div className="text-center space-y-2">
-            <span className="text-naranja font-mono text-xs uppercase tracking-widest font-bold">Precios transparentes</span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Elige el nivel de acompañamiento</h2>
             <p className="text-sm text-stone-500 max-w-md mx-auto font-light">Valores en pesos chilenos (CLP). Pago seguro vía Flow.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-start">
+          <p className="font-serif text-lg sm:text-xl text-carbon-title text-center max-w-2xl mx-auto leading-relaxed pb-3">Imagina llegar a tu próximo control sabiendo qué comer, con tus dudas resueltas y alguien que conoce tu caso.</p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr_1fr] gap-6 max-w-6xl mx-auto items-start">
             
+            {/* Card 2: Plan Acompañamiento - DESTACADO */}
+            <div id="plan-completo" className="scroll-mt-28 bg-white rounded-3xl border-2 border-naranja py-7 px-7 sm:p-8 flex flex-col relative text-left">
+              <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-naranja text-white font-mono text-[9px] font-bold px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
+                Recomendado
+              </div>
+
+              <div className="space-y-4 text-left">
+                <div>
+                  <h3 className="font-serif text-3xl font-bold text-carbon-title leading-tight">Plan Completo + Acompañamiento</h3>
+                  <p className="text-sm text-stone-600 mt-1">Te acompaño de forma personal en tu etapa</p>
+                </div>
+
+                <div className="bg-naranja/10 p-4 rounded-xl text-center space-y-1">
+                  <p className="inline-block text-[11px] font-bold text-orange-800 bg-white px-2.5 py-1 rounded-full">Precio de oferta hasta el 31 de enero de 2027</p>
+                  <p className="text-sm text-stone-500 line-through">$217.000</p>
+                  <p className="font-serif text-3xl font-extrabold text-[#2D3142] leading-tight">12 cuotas sin interés de $14.990</p>
+                  <p className="text-xs text-stone-600">Total $179.880 (mismo precio al contado)</p>
+                </div>
+
+                <div className="bg-[#6FA987]/10 p-4 rounded-xl space-y-1">
+                  <p className="text-sm font-bold text-carbon-title">¿Sale a cuenta?</p>
+                  <p className="text-xs text-stone-700 leading-relaxed">3 consultas online sueltas suman $105.000 ($90.000 con Fonasa). El Plan Completo incluye esas 3 sesiones, más 12 meses de material y 3 meses de respuestas a tus dudas por correo.</p>
+                </div>
+
+                <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>3 sesiones individuales online con Katherinne.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>Pauta de alimentación e indicaciones personalizadas para tu etapa.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>Respuesta a tus dudas por correo durante 3 meses, en 48 horas hábiles.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>Acceso por 12 meses a las 8 etapas, con presentaciones y videos resumen.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>Guías, recetarios y checklists.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
+                    <span>Agenda preferente para tus sesiones.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-4">
+                <a
+                  href={urls.momAcompañamiento}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => handleCheckoutClick(e, 'KEM Mom Acompañamiento', urls.momAcompañamiento)}
+                  className="w-full min-h-[48px] py-3.5 px-3 rounded-xl bg-[#CF5F13] hover:bg-[#B54E0A] text-white font-bold text-[14px] transition-colors flex items-center justify-center text-center leading-snug cursor-pointer"
+                  id="mom-checkout-acompanamiento"
+                >
+                  Quiero el Plan Completo
+                </a>
+              </div>
+
+            </div>
+
             {/* Card 1: Plan Esencial */}
             <div className="bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-naranja/40 hover:shadow-md transition-all text-left">
               
               <div className="space-y-4 text-left">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold uppercase tracking-wider inline-block">
-                    Plan Esencial (asíncrono)
-                  </span>
-                  <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2 text-left">Programa KEM Mom (para gestantes y familias)</h3>
-                  <p className="text-xs text-stone-500 mt-1 text-left">Avanza a tu ritmo.</p>
+                  <h3 className="font-serif text-xl font-bold text-carbon-title">Plan Esencial</h3>
+                  <p className="text-xs text-stone-500 mt-1">Solo el material, sin acompañamiento</p>
                 </div>
 
                 <div className="bg-stone-50 p-3 rounded-xl border border-stone-100 flex flex-col items-center justify-center text-center gap-0.5">
@@ -614,8 +517,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                     <span className="text-xs font-bold text-stone-400 font-sans">CLP</span>
                     <span className="text-3xl font-serif font-extrabold text-[#2D3142] tracking-tight whitespace-nowrap">${priceEsencial}</span>
                   </div>
-                  <span className="text-xs text-stone-500 font-medium">Pago único</span>
-                  <span className="text-[11px] text-stone-500 font-normal">Paga en cuotas con tu tarjeta de crédito, según las condiciones de tu banco</span>
+                  <span className="text-xs text-stone-500 font-medium">o 12 cuotas sin interés de $8.083 aprox. (mismo precio al contado)</span>
                 </div>
 
                 <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
@@ -640,71 +542,10 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => handleCheckoutClick(e, 'KEM Mom Esencial', urls.momEsencial)}
-                  className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-stone-900 text-white font-bold text-[14px] tracking-[0.02em] uppercase hover:bg-stone-800 transition-colors cursor-pointer flex items-center justify-center text-center leading-snug"
+                  className="w-full min-h-[48px] py-3 px-4 rounded-xl border-2 border-stone-800 bg-white text-stone-900 font-bold text-[14px] hover:bg-stone-50 transition-colors cursor-pointer flex items-center justify-center text-center leading-snug"
                   id="mom-checkout-esencial"
                 >
-                  Inscribirme al Plan Esencial
-                </a>
-              </div>
-
-            </div>
-
-            {/* Card 2: Plan Acompañamiento - DESTACADO */}
-            <div className="bg-white rounded-3xl border-2 border-naranja py-5 px-6 sm:p-6 flex flex-col shadow-xl relative transform md:scale-102 ring-2 ring-naranja/20 text-left">
-              <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-naranja text-white font-mono text-[9px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
-                Altamente recomendado
-              </div>
-
-              <div className="space-y-4 text-left">
-                <div>
-                  <span className="px-3 py-1 rounded-full bg-naranja/10 text-naranja text-[10px] font-bold uppercase tracking-wider inline-block">
-                    Plan Completo + Acompañamiento (para gestantes y familias)
-                  </span>
-                  <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2 text-left">Programa KEM Mom (para gestantes y familias)</h3>
-                  <p className="text-xs text-stone-500 mt-1 text-left">Todo el programa más seguimiento individual con Katherinne.</p>
-                </div>
-
-                <div className="bg-gradient-to-tr from-naranja/5 to-naranja/15 p-3 rounded-xl border border-naranja/10 flex flex-col items-center justify-center text-center gap-0.5">
-                  <div className="flex items-baseline justify-center gap-1.5">
-                    <span className="text-xs font-bold text-naranja font-sans">CLP</span>
-                    <span className="text-3xl font-serif font-extrabold text-[#2D3142] tracking-tight whitespace-nowrap">${priceAcompañamiento}</span>
-                  </div>
-                  <span className="text-xs text-stone-500 font-medium">Pago único</span>
-                  <span className="text-[11px] text-stone-500 font-normal">Paga en cuotas con tu tarjeta de crédito, según las condiciones de tu banco</span>
-                </div>
-
-                <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
-                    <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
-                    <span>3 sesiones clínicas individuales online con Katherinne, con pauta e indicaciones personalizadas, agendadas en los momentos clave de tu etapa.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
-                    <span>Respuesta a tus dudas de alimentación y suplementación por correo durante 3 meses, en un plazo de 48 horas hábiles.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-naranja shrink-0 font-bold mt-0.5" />
-                    <span>Agenda preferente para tus sesiones.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-4">
-                <a
-                  href={urls.momAcompañamiento}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => handleCheckoutClick(e, 'KEM Mom Acompañamiento', urls.momAcompañamiento)}
-                  className="w-full min-h-[48px] py-3.5 px-3 rounded-xl bg-gradient-to-r from-[#F2994A] via-orange-500 to-[#E86A58] text-white font-extrabold text-[14px] tracking-[0.02em] uppercase shadow-xl hover:shadow-2xl hover:shadow-orange-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ring-4 ring-orange-300/60 flex items-center justify-center gap-1.5 text-center leading-snug cursor-pointer group"
-                  id="mom-checkout-acompanamiento"
-                >
-                  <Sparkles className="w-4 h-4 text-amber-100 group-hover:rotate-12 transition-transform shrink-0" />
-                  <span>Inscribirme al Plan Completo</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                  Quiero solo el material
                 </a>
               </div>
 
@@ -715,7 +556,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
               
               <div className="space-y-4 text-left">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold uppercase tracking-wider inline-block">
+                  <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold inline-block">
                     Sesión individual online
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2 text-left">Consulta clínica 1:1</h3>
@@ -756,17 +597,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </ul>
               </div>
 
-              <div className="mt-4">
-                <a
-                  href={urls.momConsulta}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#2D3142] hover:bg-[#1E212D] text-white font-bold text-[14px] tracking-[0.02em] uppercase transition-colors shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center text-center leading-snug"
-                  id="mom-checkout-consulta"
-                >
-                  AGENDA AQUÍ
-                </a>
-              </div>
 
             </div>
 
@@ -805,26 +635,16 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         </div>
       </section>
 
-      {/* 8. Qué NO incluye - Gestión de expectativas y confianza real */}
-      <section className="py-16 bg-white border-y border-stone-100">
+      {/* Lo que dicen */}
+      <section className="py-12 sm:py-16 bg-white border-t border-stone-100" id="lo-que-dicen">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="bg-amber-50 rounded-2xl p-6 sm:p-8 border border-amber-200/90 text-sm leading-relaxed text-stone-700 font-sans space-y-4 shadow-2xs">
-            <h4 className="font-serif font-bold text-amber-800 text-lg flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-605" />
-              Gestión de expectativas: lo que NO incluye este programa
-            </h4>
-            
-            <p className="text-xs text-stone-600 font-light">
-              Para que sepas exactamente qué esperar, esto es lo que el programa no incluye:
-            </p>
-
-            <ul className="space-y-2 text-xs text-stone-600 pl-4 list-disc font-light">
-              <li><strong>No reemplaza consultas clínicas ginecológicas</strong> ni controles obstétricos presenciales de matronería o medicina general.</li>
-              <li><strong>No incluye dietas para bajar de peso rápido ni planes restrictivos.</strong></li>
-              <li><strong>No provee seguimiento clínico personalizable fuera de las sesiones contempladas</strong> en el plan de acompañamiento activo contratado.</li>
-              <li><strong>No incluye evaluaciones médicas de emergencias o partos</strong>, las cuales deben ser dirigidas de urgencia a tu centro de salud habitual.</li>
-            </ul>
-          </div>
+          <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight text-center">Lo que dicen</h2>
+          {MOM_TESTIMONIOS.map((t) => (
+            <figure key={t.firma} className="rounded-2xl border border-stone-200/70 bg-[#FBF9F6] p-6 sm:p-8 space-y-3">
+              <blockquote className="font-serif text-lg text-stone-700 leading-relaxed">“{t.texto}”</blockquote>
+              <figcaption className="text-sm text-stone-500">{t.firma}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -879,17 +699,16 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       <section className="py-16 bg-white border-t border-stone-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-6 sm:p-10 rounded-2xl bg-[#FBF9F6]/80 border border-stone-200/50 flex flex-col sm:flex-row items-center gap-8">
-            <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 border-4 border-white shadow-md relative">
+            <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 relative">
               <img 
                 src="https://lh3.googleusercontent.com/d/1toiIEgGroES39InEcNVkgpKrEYjwrybk" 
                 alt="Katherinne Elgueta Mora" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute -bottom-1 -right-1 bg-verde text-white p-1 rounded-full"><Award className="w-3.5 h-3.5" /></div>
             </div>
             <div className="space-y-3 text-center sm:text-left">
-              <span className="px-2 py-0.5 rounded-full bg-naranja/10 text-naranja text-[9px] font-bold uppercase tracking-wider font-mono">Tu nutricionista</span>
+              <span className="px-2 py-0.5 rounded-full bg-naranja/10 text-naranja text-[9px] font-bold font-mono">Tu nutricionista</span>
               <h4 className="font-serif text-lg font-bold text-carbon-title">Sobre Katherinne Elgueta Mora</h4>
               <p className="text-xs text-[#514F5C] leading-relaxed font-light">
                 Nutricionista con magíster en el INTA (U. de Chile), con experiencia clínica en nutrición materna e infantil y un trato cercano.
@@ -904,7 +723,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center space-y-3">
-            <span className="text-[#6FA987] font-mono text-xs uppercase tracking-widest font-bold font-sans">Derribando objeciones</span>
             <h2 className="font-serif text-3xl font-semibold text-carbon-title tracking-tight">Preguntas frecuentes - KEM Mom</h2>
             <p className="text-xs text-stone-505 font-light">Resolvemos con total transparencia tus principales dudas iniciales.</p>
           </div>

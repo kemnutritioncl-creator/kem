@@ -54,7 +54,7 @@ export default function ConsultationOptions({
       : 'grid grid-cols-1 md:grid-cols-2 gap-6 text-left items-stretch';
 
   const baseActionBtnClass =
-    'w-full min-h-[48px] py-2.5 px-3 rounded-xl font-bold text-[14px] leading-snug text-center uppercase tracking-[0.02em] transition-colors flex items-center justify-center gap-1.5 whitespace-normal break-words';
+    'w-full min-h-[48px] py-2.5 px-3 rounded-xl font-bold text-[14px] leading-snug text-center transition-colors flex items-center justify-center gap-1.5 whitespace-normal break-words';
 
   return (
     <div className={gridClass}>
@@ -98,7 +98,7 @@ export default function ConsultationOptions({
               rel="noopener noreferrer"
               className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
-              PAGAR CONSULTA ONLINE
+              Pagar consulta online
             </a>
           ) : (
             <button
@@ -119,7 +119,7 @@ export default function ConsultationOptions({
               className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              <span>AGENDA AQUÍ</span>
+              <span>Agenda aquí</span>
             </a>
           )}
         </div>
@@ -187,7 +187,7 @@ export default function ConsultationOptions({
               rel="noopener noreferrer"
               className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
-              PAGAR CONSULTA PRESENCIAL
+              Pagar consulta presencial
             </a>
           ) : (
             <button
@@ -208,7 +208,7 @@ export default function ConsultationOptions({
               className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              <span>AGENDAR PRESENCIAL</span>
+              <span>Agendar presencial</span>
             </a>
           )}
         </div>

@@ -62,7 +62,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Upper footer grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-4">
@@ -84,7 +84,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
                     <span className="font-serif font-semibold text-xl text-white block leading-none">
                       KEM Nutrition
                     </span>
-                    <span className="text-[10px] font-mono tracking-widest text-[#6FA987] uppercase font-bold block mt-0.5">
+                    <span className="text-[10px] font-mono text-[#6FA987] font-bold block mt-0.5">
                       Academy
                     </span>
                   </div>
@@ -245,7 +245,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
           <div className="bg-stone-800/50 rounded-xl p-4 flex gap-3 text-xs text-stone-400/95 leading-relaxed">
             <ShieldAlert className="w-5 h-5 text-naranja shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold text-[#F2994A] block mb-1 uppercase tracking-wider text-[10px]">
+              <span className="font-semibold text-[#F2994A] block mb-1 text-[10px]">
                 Aviso importante de responsabilidad médica
               </span>
               El contenido informativo de {SHOW_KEM_PRO ? 'KEM Mom y KEM Pro' : 'KEM Mom'} (videos, guías, checklists y recetarios) es informativo y general. No reemplaza la consulta clínica individualizada ni los controles ginecológicos, obstétricos, de matronería o pediátricos. Las indicaciones personalizadas se entregan solo en las consultas clínicas individuales con Katherinne Elgueta Mora, nutricionista. Ante cualquier síntoma o urgencia, acude a tu centro de salud.
@@ -284,8 +284,6 @@ Visítanos en: https://kemnutritionacademy.com/`;
           </div>
           <div className="flex gap-4">
             <span className="cursor-default">Chile</span>
-            <span aria-hidden="true">|</span>
-            <span className="cursor-default">Evidencia y confianza</span>
           </div>
         </div>
 

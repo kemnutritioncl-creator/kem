@@ -78,7 +78,7 @@ https://kemnutritionacademy.com/`;
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono tracking-widest text-[#6FA987] uppercase font-bold block">
+              <span className="text-[10px] font-mono text-[#6FA987] font-bold block">
                 Guía de inicio gratuita - Edición 2026
               </span>
               <h3 className="font-serif text-base sm:text-lg font-bold text-white leading-tight">
@@ -185,7 +185,7 @@ https://kemnutritionacademy.com/`;
               
               {/* Header Hero of Guide */}
               <div className="bg-gradient-to-br from-bg-warm to-stone-100 rounded-2xl p-6 sm:p-8 border border-stone-200 text-center space-y-4">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#6FA987] uppercase">
+                <span className="text-xs font-mono font-bold text-[#6FA987] ">
                   Guía de inicio - Consulta gratuita
                 </span>
                 <h2 className="font-serif text-2xl sm:text-4xl text-stone-900 font-bold tracking-tight">
@@ -199,15 +199,15 @@ https://kemnutritionacademy.com/`;
                 <div className="flex flex-wrap justify-center gap-4 sm:gap-6 pt-4">
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
                     <span className="block font-serif font-extrabold text-2xl text-naranja">12</span>
-                    <span className="text-[11px] text-stone-500 font-medium uppercase tracking-wider">Páginas</span>
+                    <span className="text-[11px] text-stone-500 font-medium ">Páginas</span>
                   </div>
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
                     <span className="block font-serif font-extrabold text-2xl text-[#6FA987]">9</span>
-                    <span className="text-[11px] text-stone-500 font-medium uppercase tracking-wider">Nutrientes</span>
+                    <span className="text-[11px] text-stone-500 font-medium ">Nutrientes</span>
                   </div>
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
                     <span className="block font-serif font-extrabold text-2xl text-violeta">1</span>
-                    <span className="text-[11px] text-stone-500 font-medium uppercase tracking-wider">Tabla maestra</span>
+                    <span className="text-[11px] text-stone-500 font-medium ">Tabla maestra</span>
                   </div>
                 </div>
 
@@ -228,21 +228,21 @@ https://kemnutritionacademy.com/`;
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div className="bg-stone-50 p-4 rounded-xl border border-stone-200">
-                    <span className="text-[10px] font-mono font-bold text-naranja uppercase">Etapa 1 - 270 días</span>
+                    <span className="text-[10px] font-mono font-bold text-naranja ">Etapa 1 - 270 días</span>
                     <h4 className="font-serif font-bold text-stone-900 mt-1">Embarazo</h4>
                     <p className="text-xs text-stone-500 mt-1 font-light leading-relaxed">
                       Formación del tubo neural, la placenta y las reservas de hierro del bebé.
                     </p>
                   </div>
                   <div className="bg-stone-50 p-4 rounded-xl border border-stone-200">
-                    <span className="text-[10px] font-mono font-bold text-[#6FA987] uppercase">Etapa 2 - 365 días</span>
+                    <span className="text-[10px] font-mono font-bold text-[#6FA987] ">Etapa 2 - 365 días</span>
                     <h4 className="font-serif font-bold text-stone-900 mt-1">Primer año</h4>
                     <p className="text-xs text-stone-500 mt-1 font-light leading-relaxed">
                       Lactancia, alimentación complementaria y crecimiento acelerado.
                     </p>
                   </div>
                   <div className="bg-stone-50 p-4 rounded-xl border border-stone-200">
-                    <span className="text-[10px] font-mono font-bold text-violeta uppercase">Etapa 3 - 365 días</span>
+                    <span className="text-[10px] font-mono font-bold text-violeta ">Etapa 3 - 365 días</span>
                     <h4 className="font-serif font-bold text-stone-900 mt-1">Segundo año</h4>
                     <p className="text-xs text-stone-500 mt-1 font-light leading-relaxed">
                       Consolidación de hábitos alimentarios y curva de crecimiento.
@@ -262,7 +262,7 @@ https://kemnutritionacademy.com/`;
               <div className="pt-2 flex justify-center">
                 <button
                   onClick={() => setActiveTab('tabla')}
-                  className="px-6 py-3 rounded-full bg-naranja hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-full bg-naranja hover:bg-orange-600 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <span>Ver la tabla maestra de dosificación</span>
                   <ChevronRight className="w-4 h-4" />
@@ -276,7 +276,7 @@ https://kemnutritionacademy.com/`;
           {activeTab === 'cronologia' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-stone-200 pb-3">
-                <span className="text-xs font-mono font-bold text-[#6FA987] uppercase tracking-wider">Cronología</span>
+                <span className="text-xs font-mono font-bold text-[#6FA987] ">Cronología</span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">Cuándo entra cada cosa</h3>
                 <p className="text-xs text-stone-500 font-light mt-1">
                   Los suplementos del embarazo no empiezan todos el mismo día. Cada uno tiene una ventana en la que sirve y fuera de la cual estorba o no aporta.
@@ -358,7 +358,7 @@ https://kemnutritionacademy.com/`;
           {activeTab === 'tabla' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-stone-200 pb-3">
-                <span className="text-xs font-mono font-bold text-naranja uppercase tracking-wider">La página que importa</span>
+                <span className="text-xs font-mono font-bold text-naranja ">La página que importa</span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">Tabla maestra de dosificación</h3>
                 <p className="text-xs text-stone-500 font-light mt-1">
                   Valores de referencia para población chilena sana. Ácido fólico, hierro, calcio y vitamina D siguen la Guía Perinatal del MINSAL.
@@ -474,7 +474,7 @@ https://kemnutritionacademy.com/`;
           {activeTab === 'nutrientes' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-stone-200 pb-3">
-                <span className="text-xs font-mono font-bold text-[#6FA987] uppercase tracking-wider">Detalle técnico</span>
+                <span className="text-xs font-mono font-bold text-[#6FA987] ">Detalle técnico</span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">Nutriente por nutriente</h3>
                 <p className="text-xs text-stone-500 font-light mt-1">
                   Para qué sirve, cuándo tomarlo y qué lo bloquea.
@@ -568,7 +568,7 @@ https://kemnutritionacademy.com/`;
           {activeTab === 'mitos' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-stone-200 pb-3">
-                <span className="text-xs font-mono font-bold text-rose-600 uppercase tracking-wider">Higiene informativa</span>
+                <span className="text-xs font-mono font-bold text-rose-600 ">Higiene informativa</span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">Lo que se vende y no tiene respaldo</h3>
                 <p className="text-xs text-stone-500 font-light mt-1">
                   Una guía de suplementos sirve igual de poco si solo te dice qué comprar. Esta es la lista de lo que se promociona a embarazadas sin evidencia que lo sostenga.
@@ -633,7 +633,7 @@ https://kemnutritionacademy.com/`;
           {activeTab === 'rutina' && (
             <div className="space-y-6 animate-fade-in">
               <div className="border-b border-stone-200 pb-3">
-                <span className="text-xs font-mono font-bold text-[#6FA987] uppercase tracking-wider">Aplicación práctica</span>
+                <span className="text-xs font-mono font-bold text-[#6FA987] ">Aplicación práctica</span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">Tu día, hora por hora</h3>
                 <p className="text-xs text-stone-500 font-light mt-1">
                   Ejemplo de distribución para una mujer en segundo trimestre con hierro, calcio y vitamina D indicados.
@@ -715,14 +715,14 @@ https://kemnutritionacademy.com/`;
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={handlePrint}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-full border border-stone-300 hover:bg-stone-200 text-stone-700 font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-full border border-stone-300 hover:bg-stone-200 text-stone-700 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Imprimir / Guardar guía</span>
             </button>
             <button
               onClick={onClose}
-              className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs transition-colors cursor-pointer"
             >
               Cerrar guía
             </button>

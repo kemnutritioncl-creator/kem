@@ -5,6 +5,7 @@
 
 import React, { useEffect } from 'react';
 import { CALENDLY_URL } from '../config';
+import { LOGO_PEDIATRIC } from '../logos';
 import ConsultationOptions from './ConsultationOptions';
 import {
   Sparkles,
@@ -58,13 +59,8 @@ export default function PediatricView() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#5DA88C]/15 border border-[#5DA88C]/30 text-[#3F7E66]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span className="text-xs font-bold uppercase tracking-wider">KEM Pediatric</span>
-              </div>
-
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-carbon-title font-semibold tracking-tight">
-                KEM Pediatric
+              <h1>
+                <img src={LOGO_PEDIATRIC} alt="KEM Pediatric" width={900} height={565} className="w-full max-w-[340px] h-auto mx-auto lg:mx-0" />
               </h1>
 
               <p className="text-base sm:text-xl text-[#514F5C] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
@@ -80,7 +76,7 @@ export default function PediatricView() {
                   id="pediatric-hero-agenda"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>AGENDA AQUÍ</span>
+                  <span>Agenda aquí</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
@@ -112,7 +108,7 @@ export default function PediatricView() {
       <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-3">
-            <span className="text-[#5DA88C] font-mono text-xs uppercase tracking-widest font-bold">
+            <span className="text-[#5DA88C] font-mono text-xs font-bold">
               Áreas de atención
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
@@ -191,7 +187,7 @@ export default function PediatricView() {
       <section className="py-12 sm:py-20 bg-[#FBF9F6] border-y border-stone-150">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-3">
-            <span className="text-[#5DA88C] font-mono text-xs uppercase tracking-widest font-bold">
+            <span className="text-[#5DA88C] font-mono text-xs font-bold">
               Paso a paso
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
@@ -234,7 +230,7 @@ export default function PediatricView() {
       <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
           <div className="space-y-3">
-            <span className="text-[#5DA88C] font-mono text-xs uppercase tracking-widest font-bold">
+            <span className="text-[#5DA88C] font-mono text-xs font-bold">
               Atención
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
@@ -283,7 +279,7 @@ export default function PediatricView() {
               id="pediatric-footer-agenda"
             >
               <Calendar className="w-4 h-4" />
-              <span>AGENDA AQUÍ</span>
+              <span>Agenda aquí</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
