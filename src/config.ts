@@ -40,7 +40,7 @@ export const CHECKOUT_URLS: CheckoutUrls = {
 };
 
 export const REGALO_NAVIDAD = {
-  activoHasta: '2026-12-23T23:59:59-03:00',
+  activoHasta: '2026-12-25T23:59:59-03:00',
   esencial: {
     precio: '82.450',
     precioNormal: '97.000',

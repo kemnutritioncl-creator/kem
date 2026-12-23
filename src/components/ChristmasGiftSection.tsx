@@ -111,7 +111,7 @@ const ChristmasGiftSection: React.FC<ChristmasGiftSectionProps> = ({ variant = '
           </h2>
 
           <p className={`text-sm sm:text-base font-light leading-relaxed ${giftTheme.description}`}>
-            Regálale a una futura mamá acompañamiento nutricional para su embarazo. 15% de descuento de lanzamiento hasta el 23 de diciembre. Al pagar, escribe el nombre de quien recibe el regalo y te enviaremos por correo una gift card para entregar.
+            Regálale a una futura mamá acompañamiento nutricional para su embarazo. 15% de descuento de lanzamiento hasta el 25 de diciembre. Al pagar, escribe el nombre de quien recibe el regalo y te enviaremos por correo una gift card para entregar.
           </p>
 
           <div className="pt-2 space-y-2.5 flex flex-col items-center">
