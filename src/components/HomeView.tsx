@@ -242,13 +242,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center animate-fade-in">
             {/* Left Column Content */}
             <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-stone-200/85 shadow-xs">
-                <span className="w-2.5 h-2.5 rounded-full bg-verde" />
-                <span className="text-xs font-bold text-carbon-title font-sans">
-                  KEM Nutrition
-                </span>
-              </div>
-
               {/* Main Heading */}
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.12] text-carbon-title font-semibold tracking-tight">
                 KEM Nutrition
@@ -256,7 +249,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
               {/* Subheading */}
               <p className="text-base sm:text-lg text-carbon-body leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica (INTA, Universidad de Chile).
+                Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile).
               </p>
 
               {/* Main CTA */}
@@ -292,7 +285,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                 <div className="absolute inset-2 rounded-[36px] overflow-hidden flex flex-col justify-end">
                   <img
                     src="https://lh3.googleusercontent.com/d/1iUpZgXRYoC2DVXyacp42xhxEFgqahxuC"
-                    alt="Katherinne Elgueta Mora - KEM Nutrition"
+                    alt="Katherinne Elgueta Mora, KEM Nutrition"
                     className="w-full h-full object-cover object-center scale-102 hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                   />
@@ -334,10 +327,10 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
       </section>
 
       {/* 3. Barra de respaldo (Sello de credibilidad) */}
-      <section className="bg-gradient-to-b from-stone-50 to-white py-12 border-y border-stone-150/70" id="sello-docente-section">
+      <section className="bg-gradient-to-b from-stone-50 to-white py-12 border-y border-stone-200/70" id="sello-experiencia-section">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-carbon-title tracking-tight">
-            Más de 14 años de experiencia clínica y docente en nutrición, desde la gestación hasta la adultez
+            Más de 14 años de experiencia clínica en nutrición, desde la gestación hasta la adultez
           </h2>
         </div>
       </section>
@@ -359,7 +352,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             {/* Right Story details */}
             <div className="lg:col-span-7 space-y-6 scroll-reveal opacity-0 translate-y-8 transition-all duration-700">
               <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
-                La profesional tras KEM Nutrition
+                Quién está detrás de KEM Nutrition
               </h2>
 
               <p className="text-base text-carbon-body leading-relaxed font-light">
@@ -367,13 +360,13 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
               </p>
 
               <div className="pt-4 border-t border-stone-200">
-                <h5 className="text-xs font-bold text-carbon-title tracking-wide mb-2">Credenciales científicas</h5>
+                <h5 className="text-xs font-bold text-carbon-title tracking-wide mb-2">Formación</h5>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-stone-600">
                   <li className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Nutricionista, licenciada en Nutrición y Dietética.
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, INTA, Universidad de Chile.
+                    <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Magíster en Nutrición y Alimentos, mención Nutrición Clínica, INTA, Universidad de Chile.
                   </li>
                 </ul>
               </div>
@@ -410,16 +403,16 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           {/* Highlights card badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
             <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl backdrop-blur-xs">
-              <span className="block font-serif text-2xl font-bold text-naranja">12</span>
-              <span className="text-[11px] text-stone-400 font-medium">Páginas de contenido</span>
+              <span className="block font-serif text-2xl font-bold text-naranja">6</span>
+              <span className="text-[11px] text-stone-400 font-medium">Secciones para leer</span>
             </div>
             <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl backdrop-blur-xs">
-              <span className="block font-serif text-2xl font-bold text-[#6FA987]">9</span>
-              <span className="text-[11px] text-stone-400 font-medium">Nutrientes analizados</span>
+              <span className="block font-serif text-2xl font-bold text-[#6FA987]">8</span>
+              <span className="text-[11px] text-stone-400 font-medium">Nutrientes con sus dosis</span>
             </div>
             <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl backdrop-blur-xs">
-              <span className="block font-serif text-2xl font-bold text-violet-400">4</span>
-              <span className="text-[11px] text-stone-400 font-medium">Etapas y trimestres</span>
+              <span className="block font-serif text-2xl font-bold text-violet-400">5</span>
+              <span className="text-[11px] text-stone-400 font-medium">Momentos clave</span>
             </div>
             <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl backdrop-blur-xs">
               <span className="block font-serif text-2xl font-bold text-amber-300">2026</span>
@@ -442,7 +435,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
           <p className="text-[11px] text-stone-400 font-light inline-flex items-center justify-center gap-1.5">
             <Check className="w-3.5 h-3.5 text-[#6FA987] shrink-0" />
-            <span>Acceso 100% libre y gratuito sin suscripción de correo, basado en Guía Perinatal MINSAL y revisiones sistemáticas</span>
+            <span>Gratis y sin dejar tu correo. Basada en la Guía Perinatal del MINSAL y revisiones sistemáticas.</span>
           </p>
 
           <div className="pt-8 border-t border-white/10 flex flex-wrap justify-center gap-6 text-xs text-stone-400">
@@ -453,7 +446,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
               }}
               className="text-stone-300 hover:text-naranja font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
             >
-              <span>Programa KEM Mom (para gestantes y familias)</span>
+              <span>KEM Mom, para gestantes y familias</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             {SHOW_KEM_PRO && (
@@ -476,12 +469,9 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
       </section>
 
       {/* 6. Preguntas frecuentes generales (Estilo acordeón limpio) */}
-      <section className="py-12 sm:py-20 bg-bg-warm/40 border-y border-stone-150">
+      <section className="py-12 sm:py-20 bg-bg-warm/40 border-y border-stone-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-carbon-title font-mono text-xs font-bold">
-              Preguntas frecuentes
-            </span>
             <h2 className="font-serif text-3xl font-semibold tracking-tight">
               Preguntas frecuentes
             </h2>
@@ -494,7 +484,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             {generalFaqs.map((faq, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-stone-250 hover:border-stone-300 transition-colors"
+                className="bg-white rounded-xl border border-stone-200 hover:border-stone-300 transition-colors"
               >
                 <button
                   onClick={() => setActiveFaq(activeFaq === i ? null : i)}

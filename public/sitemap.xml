@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kemnutritionacademy.com/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://kemnutritionacademy.com/favicon.png</image:loc>
-      <image:title>KEM Nutrition Academy - Logo y academia</image:title>
-      <image:caption>Academia de nutrición materna dirigida por Katherinne Elgueta Mora</image:caption>
+      <image:title>Logo de KEM Nutrition</image:title>
+      <image:caption>Nutrición clínica por etapas de la vida, con Katherinne Elgueta Mora</image:caption>
     </image:image>
   </url>
 </urlset>

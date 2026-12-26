@@ -52,7 +52,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   2. Servicios
                 </h2>
                 <p>
-                  KEM Nutrition ofrece KEM Mom, un acompañamiento nutricional, en dos modalidades (Plan Esencial y Plan Completo + Acompañamiento) y la consulta clínica individual online. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
+                  KEM Nutrition ofrece KEM Mom, un acompañamiento nutricional, en dos modalidades (Plan Esencial y Plan Completo + Acompañamiento) y la consulta clínica individual, online o presencial. La consulta presencial se realiza en Centro Nuup, Gómez Carreño 252, La Serena, y se coordina por WhatsApp. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
                 </p>
               </section>
 
@@ -61,7 +61,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   3. Precios y pago
                 </h2>
                 <p>
-                  Los precios están expresados en pesos chilenos. El pago se realiza a través de Flow, con los medios que esa plataforma habilite. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
+                  Los precios están expresados en pesos chilenos. El pago de KEM Mom y de la consulta online se realiza a través de Flow, con los medios que esa plataforma habilite. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
                 </p>
               </section>
 

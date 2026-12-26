@@ -25,23 +25,16 @@ export default function Footer({ setCurrentPage, onScrollToTeacher }: FooterProp
 
   const handleShareLink = () => {
     const shareUrl = "https://kemnutritionacademy.com/";
-    const shareTitle = "KEM Nutrition Academy | Maternidad y nutrición clínica";
-    const shareMessage = SHOW_KEM_PRO
-      ? `KEM Nutrition Academy - Nutrición en maternidad y formación profesional
-Dirigida por Katherinne Elgueta Mora (Nutricionista clínica, magíster INTA U. de Chile)
+    const shareTitle = "KEM Nutrition | Nutrición clínica por etapas de la vida";
+    const shareMessage = `KEM Nutrition, nutrición clínica por etapas de la vida
+Con Katherinne Elgueta Mora, nutricionista
 
-KEM Mom: Nutrición para preconcepción, embarazo y lactancia sin mitos
-KEM Pro: Formación clínica avanzada y prescripción para profesionales
+KEM Mom: gestación, posparto y lactancia
+KEM Pediatric: alimentación infantil y selectividad alimentaria
+KEM Adult: consulta para personas adultas
 Guía gratuita: Suplementos en los primeros 1.000 días
 
-Visítanos en: https://kemnutritionacademy.com/`
-      : `KEM Nutrition Academy - Nutrición en maternidad y consulta clínica
-Dirigida por Katherinne Elgueta Mora (Nutricionista clínica, magíster INTA U. de Chile)
-
-KEM Mom: Nutrición para preconcepción, embarazo y lactancia sin mitos
-Guía gratuita: Suplementos en los primeros 1.000 días
-
-Visítanos en: https://kemnutritionacademy.com/`;
+https://kemnutritionacademy.com/`;
 
     if (navigator.share) {
       navigator.share({
@@ -70,7 +63,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
               {!logoError ? (
                 <img 
                   src={logoUrl} 
-                  alt="KEM Nutrition Academy" 
+                  alt="KEM Nutrition" 
                   className="h-24 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
                   referrerPolicy="no-referrer"
                   onError={() => setLogoError(true)}
@@ -84,16 +77,13 @@ Visítanos en: https://kemnutritionacademy.com/`;
                     <span className="font-serif font-semibold text-xl text-white block leading-none">
                       KEM Nutrition
                     </span>
-                    <span className="text-[10px] font-mono text-[#6FA987] font-bold block mt-0.5">
-                      Academy
-                    </span>
                   </div>
                 </div>
               )}
             </div>
             
             <p className="text-sm text-stone-400 max-w-sm font-sans leading-relaxed">
-              Nutrición clínica materna basada en evidencia. Acompañamiento cercano para gestantes, mamás y sus familias.
+              Nutrición clínica basada en evidencia y cercana, para la gestación, la infancia y la adultez.
             </p>
 
             {/* Social Link & Share */}
@@ -141,7 +131,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
 
           {/* Programs Shortcuts */}
           <div className="space-y-4">
-            <h4 className="font-serif text-white font-medium text-base tracking-wide">Programas</h4>
+            <h4 className="font-serif text-white font-medium text-base tracking-wide">Nuestras líneas</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button 
@@ -150,7 +140,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
                   id="footer-shortcut-mom"
                 >
                   <Heart className="w-3.5 h-3.5 text-naranja fill-naranja/10" />
-                  KEM Mom (para gestantes y familias)
+                  KEM Mom
                 </button>
               </li>
               <li>
@@ -165,14 +155,31 @@ Visítanos en: https://kemnutritionacademy.com/`;
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('kem-pro')}
-                  className="flex items-center gap-1.5 hover:text-[#8C6CE6] transition-colors cursor-pointer text-stone-400 text-left"
-                  id="footer-shortcut-pro"
+                  onClick={() => {
+                    handleNavClick('home');
+                    setTimeout(() => {
+                      document.getElementById('line-card-kem-adult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 150);
+                  }}
+                  className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer text-stone-400 text-left"
+                  id="footer-shortcut-adult"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#8C6CE6]" />
-                  {SHOW_KEM_PRO ? 'KEM Pro (próximamente)' : 'Próximamente'}
+                  <Sparkles className="w-3.5 h-3.5 text-stone-300" />
+                  KEM Adult
                 </button>
               </li>
+              {SHOW_KEM_PRO && (
+                <li>
+                  <button 
+                    onClick={() => handleNavClick('kem-pro')}
+                    className="flex items-center gap-1.5 hover:text-[#8C6CE6] transition-colors cursor-pointer text-stone-400 text-left"
+                    id="footer-shortcut-pro"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#8C6CE6]" />
+                    KEM Pro (próximamente)
+                  </button>
+                </li>
+              )}
               <li>
                 <button 
                   onClick={onScrollToTeacher}
@@ -248,7 +255,7 @@ Visítanos en: https://kemnutritionacademy.com/`;
               <span className="font-semibold text-[#F2994A] block mb-1 text-[10px]">
                 Aviso importante de responsabilidad médica
               </span>
-              El contenido informativo de {SHOW_KEM_PRO ? 'KEM Mom y KEM Pro' : 'KEM Mom'} (videos, guías, checklists y recetarios) es informativo y general. No reemplaza la consulta clínica individualizada ni los controles ginecológicos, obstétricos, de matronería o pediátricos. Las indicaciones personalizadas se entregan solo en las consultas clínicas individuales con Katherinne Elgueta Mora, nutricionista. Ante cualquier síntoma o urgencia, acude a tu centro de salud.
+              El material de {SHOW_KEM_PRO ? 'KEM Mom y KEM Pro' : 'KEM Mom'} (videos, guías, listas de control y recetarios) es informativo y general. No reemplaza la consulta clínica individualizada ni los controles ginecológicos, obstétricos, de matronería o pediátricos. Las indicaciones personalizadas se entregan solo en las consultas clínicas individuales con Katherinne Elgueta Mora, nutricionista. Ante cualquier síntoma o urgencia, acude a tu centro de salud.
             </div>
           </div>
         </div>

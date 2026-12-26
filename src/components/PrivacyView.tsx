@@ -10,6 +10,8 @@ interface PrivacyViewProps {
   setCurrentPage: (page: PageId) => void;
 }
 
+import { ABRIR_AVISO } from './ConsentBanner';
+
 export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
   return (
     <div className="pt-24 font-sans bg-bg-warm min-h-screen">
@@ -52,7 +54,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   2. Qué datos recopilamos
                 </h2>
                 <p>
-                  Datos de identificación y contacto (nombre y correo), datos de tu uso de la plataforma (avance en los contenidos) y los datos de salud y alimentación que nos entregas voluntariamente en la ficha de ingreso y en las consultas. Los datos de tu tarjeta los procesa Flow; nosotros no los recibimos ni los guardamos.
+                  Datos de identificación y contacto (nombre, correo y, si nos escribes por WhatsApp, tu número), datos de tu uso de la plataforma (avance en los contenidos) y los datos de salud y alimentación que nos entregas voluntariamente en la ficha de ingreso y en las consultas. Los datos de tu tarjeta los procesa Flow; nosotros no los recibimos ni los guardamos.
                 </p>
               </section>
 
@@ -61,7 +63,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   3. Para qué los usamos
                 </h2>
                 <p>
-                  Para darte acceso al programa, prestar las consultas, emitir boletas y comunicarnos contigo sobre los servicios que contrataste. No usamos tus datos para publicidad de terceros.
+                  Para darte acceso al programa, prestar las consultas, emitir boletas y comunicarnos contigo sobre los servicios que contrataste. No usamos tus datos para publicidad de terceros. Si lo aceptas, medimos el resultado de nuestros propios anuncios (ver punto 9).
                 </p>
               </section>
 
@@ -79,7 +81,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   5. Con quién los compartimos
                 </h2>
                 <p>
-                  No vendemos ni cedemos tus datos. Para operar usamos proveedores tecnológicos que los tratan por cuenta nuestra: Google (Firebase y Formularios), Flow (pagos), Calendly (agenda), Netlify (alojamiento del sitio) y YouTube (videos). Algunos de ellos almacenan información fuera de Chile.
+                  No vendemos ni cedemos tus datos. Para operar usamos proveedores tecnológicos que los tratan por cuenta nuestra: Google (Firebase y Formularios), Flow (pagos), Calendly (agenda), WhatsApp (mensajes), Meta (medición de anuncios, solo si la aceptas), Netlify (alojamiento del sitio) y YouTube (videos). Algunos de ellos almacenan información fuera de Chile.
                 </p>
               </section>
 
@@ -112,10 +114,23 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
 
               <section className="space-y-2">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  9. Cookies y almacenamiento local
+                  9. Cookies, medición y almacenamiento local
                 </h2>
                 <p>
-                  El sitio y el aula usan solo el almacenamiento necesario para funcionar y mantener tu sesión. No usamos cookies publicitarias.
+                  El sitio y la plataforma de contenidos usan solo el almacenamiento necesario para funcionar, mantener tu sesión y recordar tu elección.
+                </p>
+                <p>
+                  Solo si aceptas, este sitio usa el píxel de Meta (Facebook e Instagram), que instala cookies publicitarias. Le informa a Meta qué página del sitio visitaste, si viste los planes o si apretaste un botón de pago, agenda o WhatsApp, junto con datos técnicos como tu dirección IP y tu navegador. No le enviamos tu nombre, tu correo ni tus datos de salud. La plataforma de contenidos no usa el píxel.
+                </p>
+                <p>
+                  <button
+                    type="button"
+                    id="cambiar-eleccion"
+                    onClick={() => window.dispatchEvent(new Event(ABRIR_AVISO))}
+                    className="underline underline-offset-2 cursor-pointer"
+                  >
+                    Cambiar mi elección
+                  </button>
                 </p>
               </section>
 

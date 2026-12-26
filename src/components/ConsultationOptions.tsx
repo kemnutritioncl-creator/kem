@@ -8,11 +8,10 @@ import {
   PRICES,
   CALENDLY_URL,
   CONSULTA_ONLINE_PAGO_URL,
-  CONSULTA_PRESENCIAL_PAGO_URL,
-  CALENDLY_PRESENCIAL_URL,
   PRECIO_CONSULTA_PRESENCIAL,
   LUGAR_PRESENCIAL,
-  presencialDisponible,
+  WHATSAPP_NUMBER,
+  WHATSAPP_PRESENCIAL_MENSAJE,
 } from '../config';
 import { Video, MapPin, Calendar, ExternalLink, MessageCircle } from 'lucide-react';
 
@@ -44,8 +43,6 @@ export default function ConsultationOptions({
         : 'bg-verde/10 text-[#4B7D60]';
 
   const hasOnlinePay = CONSULTA_ONLINE_PAGO_URL.trim().length > 0;
-  const hasPresencialPay = CONSULTA_PRESENCIAL_PAGO_URL.trim().length > 0;
-  const hasPresencialCalendly = CALENDLY_PRESENCIAL_URL.trim().length > 0;
   const hasDireccion = LUGAR_PRESENCIAL.direccion.trim().length > 0;
 
   const gridClass = stacked
@@ -92,6 +89,18 @@ export default function ConsultationOptions({
         </div>
 
         <div className="flex flex-col gap-2 pt-1 mt-auto">
+          {showOnlineAgenda && (
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
+            >
+              <Calendar className="w-4 h-4 shrink-0" />
+              <span>1. Agendar online</span>
+            </a>
+          )}
+
           {hasOnlinePay ? (
             <a
               href={CONSULTA_ONLINE_PAGO_URL}
@@ -99,7 +108,7 @@ export default function ConsultationOptions({
               rel="noopener noreferrer"
               className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
-              Pagar consulta online
+              {showOnlineAgenda ? '2. Pagar consulta online' : 'Pagar consulta online'}
             </a>
           ) : (
             <button
@@ -110,18 +119,6 @@ export default function ConsultationOptions({
             >
               Disponible pronto
             </button>
-          )}
-
-          {showOnlineAgenda && (
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
-            >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span>Agendar online</span>
-            </a>
           )}
         </div>
       </div>
@@ -181,51 +178,15 @@ export default function ConsultationOptions({
         </div>
 
         <div className="flex flex-col gap-2 pt-1 mt-auto">
-          {presencialDisponible ? (
-            <>
-              {hasPresencialPay ? (
-                <a
-                  href={CONSULTA_PRESENCIAL_PAGO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${baseActionBtnClass} ${accentBtnClass}`}
-                >
-                  Pagar consulta presencial
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="w-full min-h-[48px] py-2.5 px-3 rounded-xl font-semibold text-[14px] leading-snug text-center bg-stone-200 text-stone-500 cursor-not-allowed flex items-center justify-center"
-                >
-                  Disponible pronto
-                </button>
-              )}
-
-              {hasPresencialCalendly && (
-                <a
-                  href={CALENDLY_PRESENCIAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
-                >
-                  <Calendar className="w-4 h-4 shrink-0" />
-                  <span>Agendar presencial</span>
-                </a>
-              )}
-            </>
-          ) : (
-            <a
-              href="https://wa.me/56950732765"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" />
-              <span>Consultar fechas por WhatsApp</span>
-            </a>
-          )}
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_PRESENCIAL_MENSAJE)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            <span>Consultar fechas por WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>

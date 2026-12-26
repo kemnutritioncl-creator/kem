@@ -20,6 +20,7 @@ import PediatricView from './components/PediatricView';
 import ProView from './components/ProView';
 import TermsView from './components/TermsView';
 import PrivacyView from './components/PrivacyView';
+import ConsentBanner from './components/ConsentBanner';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -85,12 +86,12 @@ export default function App() {
   // Sync dynamic SEO metadata and document title for Google Search & social cards
   useEffect(() => {
     let title = "KEM Nutrition | Nutrición clínica por etapas de la vida";
-    let desc = "Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica (INTA, Universidad de Chile).";
+    let desc = "Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile).";
     let canonicalUrl = "https://kemnutritionacademy.com/";
 
     if (currentPage === 'kem-mom') {
       title = "KEM Mom | Nutrición y acompañamiento en embarazo y maternidad";
-      desc = "Programas y consulta de nutrición personalizada para embarazo, preconcepción y posparto con Katherinne Elgueta Mora en KEM Nutrition Academy.";
+      desc = "Acompañamiento nutricional para preconcepción, embarazo, posparto y lactancia con Katherinne Elgueta Mora en KEM Nutrition.";
       canonicalUrl = "https://kemnutritionacademy.com/#kem-mom";
     } else if (currentPage === 'kem-pediatric') {
       title = "KEM Pediatric | Nutrición infantil con base clínica y mirada familiar";
@@ -99,7 +100,7 @@ export default function App() {
     } else if (currentPage === 'kem-pro') {
       if (SHOW_KEM_PRO) {
         title = "KEM Pro | Próximamente, programa clínico para nutricionistas";
-        desc = "Próximamente: programa clínico de KEM Nutrition Academy para nutricionistas titulados que quieren atender gestantes con seguridad.";
+        desc = "Próximamente: programa clínico de KEM Nutrition para nutricionistas titulados que quieren atender gestantes con seguridad.";
       } else {
         title = "KEM Nutrition, próximamente";
         desc = "KEM Nutrition, próximamente";
@@ -194,6 +195,8 @@ export default function App() {
         setCurrentPage={handlePageChange} 
         onScrollToTeacher={handleScrollToTeacher}
       />
+
+      <ConsentBanner setCurrentPage={handlePageChange} />
 
       {WHATSAPP_NUMBER.trim().length > 0 && (
         <a

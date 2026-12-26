@@ -8,8 +8,9 @@ import { LOGO_MOM } from '../logos';
 import React, { useState, useEffect } from 'react';
 import { PageId, CheckoutUrls } from '../types';
 import { WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
-import { momModules, momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
+import { momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
 import ConsultationOptions from './ConsultationOptions';
+import { registrar } from '../pixel';
 import { 
   Heart, 
   ArrowRight, 
@@ -73,6 +74,20 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
 
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
+  }, []);
+
+  // Registra una vez que la persona llegó a ver los planes (solo si aceptó la medición)
+  useEffect(() => {
+    const planes = document.getElementById('planes-precios');
+    if (!planes || !window.IntersectionObserver) return;
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting)) {
+        registrar('ViewContent');
+        obs.disconnect();
+      }
+    });
+    obs.observe(planes);
+    return () => obs.disconnect();
   }, []);
 
   const handleCheckoutClick = (e: React.MouseEvent, tierName: string, url: string) => {
@@ -141,22 +156,22 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       </section>
 
       {/* 5. Qué incluye el programa */}
-      <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-150">
+      <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center space-y-3">
-            <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight">¿Qué obtienes exactamente al inscribirte?</h2>
-            <p className="text-sm text-stone-500 font-light">Herramientas estructuradas de calidad clínica adaptadas al hogar.</p>
+            <h2 className="font-serif text-3xl text-carbon-title font-semibold tracking-tight">¿Qué incluye KEM Mom?</h2>
+            <p className="text-sm text-stone-500 font-light">Material claro para usar en tu día a día.</p>
           </div>
 
           <div className="max-w-xl mx-auto flex flex-col items-center text-center gap-10 pt-4">
             {[
               {
                 title: 'Presentaciones y videos resumen',
-                description: 'Cada sección incluye presentaciones y videos resumen para verlos a tu ritmo, cuando tengas un rato.',
+                description: 'Cada etapa incluye presentaciones y videos resumen para verlos a tu ritmo, cuando tengas un rato.',
               },
               {
-                title: 'Checklists y resúmenes',
+                title: 'Listas de control y resúmenes',
                 description: 'Una hoja por trimestre con tus compras, suplementos y exámenes para conversar en el control.',
               },
               {
@@ -336,22 +351,22 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
             {[
               {
-                src: '/aula/aula-inicio.webp',
-                alt: 'Captura del inicio del espacio privado KEM Mom con el porcentaje de avance y el acceso al material por sección del programa',
+                src: '/img/espacio-inicio.webp',
+                alt: 'Captura del inicio del espacio privado KEM Mom con el porcentaje de avance y el acceso al material de cada etapa',
                 caption: 'Tu avance y por dónde seguir'
               },
               {
-                src: '/aula/aula-material.webp',
+                src: '/img/espacio-material.webp',
                 alt: 'Captura del visor protegido de presentaciones con las diapositivas de cada tema en KEM Mom',
                 caption: 'Material de cada tema en un visor protegido'
               },
               {
-                src: '/aula/aula-recursos.webp',
-                alt: 'Captura de la biblioteca científica de KEM Mom con checklists, guías y planillas de seguimiento',
+                src: '/img/espacio-recursos.webp',
+                alt: 'Captura de la biblioteca científica de KEM Mom con listas de control, guías y planillas de seguimiento',
                 caption: 'Guías y planillas para tu día a día'
               },
               {
-                src: '/aula/aula-recetas.webp',
+                src: '/img/espacio-recetas.webp',
                 alt: 'Captura de la sección de recetas de KEM Mom organizadas por temporada con fichas nutricionales',
                 caption: 'Recetas por temporada'
               }
@@ -384,10 +399,10 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Así te acompaño</h2>
-            <p className="text-base text-stone-600 leading-relaxed">Soy nutricionista clínica, con magíster en Alimentación y Nutrición (INTA, Universidad de Chile). En el Plan Completo te acompaño yo, de forma individual.</p>
+            <p className="text-base text-stone-600 leading-relaxed">Soy nutricionista clínica, con magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile). En el Plan Completo + Acompañamiento te acompaño yo, de forma individual.</p>
             {[
               { Icon: Users, titulo: 'Sesiones conmigo', texto: '3 sesiones individuales online, con pauta e indicaciones personalizadas para tu etapa.' },
-              { Icon: Mail, titulo: 'Tus dudas resueltas', texto: 'me escribes por correo durante 3 meses y te respondo en 48 horas hábiles.' },
+              { Icon: Mail, titulo: 'Tus dudas resueltas', texto: 'Me escribes por correo durante 3 meses y te respondo en 48 horas hábiles.' },
               { Icon: BookOpen, titulo: 'Material para entre sesiones', texto: '12 meses de acceso a las 8 etapas, con videos cortos, guías y recetarios.' },
             ].map(({ Icon, titulo, texto }) => (
               <div key={titulo} className="flex gap-4 p-5 rounded-2xl border border-stone-200/70 bg-[#FBF9F6]">
@@ -460,13 +475,13 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
 
                 <div className="bg-[#6FA987]/10 p-4 rounded-xl space-y-1">
                   <p className="text-sm font-bold text-carbon-title">¿Sale a cuenta?</p>
-                  <p className="text-xs text-stone-700 leading-relaxed">3 consultas online sueltas suman $105.000 ($90.000 con Fonasa). El Plan Completo incluye esas 3 sesiones, más 12 meses de material y 3 meses de respuestas a tus dudas por correo.</p>
+                  <p className="text-xs text-stone-700 leading-relaxed">3 consultas online sueltas suman $105.000 ($90.000 con Fonasa). El Plan Completo + Acompañamiento incluye esas 3 sesiones, más 12 meses de material y 3 meses de respuestas a tus dudas por correo.</p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
-                    <span>3 sesiones individuales online con Katherinne.</span>
+                    <span>3 sesiones individuales online conmigo.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
@@ -482,7 +497,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
-                    <span>Guías, recetarios y checklists.</span>
+                    <span>Guías, recetarios y listas de control.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-naranja shrink-0 mt-0.5" />
@@ -526,11 +541,11 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Acceso por 12 meses al material de las 8 secciones, con presentaciones y videos resumen.</span>
+                    <span>Acceso por 12 meses al material de las 8 etapas, con presentaciones y videos resumen.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Guías, recetarios y checklists.</span>
+                    <span>Guías, recetarios y listas de control.</span>
                   </li>
                   <li className="flex items-start gap-2 text-stone-400">
                     <X className="w-4 h-4 shrink-0 mt-0.5" />
@@ -560,11 +575,11 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
               <div className="space-y-4 text-left">
                 <div>
                   <span className="px-3 py-1 rounded-full bg-verde/10 text-verde text-[10px] font-bold inline-block">
-                    Sesión individual online
+                    Online o presencial
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2 text-left">Consulta clínica 1:1</h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed text-left">
-                    Consulta nutricional online individual de 45 a 60 minutos. Evaluación clínica completa, análisis de tus exámenes y generación de indicaciones nutricionales según tus objetivos.
+                    Para revisar tu caso en una sesión individual, sin contratar un plan.
                   </p>
                 </div>
 
@@ -573,7 +588,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
 
                   <div className="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 flex items-start gap-1.5 leading-snug text-left">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span><strong>Beneficiarias Fonasa:</strong> $30.000, enviando el certificado de afiliación vigente antes de pagar.</span>
+                    <span><strong>Beneficiarias Fonasa:</strong> consulta online a $30.000, enviando el certificado de afiliación vigente antes de pagar.</span>
                   </div>
                   <p className="text-[10px] text-stone-500 leading-tight text-left">
                     Pacientes Isapre: pueden solicitar reembolso con la boleta, según su plan. Algunas Isapres exigen orden médica.
@@ -583,19 +598,19 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Consulta nutricional online individual de 45 a 60 minutos.</span>
+                    <span>La consulta online dura entre 45 y 60 minutos.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Evaluación clínica completa y análisis exhaustivo de exámenes.</span>
+                    <span>Evaluación clínica y revisión de tus exámenes.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-verde shrink-0 mt-0.5" />
-                    <span>Pauta alimentaria e indicaciones nutricionales adaptadas a tus metas.</span>
+                    <span>Pauta alimentaria e indicaciones según tus objetivos.</span>
                   </li>
                   <li className="flex items-start gap-2 text-stone-400">
                     <X className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>No incluye acceso al material de las 8 secciones de KEM Mom.</span>
+                    <span>No incluye acceso al material de las 8 etapas de KEM Mom.</span>
                   </li>
                 </ul>
               </div>
@@ -714,7 +729,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
               <span className="px-2 py-0.5 rounded-full bg-naranja/10 text-naranja text-[9px] font-bold font-mono">Tu nutricionista</span>
               <h4 className="font-serif text-lg font-bold text-carbon-title">Sobre Katherinne Elgueta Mora</h4>
               <p className="text-xs text-[#514F5C] leading-relaxed font-light">
-                Nutricionista con magíster en el INTA (U. de Chile), con experiencia clínica en nutrición materna e infantil y un trato cercano.
+                Nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile), con experiencia clínica en nutrición materna e infantil y un trato cercano.
               </p>
             </div>
           </div>
@@ -722,12 +737,12 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       </section>
 
       {/* 11. Preguntas frecuentes (Respuestas a objeciones) */}
-      <section className="py-25 bg-[#FBF9F6]/40 border-y border-stone-150">
+      <section className="py-25 bg-[#FBF9F6]/40 border-y border-stone-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center space-y-3">
-            <h2 className="font-serif text-3xl font-semibold text-carbon-title tracking-tight">Preguntas frecuentes - KEM Mom</h2>
-            <p className="text-xs text-stone-505 font-light">Resolvemos con total transparencia tus principales dudas iniciales.</p>
+            <h2 className="font-serif text-3xl font-semibold text-carbon-title tracking-tight">Preguntas frecuentes sobre KEM Mom</h2>
+            <p className="text-xs text-stone-500 font-light">Respuestas a las dudas más comunes antes de empezar.</p>
           </div>
 
           <div className="space-y-3">
@@ -758,7 +773,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Conoce los planes de KEM Mom</h2>
           <p className="text-sm text-stone-300 max-w-xl mx-auto font-light">
-            Revisa los contenidos por sección, guías y modalidades de acompañamiento disponibles.
+            Elige si quieres solo el material o que además te acompañe de forma personal.
           </p>
           <div className="pt-2">
             <a
@@ -781,9 +796,9 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-stone-200 shadow-2xl font-sans text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-naranja/10 text-naranja flex items-center justify-center mx-auto"><Mail className="w-5 h-5" /></div>
-            <h4 className="font-serif font-bold text-carbon-title text-lg leading-tight">Inscripción y consultas</h4>
+            <h4 className="font-serif font-bold text-carbon-title text-lg leading-tight">Consultas sobre los planes</h4>
             <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-              Para inscribirte en el plan <strong>{alertTier}</strong> o recibir asistencia sobre el proceso, puedes enviarnos un correo directamente a <strong>kemnutritioncl@gmail.com</strong>.
+              Para contratar el plan <strong>{alertTier}</strong> o recibir asistencia sobre el proceso, puedes enviarnos un correo directamente a <strong>kemnutritioncl@gmail.com</strong>.
             </p>
             <div className="pt-2 flex gap-3">
               <button
@@ -805,7 +820,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         </div>
       )}
 
-      {/* Lightbox simple para capturas del aula */}
+      {/* Lightbox simple para capturas */}
       {lightboxImage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/80"

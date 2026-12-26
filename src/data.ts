@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CourseModule, Testimonial, FaqItem, OpinionKemMom, KemLine } from './types';
+import { CourseModule, FaqItem, OpinionKemMom, KemLine } from './types';
 import { SHOW_KEM_PRO } from './config';
 
 export const KEM_LINES: KemLine[] = [
@@ -169,54 +169,6 @@ export const proModules: CourseModule[] = [
   }
 ];
 
-export const momTestimonials: Testimonial[] = [
-  {
-    id: "m1",
-    name: "Lucía Valenzuela",
-    role: "Mamá de Joaquín (3 meses)",
-    text: "Llegué con muchas náuseas, acidez y pánico de qué comer en el primer trimestre. El programa me dio la tranquilidad exacta que necesitaba, con recetas prácticas que calmaron mis síntomas de forma amigable.",
-    rating: 5
-  },
-  {
-    id: "m2",
-    name: "María José Campos",
-    role: "Embarazada de 28 semanas con Diabetes Gestacional",
-    text: "El módulo de diabetes gestacional me salvó de la angustia absoluta. Logré regular mis glicemias de forma natural sin pasar hambre ni sentirme culpable. Katherinne te enseña sin juzgar.",
-    rating: 5
-  },
-  {
-    id: "m3",
-    name: "Camila Oteíza",
-    role: "Mamá de Sofía (1 año)",
-    text: "Tantas opiniones contradictorias en redes me tenían abrumada. En esta academia encontré evidencia respaldada pero explicada de forma simple para el día a día. Mi lactancia fue otra historia gracias a esto.",
-    rating: 5
-  }
-];
-
-export const proTestimonials: Testimonial[] = [
-  {
-    id: "p1",
-    name: "Dra. Andrea Beltrán",
-    role: "Nutricionista Clínica Pediátrica",
-    text: "Mi seguridad para prescribir y evaluar subió al 100%. Las herramientas de cálculo y protocolos de suplementación que comparte Katherinne son de un nivel académico superior. Amorticé la inversión de inmediato.",
-    rating: 5
-  },
-  {
-    id: "p2",
-    name: "Sebastián Pardo",
-    role: "Interno de Nutrición e Investigador",
-    text: "En la carrera vemos teoría sumamente general sobre gestantes. Este programa te entrega la metodología del mundo real paso a paso para abrirte paso con un estándar altísimo.",
-    rating: 5
-  },
-  {
-    id: "p3",
-    name: "Francisca Silva",
-    role: "Nutricionista Materno-Infantil",
-    text: "Las fichas clínicas editables y la guía de exámenes bioquímicos me ahorran horas de preparación para mis pacientes. Una mentoría excelente por parte de una docente de gran trayectoria.",
-    rating: 5
-  }
-];
-
 // Testimonios de "Lo que dicen": agregar nuevos objetos a esta lista
 export const MOM_TESTIMONIOS = [
   {
@@ -231,54 +183,54 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "¿Qué es KEM Nutrition?",
     answer: SHOW_KEM_PRO
-      ? "Es una consulta y academia de nutrición clínica dirigida por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. Reúne atención clínica y programas por etapas de la vida: KEM Mom, KEM Pediatric, KEM Adult y, próximamente, KEM Pro."
-      : "Es una consulta y academia de nutrición clínica dirigida por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile. Reúne atención clínica y acompañamiento por etapas de la vida: KEM Mom, KEM Pediatric y KEM Adult."
+      ? "Es un espacio de nutrición clínica dirigido por Katherinne Elgueta Mora, nutricionista con magíster en Nutrición y Alimentos, mención Nutrición Clínica, del INTA, Universidad de Chile. Reúne atención clínica y programas por etapas de la vida: KEM Mom, KEM Pediatric, KEM Adult y, próximamente, KEM Pro."
+      : "Es un espacio de nutrición clínica dirigido por Katherinne Elgueta Mora, nutricionista con magíster en Nutrición y Alimentos, mención Nutrición Clínica, del INTA, Universidad de Chile. Reúne atención clínica y acompañamiento por etapas de la vida: KEM Mom, KEM Pediatric y KEM Adult."
   },
   {
     question: "¿Cómo puedo agendar una consulta?",
-    answer: "Puedes agendar directamente desde el botón Agenda aquí, donde verás los horarios disponibles en Calendly."
+    answer: "Para la consulta online, elige tu hora con el botón Agenda aquí. La consulta presencial es en Centro Nuup, en La Serena, y se coordina por WhatsApp."
   },
   {
     question: "¿Qué métodos de pago están disponibles?",
-    answer: "Puedes pagar de forma segura a través de Flow, con tarjetas de débito, crédito o transferencia bancaria. Paga en cuotas con tu tarjeta de crédito, según las condiciones de tu banco."
+    answer: "Los pagos en línea se hacen por Flow, con tarjeta de débito, crédito o transferencia bancaria. Los planes de KEM Mom se pueden pagar en 12 cuotas sin interés con tarjeta de crédito."
   }
 ];
 
 export const momFaqs: FaqItem[] = [
   {
     question: "¿Qué diferencia hay entre los dos planes?",
-    answer: "Los dos incluyen 12 meses de acceso al material de las 8 etapas. El Plan Completo suma 3 sesiones individuales online conmigo, con pauta e indicaciones personalizadas, y respuesta a tus dudas por correo durante 3 meses. Si quieres que te acompañe de forma personal, es el plan para ti."
+    answer: "Los dos incluyen 12 meses de acceso al material de las 8 etapas. El Plan Completo + Acompañamiento suma 3 sesiones individuales online conmigo, con pauta e indicaciones personalizadas, y respuesta a tus dudas por correo durante 3 meses. Si quieres que te acompañe de forma personal, ese es tu plan."
   },
   {
-    question: "¿El programa es en vivo o grabado?",
-    answer: "El Plan Esencial es grabado (asíncrono), para que avances a tu ritmo desde cualquier dispositivo. El Plan Completo + Acompañamiento incluye además 3 sesiones individuales con Katherinne y soporte por correo durante 3 meses."
+    question: "¿Tengo que conectarme a una hora fija?",
+    answer: "No. El material está grabado y lo revisas a tu ritmo, desde el celular o el computador. Solo las 3 sesiones individuales del Plan Completo + Acompañamiento tienen hora, y la acordamos según tu agenda."
   },
   {
-    question: "Ya hay mucha información gratis en internet, ¿por qué pagar por un programa?",
-    answer: "En internet abunda la sobreinformación y los consejos contradictorios que generan confusión y dudas. Este programa condensa evidencia científica actualizada, seleccionada por una nutricionista clínica, dándote respuestas claras y prácticas adaptadas a tu vida real, sin mitos ni restricciones innecesarias."
+    question: "Ya hay mucha información gratis en internet, ¿por qué pagar por KEM Mom?",
+    answer: "Porque en internet cuesta saber a quién creerle, y muchas veces los consejos se contradicen. Aquí encuentras información revisada por una nutricionista clínica, basada en evidencia y ordenada según la etapa en la que estás."
   },
   {
     question: "Tengo muy poco tiempo y energía durante el embarazo, ¿cómo lo haré?",
-    answer: "Cada sección tiene presentaciones y videos resumen directos al grano, para que avances a tu ritmo. Además, tienes checklists y resúmenes que puedes consultar en un minuto para resolver dudas inmediatas sobre porciones, suplementos o síntomas."
+    answer: "Avanzas a tu ritmo y puedes partir por la etapa que estás viviendo hoy. Las presentaciones y los videos resumen van directo a lo importante, y las listas de control te sirven para resolver rápido una duda sobre porciones, suplementos o síntomas."
   },
   {
-    question: "No sé si este programa se adapta a mi caso específico (diabetes gestacional, hipotiroidismo, etc.)",
-    answer: "Contamos con contenidos exclusivos dedicados a patologías comunes de la gestación como diabetes gestacional, reflujo, resistencia a la insulina y estreñimiento. Si deseas un análisis individual, el Plan de Acompañamiento incluye una sesión clínica individual al mes con Katherinne, durante 3 meses."
+    question: "¿Me sirve si tengo diabetes gestacional, hipotiroidismo u otra condición?",
+    answer: "El material aborda situaciones frecuentes de la gestación, como diabetes gestacional, resistencia a la insulina, reflujo y estreñimiento. Si necesitas que revise tu caso, el Plan Completo + Acompañamiento incluye 3 sesiones individuales conmigo. También puedes agendar una consulta por separado."
   },
   {
-    question: "El precio representa una inversión importante, ¿vale la pena?",
-    answer: "La nutrición durante los primeros 1.000 días, desde la preconcepción hasta los 2 años, influye en la salud futura de tu hijo. Tener información ordenada y confiable desde el inicio te ayuda a tomar mejores decisiones y a aprovechar mejor tus controles con tu equipo de salud."
+    question: "Es una inversión importante, ¿vale la pena?",
+    answer: "La alimentación en los primeros 1.000 días, desde la gestación hasta los 2 años, influye en la salud futura de tu hijo o hija. Tener información ordenada y confiable desde el inicio te ayuda a decidir mejor y a aprovechar tus controles con tu equipo de salud."
   },
   {
-    question: "Prefiero consultar directo cuando tenga una duda particular, ¿cómo me ayuda el programa?",
-    answer: "El programa te entrega las bases para entender tu alimentación en cada etapa y reconocer a tiempo cuándo consultar. Te da autonomía. Y si tomas el Plan Acompañamiento, cuentas además con 3 sesiones individuales con Katherinne y soporte por correo durante 3 meses."
+    question: "Prefiero consultar cuando tenga una duda puntual, ¿qué me conviene?",
+    answer: "Si tienes una duda puntual, puedes agendar una consulta individual. KEM Mom te conviene si quieres entender tu alimentación en cada etapa y saber cuándo consultar. Con el Plan Completo + Acompañamiento tienes las dos cosas."
   }
 ];
 
 export const proFaqs: FaqItem[] = [
   {
     question: "¿Qué tan profundo es el contenido técnico de este programa?",
-    answer: "El programa está dictado por Katherinne Elgueta Mora, nutricionista con Magíster en Alimentación y Nutrición, mención Nutrición Clínica Pediátrica, del INTA, Universidad de Chile, y experiencia clínica en atención pediátrica, adulta y de personas mayores. Abordará la evaluación del incremento de peso gestacional, las guías de suplementación chilenas e internacionales, el manejo metabólico de la diabetes gestacional y la interpretación de exámenes, con base en publicaciones científicas actualizadas."
+    answer: "El programa está dictado por Katherinne Elgueta Mora, nutricionista con magíster en Nutrición y Alimentos, mención Nutrición Clínica, del INTA, Universidad de Chile, y experiencia clínica en atención pediátrica, adulta y de personas mayores. Abordará la evaluación del incremento de peso gestacional, las guías de suplementación chilenas e internacionales, el manejo metabólico de la diabetes gestacional y la interpretación de exámenes, con base en publicaciones científicas actualizadas."
   },
   {
     question: "Ya he estudiado por mi cuenta y todavía no me siento preparada para atender.",

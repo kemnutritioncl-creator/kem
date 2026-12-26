@@ -30,15 +30,6 @@ export interface CheckoutUrls {
   proConsulta: string;
 }
 
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  text: string;
-  rating: number;
-  avatarUrl?: string;
-}
-
 export interface CourseModule {
   num: number;
   title: string;

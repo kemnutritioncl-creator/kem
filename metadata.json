@@ -1,6 +1,6 @@
 {
-  "name": "KEM Nutrition Academy",
-  "description": "Acompañamiento nutricional en embarazo, posparto y lactancia por Katherinne Elgueta Mora, nutricionista clínica. Consulta 1:1, programa KEM Mom y guía gratuita.",
+  "name": "KEM Nutrition",
+  "description": "Nutrición clínica por etapas de la vida: KEM Mom, KEM Pediatric y KEM Adult. Con Katherinne Elgueta Mora, nutricionista.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -199,17 +199,17 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
             <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
               <span className="text-xl font-serif text-violeta font-extrabold block mb-2">01</span>
               <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Sin protocolo claro</h4>
-              <p className="text-xs text-stone-505 leading-relaxed font-light">Improvisas la anamnesis o inviertes horas transcribiendo fichas rudimentarias por falta de formatos calibrados.</p>
+              <p className="text-xs text-stone-500 leading-relaxed font-light">Improvisas la anamnesis o inviertes horas transcribiendo fichas rudimentarias por falta de formatos calibrados.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
               <span className="text-xl font-serif text-[#6FA987] font-extrabold block mb-2">02</span>
               <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Miedo a patologías</h4>
-              <p className="text-xs text-stone-505 leading-relaxed font-light">Incertidumbre al formular pautas para diabetes gestacional con curvas alteradas.</p>
+              <p className="text-xs text-stone-500 leading-relaxed font-light">Incertidumbre al formular pautas para diabetes gestacional con curvas alteradas.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-stone-200/50">
               <span className="text-xl font-serif text-naranja font-extrabold block mb-2">03</span>
               <h4 className="font-serif font-bold text-sm text-carbon-title mb-1">Falta de diferenciación</h4>
-              <p className="text-xs text-stone-505 leading-relaxed font-light">Ofreces lo mismo que el resto del mercado generalista, compitiendo solo por precio de bono de consulta.</p>
+              <p className="text-xs text-stone-500 leading-relaxed font-light">Ofreces lo mismo que el resto del mercado generalista, compitiendo solo por precio de bono de consulta.</p>
             </div>
           </div>
         </div>
@@ -232,7 +232,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
       </section>
 
       {/* 5. Qué incluye */}
-      <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-150">
+      <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center space-y-3">
@@ -563,7 +563,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                 <div className="text-left">
                   <h4 className="text-sm font-bold text-white font-serif">Constancia de participación</h4>
                   <p className="text-xs text-stone-400 font-light leading-relaxed">
-                    Constancia de participación KEM Nutrition Academy.
+                    Constancia de participación KEM Nutrition.
                   </p>
                 </div>
               </div>
@@ -624,7 +624,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                     <Check className="w-4 h-4 text-verde shrink-0" /> Foros y resolución de casos en comunidad.
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-verde shrink-0" /> Constancia de participación KEM Nutrition Academy.
+                    <Check className="w-4 h-4 text-verde shrink-0" /> Constancia de participación KEM Nutrition.
                   </li>
                 </ul>
               </div>
@@ -652,7 +652,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
                     Plan Completo + Acompañamiento
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-carbon-title mt-2">Diferenciación técnica</h3>
-                  <p className="text-xs text-stone-505 mt-1">Con acompañamiento, casos y sesiones personalizadas.</p>
+                  <p className="text-xs text-stone-500 mt-1">Con acompañamiento, casos y sesiones personalizadas.</p>
                 </div>
 
                 <div className="flex items-center justify-center bg-gradient-to-br from-violet-50 via-purple-50 to-amber-50/40 py-3.5 px-4 rounded-2xl border-2 border-violeta/25 shadow-xs">
@@ -753,8 +753,8 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
             </h4>
 
             <ul className="space-y-3 text-xs text-stone-600 pl-4 list-disc font-light leading-relaxed">
-              <li>No es un postítulo, posgrado ni especialización médica reconocida por CONACEM. Es una formación clínica privada de KEM Nutrition Academy.</li>
-              <li>La constancia de participación es emitida por KEM Nutrition Academy, no por una institución universitaria. No tiene efecto ante organismos públicos.</li>
+              <li>No es un postítulo, posgrado ni especialización médica reconocida por CONACEM. Es una formación clínica privada de KEM Nutrition.</li>
+              <li>La constancia de participación es emitida por KEM Nutrition, no por una institución universitaria. No tiene efecto ante organismos públicos.</li>
               <li>No incluye supervisión clínica continua de pacientes ni disponibilidad fuera de las instancias individuales contempladas en el programa.</li>
               <li>No garantiza ingresos ni captación automática de pacientes. Lo que sí garantiza es que tendrás las herramientas para construirlo.</li>
             </ul>
@@ -791,7 +791,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
               <span className="px-2 py-0.5 rounded-full bg-violeta/10 text-violeta text-[9px] font-bold font-mono">Quién te acompaña</span>
               <h4 className="font-serif text-lg font-bold text-carbon-title">Aprende con Katherinne Elgueta Mora</h4>
               <p className="text-xs text-[#514F5C] leading-relaxed font-light">
-                Nutricionista con magíster en el INTA (U. de Chile). No es teoría por teoría: cada contenido está pensado para que lo apliques en tu próxima consulta.
+                Nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile). No es teoría por teoría: cada contenido está pensado para que lo apliques en tu próxima consulta.
               </p>
             </div>
           </div>
@@ -799,13 +799,13 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
       </section>
 
       {/* 11. Preguntas frecuentes */}
-      <section className="py-25 bg-[#FBF9F6]/40 border-y border-stone-150 font-sans">
+      <section className="py-25 bg-[#FBF9F6]/40 border-y border-stone-200 font-sans">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center space-y-3">
             <span className="text-verde font-mono text-xs font-bold">Consultas técnicas</span>
             <h2 className="font-serif text-3xl font-semibold text-carbon-title tracking-tight">Preguntas frecuentes - KEM Pro</h2>
-            <p className="text-xs text-stone-505 font-light">Aclaramos rigurosamente cualquier objeción técnica de nuestro currículo.</p>
+            <p className="text-xs text-stone-500 font-light">Aclaramos rigurosamente cualquier objeción técnica de nuestro currículo.</p>
           </div>
 
           <div className="space-y-3">
@@ -834,7 +834,7 @@ export default function ProView({ urls, priceEsencial, priceAcompañamiento, pri
       <section className="py-12 sm:py-20 bg-gradient-to-tr from-[#2D3142] to-[#14151B] text-white text-center relative overflow-hidden">
         <div className="absolute top-1/2 left-1/4 w-80 h-80 bg-violeta/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Muy pronto en KEM Nutrition Academy</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Muy pronto en KEM Nutrition</h2>
           <p className="text-sm text-stone-300 max-w-xl mx-auto font-light">
             Un programa para sumar la nutrición clínica materna a tu práctica profesional.
           </p>

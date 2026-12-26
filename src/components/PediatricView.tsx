@@ -184,7 +184,7 @@ export default function PediatricView() {
       </section>
 
       {/* 3. Cómo funciona la atención */}
-      <section className="py-12 sm:py-20 bg-[#FBF9F6] border-y border-stone-150">
+      <section className="py-12 sm:py-20 bg-[#FBF9F6] border-y border-stone-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-3">
             <span className="text-[#5DA88C] font-mono text-xs font-bold">
@@ -201,7 +201,7 @@ export default function PediatricView() {
                 1
               </div>
               <p className="font-serif font-semibold text-base text-carbon-title leading-snug">
-                Agendas una evaluación.
+                Agendas online o coordinas tu hora presencial por WhatsApp.
               </p>
             </div>
 

@@ -40,17 +40,17 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
   const handleShare = () => {
     const guideShareMessage = `Guía gratuita: Suplementos en los primeros 1.000 días
 Dosis y cronología para preconcepción, embarazo y lactancia según la Guía Perinatal MINSAL y revisiones vigentes.
-Por Katherinne Elgueta Mora, KEM Nutrition Academy
+Por Katherinne Elgueta Mora, KEM Nutrition
 
-12 páginas - 9 nutrientes clave - 1 tabla maestra de dosificación
-Acceso 100% libre sin registros ni correos
+6 secciones, 8 nutrientes y una tabla maestra de dosis
+Gratis y sin registro
 
 Léela gratis aquí:
 https://kemnutritionacademy.com/`;
 
     if (navigator.share) {
       navigator.share({
-        title: 'Guía de suplementos en los primeros 1.000 días | KEM Nutrition Academy',
+        title: 'Guía de suplementos en los primeros 1.000 días | KEM Nutrition',
         text: guideShareMessage,
         url: 'https://kemnutritionacademy.com/',
       }).catch(() => {});
@@ -198,11 +198,11 @@ https://kemnutritionacademy.com/`;
                 {/* 3 Badges */}
                 <div className="flex flex-wrap justify-center gap-4 sm:gap-6 pt-4">
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
-                    <span className="block font-serif font-extrabold text-2xl text-naranja">12</span>
-                    <span className="text-[11px] text-stone-500 font-medium ">Páginas</span>
+                    <span className="block font-serif font-extrabold text-2xl text-naranja">6</span>
+                    <span className="text-[11px] text-stone-500 font-medium ">Secciones</span>
                   </div>
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
-                    <span className="block font-serif font-extrabold text-2xl text-[#6FA987]">9</span>
+                    <span className="block font-serif font-extrabold text-2xl text-[#6FA987]">8</span>
                     <span className="text-[11px] text-stone-500 font-medium ">Nutrientes</span>
                   </div>
                   <div className="bg-white px-5 py-3 rounded-xl border border-stone-200 shadow-2xs text-center min-w-[110px]">
@@ -212,7 +212,7 @@ https://kemnutritionacademy.com/`;
                 </div>
 
                 <div className="text-xs text-stone-500 pt-2">
-                  Por <strong>Katherinne Elgueta Mora</strong>, nutricionista, magíster en Alimentación y Nutrición con mención en Nutrición Clínica Pediátrica. <br/>
+                  Por <strong>Katherinne Elgueta Mora</strong>, nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica. <br/>
                   <span className="text-stone-400">Edición 2026. Basada en Guía Perinatal MINSAL y revisiones sistemáticas vigentes.</span>
                 </div>
               </div>

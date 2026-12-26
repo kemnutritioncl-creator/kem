@@ -52,7 +52,7 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
             {!logoError ? (
               <img 
                 src={logoUrl} 
-                alt="KEM Nutrition Academy" 
+                alt="KEM Nutrition" 
                 className="h-20 sm:h-[88px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 referrerPolicy="no-referrer"
                 onError={() => {
@@ -68,9 +68,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
                 <div>
                   <span className="font-serif font-semibold text-lg sm:text-xl tracking-tight text-carbon-title block leading-none">
                     KEM Nutrition
-                  </span>
-                  <span className="text-[10px] font-mono text-[#6FA987] font-bold block mt-0.5">
-                    Academy
                   </span>
                 </div>
               </div>
