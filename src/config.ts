@@ -9,7 +9,7 @@ export const SHOW_KEM_PRO = false;
 
 export const PRICES = {
   esencial: '97.000',
-  acompanamiento: '217.000',
+  acompanamiento: '179.880',
   consulta: '35.000',
 } as const;
 

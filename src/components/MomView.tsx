@@ -10,7 +10,6 @@ import { PageId, CheckoutUrls } from '../types';
 import { WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
 import { momModules, momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
 import ConsultationOptions from './ConsultationOptions';
-import ChristmasGiftSection from './ChristmasGiftSection';
 import { 
   Heart, 
   ArrowRight, 
@@ -372,8 +371,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         </div>
       </section>
 
-      <ChristmasGiftSection variant="mom" />
-
       {/* Así te acompaño */}
       <section className="py-12 sm:py-20 bg-white border-t border-stone-100" id="asi-te-acompano">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -449,8 +446,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </div>
 
                 <div className="bg-naranja/10 p-4 rounded-xl text-center space-y-1">
-                  <p className="inline-block text-[11px] font-bold text-orange-800 bg-white px-2.5 py-1 rounded-full">Precio de oferta hasta el 31 de enero de 2027</p>
-                  <p className="text-sm text-stone-500 line-through">$217.000</p>
                   <p className="font-serif text-3xl font-extrabold text-[#2D3142] leading-tight">12 cuotas sin interés de $14.990</p>
                   <p className="text-xs text-stone-600">Total $179.880 (mismo precio al contado)</p>
                 </div>

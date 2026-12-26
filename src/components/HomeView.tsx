@@ -16,7 +16,6 @@ import { CALENDLY_URL, SHOW_KEM_PRO } from '../config';
 import { generalFaqs, KEM_LINES } from '../data';
 import GuideModal from './GuideModal';
 import ConsultationOptions from './ConsultationOptions';
-import ChristmasGiftSection from './ChristmasGiftSection';
 import {
   Heart,
   Sparkles,
@@ -316,8 +315,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           </div>
         </div>
       </section>
-
-      <ChristmasGiftSection variant="home" />
 
       {/* 2. Nuestras líneas */}
       <section className="py-12 sm:py-20 bg-gradient-to-br from-bg-warm to-white border-t border-stone-100" id="nuestras-lineas">
