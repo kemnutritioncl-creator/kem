@@ -192,7 +192,7 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     question: "¿Qué métodos de pago están disponibles?",
-    answer: "Los pagos en línea se hacen por Flow, con tarjeta de débito, crédito o transferencia bancaria. Los planes de KEM Mom se pueden pagar en 12 cuotas sin interés con tarjeta de crédito."
+    answer: "Los pagos en línea se hacen por Flow, con tarjeta de débito, crédito o transferencia bancaria. La consulta presencial se puede pagar por transferencia o con tarjeta, con un link de Flow que te envío por WhatsApp. Los planes de KEM Mom se pueden pagar en 12 cuotas sin interés con tarjeta de crédito."
   }
 ];
 

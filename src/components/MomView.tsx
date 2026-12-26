@@ -10,6 +10,7 @@ import { PageId, CheckoutUrls } from '../types';
 import { WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
 import { momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
 import ConsultationOptions from './ConsultationOptions';
+import CuestionarioMom from './CuestionarioMom';
 import { registrar } from '../pixel';
 import { 
   Heart, 
@@ -154,6 +155,8 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
           </div>
         </div>
       </section>
+
+      <CuestionarioMom />
 
       {/* 5. Qué incluye el programa */}
       <section className="py-12 sm:py-20 bg-[#FBF9F6]/40 border-t border-stone-200">
@@ -352,21 +355,29 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             {[
               {
                 src: '/img/espacio-inicio.webp',
+                w: 1420,
+                h: 684,
                 alt: 'Captura del inicio del espacio privado KEM Mom con el porcentaje de avance y el acceso al material de cada etapa',
                 caption: 'Tu avance y por dónde seguir'
               },
               {
                 src: '/img/espacio-material.webp',
+                w: 670,
+                h: 585,
                 alt: 'Captura del visor protegido de presentaciones con las diapositivas de cada tema en KEM Mom',
                 caption: 'Material de cada tema en un visor protegido'
               },
               {
                 src: '/img/espacio-recursos.webp',
+                w: 1435,
+                h: 640,
                 alt: 'Captura de la biblioteca científica de KEM Mom con listas de control, guías y planillas de seguimiento',
                 caption: 'Guías y planillas para tu día a día'
               },
               {
                 src: '/img/espacio-recetas.webp',
+                w: 1435,
+                h: 615,
                 alt: 'Captura de la sección de recetas de KEM Mom organizadas por temporada con fichas nutricionales',
                 caption: 'Recetas por temporada'
               }
@@ -381,6 +392,8 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <img
                     src={item.src}
                     alt={item.alt}
+                    width={item.w}
+                    height={item.h}
                     loading="lazy"
                     className="w-full h-auto block"
                   />
@@ -522,7 +535,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             </div>
 
             {/* Card 1: Plan Esencial */}
-            <div className="bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-naranja/40 hover:shadow-md transition-all text-left">
+            <div id="plan-esencial" className="scroll-mt-28 bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-naranja/40 hover:shadow-md transition-all text-left">
               
               <div className="space-y-4 text-left">
                 <div>
@@ -570,7 +583,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             </div>
 
             {/* Card 3: Consulta Clínica Individual */}
-            <div className="bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-verde/40 hover:shadow-md transition-all text-left">
+            <div id="consulta-individual" className="scroll-mt-28 bg-white rounded-3xl border border-stone-200/70 py-5 px-6 sm:p-6 flex flex-col shadow-xs hover:border-verde/40 hover:shadow-md transition-all text-left">
               
               <div className="space-y-4 text-left">
                 <div>

@@ -123,6 +123,9 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   Solo si aceptas, este sitio usa el píxel de Meta (Facebook e Instagram), que instala cookies publicitarias. Le informa a Meta qué página del sitio visitaste, si viste los planes o si apretaste un botón de pago, agenda o WhatsApp, junto con datos técnicos como tu dirección IP y tu navegador. No le enviamos tu nombre, tu correo ni tus datos de salud. La plataforma de contenidos no usa el píxel.
                 </p>
                 <p>
+                  El cuestionario de KEM Mom funciona solo en tu dispositivo. No guardamos tus respuestas ni las enviamos a Meta o a otros servicios.
+                </p>
+                <p>
                   <button
                     type="button"
                     id="cambiar-eleccion"

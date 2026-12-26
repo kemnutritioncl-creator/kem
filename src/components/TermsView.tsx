@@ -61,7 +61,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   3. Precios y pago
                 </h2>
                 <p>
-                  Los precios están expresados en pesos chilenos. El pago de KEM Mom y de la consulta online se realiza a través de Flow, con los medios que esa plataforma habilite. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
+                  Los precios están expresados en pesos chilenos. El pago de KEM Mom y de la consulta online se realiza a través de Flow, con los medios que esa plataforma habilite. La consulta presencial se paga por transferencia bancaria o con tarjeta, mediante un link de pago de Flow que enviamos por WhatsApp al coordinar la hora. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
                 </p>
               </section>
 

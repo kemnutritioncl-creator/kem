@@ -67,7 +67,8 @@ export function registrar(evento: 'ViewContent' | 'InitiateCheckout' | 'Contact'
 /** Reconoce los clics de pago, agenda y WhatsApp según el destino del enlace. */
 export function registrarClic(e: MouseEvent) {
   const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-  if (!a) return;
+  // El cuestionario queda fuera de toda medición
+  if (!a || a.closest('[data-sin-medicion]')) return;
   const host = a.hostname;
   if (host.endsWith('flow.cl')) registrar('InitiateCheckout');
   else if (host.endsWith('calendly.com')) registrar('Schedule');
