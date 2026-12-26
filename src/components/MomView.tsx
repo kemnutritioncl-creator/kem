@@ -26,11 +26,6 @@ import {
   ShieldCheck,
   AlertTriangle,
   Award,
-  Play,
-  FileText,
-  Pill,
-  Utensils,
-  Droplets,
   Mail
 } from 'lucide-react';
 
@@ -154,38 +149,51 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             <p className="text-sm text-stone-500 font-light">Herramientas estructuradas de calidad clínica adaptadas al hogar.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
-            
-            <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-naranja/10 text-naranja flex items-center justify-center"><Play className="w-5 h-5" /></div>
-              <h4 className="font-serif font-bold text-base text-carbon-title">Presentaciones y videos resumen</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Cada sección incluye presentaciones y videos resumen, para revisar a tu propio ritmo sin abrumarte del cansancio diario.</p>
-            </div>
-
-            <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#6FA987]/10 text-[#6FA987] flex items-center justify-center"><FileText className="w-5 h-5" /></div>
-              <h4 className="font-serif font-bold text-base text-carbon-title">Checklists y resúmenes</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Hojas ágiles visuales por trimestre para monitorear qué comprar, qué suplementos tomar y qué exámenes conversar con tu equipo de salud.</p>
-            </div>
-
-            <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-violeta/10 text-violeta flex items-center justify-center"><Pill className="w-5 h-5" /></div>
-              <h4 className="font-serif font-bold text-base text-carbon-title">Guía de suplementación</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Dosis de referencia y cómo combinar tus suplementos (por ejemplo, hierro y calcio por separado).</p>
-            </div>
-
-            <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-naranja/10 text-naranja flex items-center justify-center"><Utensils className="w-5 h-5" /></div>
-              <h4 className="font-serif font-bold text-base text-carbon-title">Recetarios anti-síntomas</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Recetas fáciles de digerir, pensadas para las náuseas, la acidez y el reflujo.</p>
-            </div>
-
-            <div className="p-6 bg-white rounded-2xl border border-stone-200/50 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#6FA987]/10 text-[#6FA987] flex items-center justify-center"><Droplets className="w-5 h-5" /></div>
-              <h4 className="font-serif font-bold text-base text-carbon-title">Protocolo diabetes gestacional</h4>
-              <p className="text-xs text-stone-500 leading-relaxed">Guía para ordenar tus carbohidratos y acompañar tu monitoreo junto a tu equipo tratante.</p>
-            </div>
-
+          <div className="max-w-xl mx-auto flex flex-col items-center text-center gap-10 pt-4">
+            {[
+              {
+                title: 'Presentaciones y videos resumen',
+                description: 'Cada sección incluye presentaciones y videos resumen para verlos a tu ritmo, cuando tengas un rato.',
+              },
+              {
+                title: 'Checklists y resúmenes',
+                description: 'Una hoja por trimestre con tus compras, suplementos y exámenes para conversar en el control.',
+              },
+              {
+                title: 'Guía de suplementación',
+                description: 'Dosis de referencia y cómo combinar tus suplementos (por ejemplo, hierro y calcio por separado). Tu equipo tratante ajusta la dosis según tus exámenes.',
+              },
+              {
+                title: 'Recetas para náuseas y acidez',
+                description: 'Recetas fáciles de digerir, pensadas para las náuseas, la acidez y el reflujo.',
+              },
+              {
+                title: 'Guía para la diabetes gestacional',
+                description: 'Guía para ordenar tus carbohidratos y acompañar tu monitoreo junto a tu equipo tratante.',
+              },
+            ].map((item) => (
+              <div key={item.title} className="space-y-3">
+                <div className="space-y-2">
+                  <h4 className="font-serif font-bold text-lg sm:text-xl text-violeta">{item.title}</h4>
+                  <svg
+                    className="w-12 h-2.5 text-naranja mx-auto"
+                    viewBox="0 0 44 10"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 5 Q 7 1, 12 5 T 22 5 T 32 5 T 42 5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+                <p className="text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
 
         </div>
@@ -561,7 +569,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                 </div>
 
                 <div className="space-y-2.5">
-                  <ConsultationOptions compact stacked accent="default" showOnlineAgenda={false} />
+                  <ConsultationOptions compact stacked accent="default" />
 
                   <div className="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 flex items-start gap-1.5 leading-snug text-left">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />

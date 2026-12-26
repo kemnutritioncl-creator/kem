@@ -12,8 +12,9 @@ import {
   CALENDLY_PRESENCIAL_URL,
   PRECIO_CONSULTA_PRESENCIAL,
   LUGAR_PRESENCIAL,
+  presencialDisponible,
 } from '../config';
-import { Video, MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { Video, MapPin, Calendar, ExternalLink, MessageCircle } from 'lucide-react';
 
 interface ConsultationOptionsProps {
   compact?: boolean;
@@ -90,7 +91,7 @@ export default function ConsultationOptions({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 pt-1">
+        <div className="flex flex-col gap-2 pt-1 mt-auto">
           {hasOnlinePay ? (
             <a
               href={CONSULTA_ONLINE_PAGO_URL}
@@ -119,7 +120,7 @@ export default function ConsultationOptions({
               className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              <span>Agenda aquí</span>
+              <span>Agendar online</span>
             </a>
           )}
         </div>
@@ -179,36 +180,50 @@ export default function ConsultationOptions({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 pt-1">
-          {hasPresencialPay ? (
-            <a
-              href={CONSULTA_PRESENCIAL_PAGO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${baseActionBtnClass} ${accentBtnClass}`}
-            >
-              Pagar consulta presencial
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="w-full min-h-[48px] py-2.5 px-3 rounded-xl font-semibold text-[14px] leading-snug text-center bg-stone-200 text-stone-500 cursor-not-allowed flex items-center justify-center"
-            >
-              Disponible pronto
-            </button>
-          )}
+        <div className="flex flex-col gap-2 pt-1 mt-auto">
+          {presencialDisponible ? (
+            <>
+              {hasPresencialPay ? (
+                <a
+                  href={CONSULTA_PRESENCIAL_PAGO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${baseActionBtnClass} ${accentBtnClass}`}
+                >
+                  Pagar consulta presencial
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="w-full min-h-[48px] py-2.5 px-3 rounded-xl font-semibold text-[14px] leading-snug text-center bg-stone-200 text-stone-500 cursor-not-allowed flex items-center justify-center"
+                >
+                  Disponible pronto
+                </button>
+              )}
 
-          {hasPresencialCalendly && (
+              {hasPresencialCalendly && (
+                <a
+                  href={CALENDLY_PRESENCIAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
+                >
+                  <Calendar className="w-4 h-4 shrink-0" />
+                  <span>Agendar presencial</span>
+                </a>
+              )}
+            </>
+          ) : (
             <a
-              href={CALENDLY_PRESENCIAL_URL}
+              href="https://wa.me/56950732765"
               target="_blank"
               rel="noopener noreferrer"
               className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span>Agendar presencial</span>
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>Consultar fechas por WhatsApp</span>
             </a>
           )}
         </div>

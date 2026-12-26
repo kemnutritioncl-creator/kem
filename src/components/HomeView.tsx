@@ -184,43 +184,45 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
           {line.id === 'kem-adult' && (
             <div className="pt-2">
-              <ConsultationOptions compact showOnlineAgenda={false} />
+              <ConsultationOptions compact />
             </div>
           )}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:gap-3 relative z-10">
-          {line.pagina && (
-            <button
-              onClick={() => {
-                setCurrentPage(line.pagina!);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`h-12 px-3.5 lg:px-5 rounded-full ${style.primaryBtn} font-bold text-[11px] xl:text-xs tracking-wide shadow-md transition-all inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap cursor-pointer group`}
-              id={`line-btn-${line.id}`}
-            >
-              <span>{line.textoBotonPagina || `IR A ${line.nombre.toUpperCase()}`}</span>
-              <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
+        {(line.pagina || (line.muestraAgenda && line.id !== 'kem-adult')) && (
+          <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:gap-3 relative z-10">
+            {line.pagina && (
+              <button
+                onClick={() => {
+                  setCurrentPage(line.pagina!);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`h-12 px-3.5 lg:px-5 rounded-full ${style.primaryBtn} font-bold text-[11px] xl:text-xs tracking-wide shadow-md transition-all inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap cursor-pointer group`}
+                id={`line-btn-${line.id}`}
+              >
+                <span>{line.textoBotonPagina || `IR A ${line.nombre.toUpperCase()}`}</span>
+                <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+              </button>
+            )}
 
-          {line.muestraAgenda && (
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                line.pagina
-                  ? 'h-12 px-3.5 lg:px-5 rounded-full text-[11px] xl:text-xs font-bold tracking-wide text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap'
-                  : 'h-12 px-6 rounded-full border-2 border-[#2D3142] text-[#2D3142] hover:bg-stone-50 font-bold text-xs transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap'
-              }
-              id={`line-agenda-${line.id}`}
-            >
-              <Calendar className="w-3.5 h-3.5 shrink-0" />
-              <span>Agenda aquí</span>
-            </a>
-          )}
-        </div>
+            {line.muestraAgenda && line.id !== 'kem-adult' && (
+              <a
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  line.pagina
+                    ? 'h-12 px-3.5 lg:px-5 rounded-full text-[11px] xl:text-xs font-bold tracking-wide text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap'
+                    : 'h-12 px-6 rounded-full border-2 border-[#2D3142] text-[#2D3142] hover:bg-stone-50 font-bold text-xs transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap'
+                }
+                id={`line-agenda-${line.id}`}
+              >
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
+                <span>Agenda aquí</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
     );
   };

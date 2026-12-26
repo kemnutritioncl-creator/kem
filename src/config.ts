@@ -22,6 +22,7 @@ export const CONSULTA_ONLINE_PAGO_URL = 'https://www.flow.cl/btn.php?token=f141e
 export const CONSULTA_PRESENCIAL_PAGO_URL = 'https://www.flow.cl/btn.php?token=i1fe2f6e760ad6c79958ac73fcab76f1b4cdf283';
 export const CALENDLY_PRESENCIAL_URL = 'https://calendly.com/kemnutritioncl/consulta-nutricional-presencial';
 export const PRECIO_CONSULTA_PRESENCIAL = '40.000';
+export const presencialDisponible = false;
 
 export const LUGAR_PRESENCIAL = {
   nombre: 'Centro Nuup',
