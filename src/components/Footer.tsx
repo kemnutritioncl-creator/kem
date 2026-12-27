@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { PageId } from '../types';
 import { SHOW_KEM_PRO, WHATSAPP_NUMBER, WHATSAPP_MENSAJE } from '../config';
-import { Heart, Sparkles, Instagram, Linkedin, Mail, ShieldAlert, Share2, Check, BookOpen, MessageCircle } from 'lucide-react';
+import { Instagram, Linkedin, Mail, ShieldAlert, Share2, Check, MessageCircle } from 'lucide-react';
 
 interface FooterProps {
   setCurrentPage: (page: PageId) => void;
@@ -139,7 +139,6 @@ https://kemnutritionacademy.com/`;
                   className="flex items-center gap-1.5 hover:text-naranja transition-colors cursor-pointer text-stone-400 text-left"
                   id="footer-shortcut-mom"
                 >
-                  <Heart className="w-3.5 h-3.5 text-naranja fill-naranja/10" />
                   KEM Mom
                 </button>
               </li>
@@ -149,22 +148,15 @@ https://kemnutritionacademy.com/`;
                   className="flex items-center gap-1.5 hover:text-[#5DA88C] transition-colors cursor-pointer text-stone-400 text-left"
                   id="footer-shortcut-pediatric"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#5DA88C]" />
                   KEM Pediatric
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => {
-                    handleNavClick('home');
-                    setTimeout(() => {
-                      document.getElementById('line-card-kem-adult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }, 150);
-                  }}
+                  onClick={() => { setCurrentPage('kem-adult'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer text-stone-400 text-left"
                   id="footer-shortcut-adult"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-stone-300" />
                   KEM Adult
                 </button>
               </li>
@@ -175,7 +167,6 @@ https://kemnutritionacademy.com/`;
                     className="flex items-center gap-1.5 hover:text-[#8C6CE6] transition-colors cursor-pointer text-stone-400 text-left"
                     id="footer-shortcut-pro"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#8C6CE6]" />
                     KEM Pro (próximamente)
                   </button>
                 </li>
@@ -199,7 +190,6 @@ https://kemnutritionacademy.com/`;
                   className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer text-stone-400 text-left"
                   id="footer-shortcut-guia"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-naranja" />
                   Guía suplementos 1.000 días (gratis)
                 </button>
               </li>

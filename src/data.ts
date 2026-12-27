@@ -29,7 +29,9 @@ export const KEM_LINES: KemLine[] = [
     id: 'kem-adult',
     nombre: 'KEM Adult',
     color: 'carbon',
-    texto: 'Nutrición clínica para personas adultas, online y presencial.',
+    texto: 'Nutrición clínica para personas adultas y mayores, online y presencial.',
+    pagina: 'kem-adult',
+    textoBotonPagina: 'Ir a KEM Adult',
     muestraAgenda: true,
   },
   ...(SHOW_KEM_PRO

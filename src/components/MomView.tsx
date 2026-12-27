@@ -12,24 +12,7 @@ import { momFaqs, OPINIONES_KEM_MOM, MOM_TESTIMONIOS } from '../data';
 import ConsultationOptions from './ConsultationOptions';
 import CuestionarioMom from './CuestionarioMom';
 import { registrar } from '../pixel';
-import { 
-  Heart, 
-  ArrowRight, 
-  Check, 
-  X, 
-  BookOpen, 
-  Sparkles, 
-  ChevronDown, 
-  Users, 
-  Clock, 
-  Calendar, 
-  HelpCircle, 
-  ExternalLink,
-  ShieldCheck,
-  AlertTriangle,
-  Award,
-  Mail
-} from 'lucide-react';
+import { ArrowRight, Check, X, ChevronDown } from 'lucide-react';
 
 interface MomViewProps {
   urls: CheckoutUrls;
@@ -107,7 +90,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-              <img src={LOGO_MOM} alt="KEM Mom" width={900} height={565} className="w-full max-w-[280px] h-auto mx-auto lg:mx-0" />
+              <img src={LOGO_MOM} alt="KEM Mom" width={852} height={431} className="w-full max-w-[380px] h-auto mx-auto lg:mx-0" />
               <p className="text-sm sm:text-base text-stone-600">¿Estás embarazada y no sabes si lo que comes está bien para ti y tu bebé?</p>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-carbon-title font-semibold tracking-tight">
                 Acompaña tu embarazo con <span className="text-naranja font-bold">información clara</span>, no con dudas
@@ -146,7 +129,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                     src="https://lh3.googleusercontent.com/d/1pBHcfrQ4Uf0MIzL3Fb-JsqAOaEyjK1m3"
                     alt="Katherinne amamantando a su bebé, que lleva un sombrero que le cubre la cara"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>
@@ -414,12 +397,12 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
             <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">Así te acompaño</h2>
             <p className="text-base text-stone-600 leading-relaxed">Soy nutricionista clínica, con magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile). En el Plan Completo + Acompañamiento te acompaño yo, de forma individual.</p>
             {[
-              { Icon: Users, titulo: 'Sesiones conmigo', texto: '3 sesiones individuales online, con pauta e indicaciones personalizadas para tu etapa.' },
-              { Icon: Mail, titulo: 'Tus dudas resueltas', texto: 'Me escribes por correo durante 3 meses y te respondo en 48 horas hábiles.' },
-              { Icon: BookOpen, titulo: 'Material para entre sesiones', texto: '12 meses de acceso a las 8 etapas, con videos cortos, guías y recetarios.' },
-            ].map(({ Icon, titulo, texto }) => (
+              { titulo: 'Sesiones conmigo', texto: '3 sesiones individuales online, con pauta e indicaciones personalizadas para tu etapa.' },
+              { titulo: 'Tus dudas resueltas', texto: 'Me escribes por correo durante 3 meses y te respondo en 48 horas hábiles.' },
+              { titulo: 'Material para entre sesiones', texto: '12 meses de acceso a las 8 etapas, con videos cortos, guías y recetarios.' },
+            ].map(({ titulo, texto }) => (
               <div key={titulo} className="flex gap-4 p-5 rounded-2xl border border-stone-200/70 bg-[#FBF9F6]">
-                <Icon className="w-5 h-5 text-naranja shrink-0 mt-0.5" aria-hidden="true" />
+                
                 <p className="text-sm text-stone-600 leading-relaxed"><strong className="text-carbon-title">{titulo}:</strong> {texto}</p>
               </div>
             ))}
@@ -600,7 +583,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
                   <ConsultationOptions compact stacked accent="default" />
 
                   <div className="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 flex items-start gap-1.5 leading-snug text-left">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                     <span><strong>Beneficiarias Fonasa:</strong> consulta online a $30.000, enviando el certificado de afiliación vigente antes de pagar.</span>
                   </div>
                   <p className="text-[10px] text-stone-500 leading-tight text-left">
@@ -808,7 +790,6 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
       {showConfigAlert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-stone-200 shadow-2xl font-sans text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-naranja/10 text-naranja flex items-center justify-center mx-auto"><Mail className="w-5 h-5" /></div>
             <h4 className="font-serif font-bold text-carbon-title text-lg leading-tight">Consultas sobre los planes</h4>
             <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
               Para contratar el plan <strong>{alertTier}</strong> o recibir asistencia sobre el proceso, puedes enviarnos un correo directamente a <strong>kemnutritioncl@gmail.com</strong>.

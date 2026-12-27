@@ -17,6 +17,7 @@ import Footer from './components/Footer';
 import HomeView from './components/HomeView';
 import MomView from './components/MomView';
 import PediatricView from './components/PediatricView';
+import AdultView from './components/AdultView';
 import ProView from './components/ProView';
 import TermsView from './components/TermsView';
 import PrivacyView from './components/PrivacyView';
@@ -64,6 +65,7 @@ export default function App() {
       const hash = window.location.hash.replace('#', '');
       if (hash === 'kem-mom') setCurrentPage('kem-mom');
       else if (hash === 'kem-pediatric') setCurrentPage('kem-pediatric');
+      else if (hash === 'kem-adult') setCurrentPage('kem-adult');
       else if (hash === 'kem-pro') setCurrentPage('kem-pro');
       else if (hash === 'terminos') setCurrentPage('terminos');
       else if (hash === 'privacidad') setCurrentPage('privacidad');
@@ -76,6 +78,7 @@ export default function App() {
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash === 'kem-mom') setCurrentPage('kem-mom');
     else if (initialHash === 'kem-pediatric') setCurrentPage('kem-pediatric');
+    else if (initialHash === 'kem-adult') setCurrentPage('kem-adult');
     else if (initialHash === 'kem-pro') setCurrentPage('kem-pro');
     else if (initialHash === 'terminos') setCurrentPage('terminos');
     else if (initialHash === 'privacidad') setCurrentPage('privacidad');
@@ -97,6 +100,10 @@ export default function App() {
       title = "KEM Pediatric | Nutrición infantil con base clínica y mirada familiar";
       desc = "Atención nutricional presencial y online para niñas y niños en selectividad alimentaria, alimentación complementaria, crecimiento y derivaciones profesionales.";
       canonicalUrl = "https://kemnutritionacademy.com/#kem-pediatric";
+    } else if (currentPage === 'kem-adult') {
+      title = "KEM Adult | Nutrición clínica para personas adultas y mayores";
+      desc = "Atención nutricional presencial y online para personas adultas y mayores: enfermedades cardiometabólicas, exceso de peso, molestias digestivas y envejecimiento.";
+      canonicalUrl = "https://kemnutritionacademy.com/#kem-adult";
     } else if (currentPage === 'kem-pro') {
       if (SHOW_KEM_PRO) {
         title = "KEM Pro | Próximamente, programa clínico para nutricionistas";
@@ -172,6 +179,9 @@ export default function App() {
         )}
         {currentPage === 'kem-pediatric' && (
           <PediatricView />
+        )}
+        {currentPage === 'kem-adult' && (
+          <AdultView />
         )}
         {currentPage === 'kem-pro' && (
           <ProView 

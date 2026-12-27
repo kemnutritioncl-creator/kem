@@ -13,7 +13,7 @@ import {
   WHATSAPP_NUMBER,
   WHATSAPP_PRESENCIAL_MENSAJE,
 } from '../config';
-import { Video, MapPin, Calendar, ExternalLink, MessageCircle } from 'lucide-react';
+import { ExternalLink, MessageCircle } from 'lucide-react';
 
 interface ConsultationOptionsProps {
   compact?: boolean;
@@ -66,11 +66,6 @@ export default function ConsultationOptions({
       >
         <div className="space-y-2">
           <div className="flex items-center gap-2.5">
-            <div
-              className={`${compact ? 'w-7 h-7' : 'w-10 h-10'} rounded-lg ${accentBadgeClass} flex items-center justify-center shrink-0`}
-            >
-              <Video className={compact ? 'w-3.5 h-3.5' : 'w-5 h-5'} />
-            </div>
             <h3
               className={`font-serif font-bold text-carbon-title ${compact ? 'text-sm leading-tight' : 'text-lg'}`}
             >
@@ -96,7 +91,6 @@ export default function ConsultationOptions({
               rel="noopener noreferrer"
               className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
             >
-              <Calendar className="w-4 h-4 shrink-0" />
               <span>1. Agendar online</span>
             </a>
           )}
@@ -133,11 +127,6 @@ export default function ConsultationOptions({
       >
         <div className="space-y-2">
           <div className="flex items-center gap-2.5">
-            <div
-              className={`${compact ? 'w-7 h-7' : 'w-10 h-10'} rounded-lg ${accentBadgeClass} flex items-center justify-center shrink-0`}
-            >
-              <MapPin className={compact ? 'w-3.5 h-3.5' : 'w-5 h-5'} />
-            </div>
             <h3
               className={`font-serif font-bold text-carbon-title ${compact ? 'text-sm leading-tight' : 'text-lg'}`}
             >

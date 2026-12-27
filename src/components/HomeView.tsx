@@ -17,14 +17,9 @@ import { generalFaqs, KEM_LINES } from '../data';
 import GuideModal from './GuideModal';
 import ConsultationOptions from './ConsultationOptions';
 import {
-  Heart,
-  Sparkles,
   ArrowRight,
   ChevronDown,
-  BookOpen,
-  Calendar,
   Check,
-  GraduationCap,
 } from 'lucide-react';
 
 interface HomeViewProps {
@@ -110,7 +105,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <div className="absolute right-0 top-0 w-56 h-56 bg-violeta/5 rounded-full blur-3xl pointer-events-none" />
           <div className="space-y-3 relative z-10 flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-200/60 border border-stone-300/60 text-stone-600">
-              <Sparkles className="w-3.5 h-3.5" />
               <span className="text-xs font-bold ">Próximamente</span>
             </div>
             <p className="font-serif text-xl sm:text-2xl text-carbon-title font-semibold leading-snug">
@@ -145,7 +139,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           {LINE_LOGOS[line.id] ? (
             <>
               <h3>
-                <img src={LINE_LOGOS[line.id]} alt={line.nombre} width={900} height={565} className="w-full max-w-[300px] h-auto mx-auto" />
+                <img src={LINE_LOGOS[line.id]} alt={line.nombre} className="h-[150px] w-auto max-w-full mx-auto object-contain" />
               </h3>
               {line.etiqueta && (
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-stone-100 border border-stone-200/80 text-stone-600 text-[11px] font-medium">
@@ -157,11 +151,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${style.badge}`}>
-                  {line.color === 'naranja' ? (
-                    <Heart className="w-3.5 h-3.5 fill-naranja/10" />
-                  ) : (
-                    <Sparkles className="w-3.5 h-3.5" />
-                  )}
                   <span className="text-xs font-bold ">{line.nombre}</span>
                 </span>
 
@@ -217,7 +206,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                 }
                 id={`line-agenda-${line.id}`}
               >
-                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 <span>Agenda aquí</span>
               </a>
             )}
@@ -261,7 +249,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#2D3142] hover:bg-[#1a1c27] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 group"
                   id="hero-agenda-btn"
                 >
-                  <Calendar className="w-4 h-4 text-[#6FA987]" />
                   <span>Agenda aquí</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -298,9 +285,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                           Katherinne Elgueta Mora
                         </h4>
                         <p className="text-[10px] sm:text-[11px] text-stone-500 font-medium">Tu nutricionista</p>
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-verde/10 text-verde flex items-center justify-center font-bold text-xs border border-verde/20 shrink-0">
-                        <GraduationCap className="w-4 h-4" />
                       </div>
                     </div>
                   </div>
@@ -381,13 +365,9 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
         <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-violeta/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
-          <div className="w-14 h-14 rounded-2xl bg-naranja/20 text-naranja flex items-center justify-center mx-auto border border-naranja/30 shadow-inner">
-            <BookOpen className="w-7 h-7 text-naranja" />
-          </div>
 
           <div className="space-y-3">
             <span className="text-xs font-mono font-bold text-[#6FA987] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-white/10">
-              <Sparkles className="w-3.5 h-3.5 text-[#6FA987]" />
               Guía gratuita
             </span>
 
@@ -427,7 +407,6 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
               className="w-full sm:w-auto px-8 py-4 rounded-full bg-naranja hover:bg-orange-500 font-bold text-sm text-white transition-all cursor-pointer shadow-xl hover:shadow-orange-500/40 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group"
               id="open-guide-btn"
             >
-              <BookOpen className="w-4 h-4 text-amber-100 group-hover:rotate-12 transition-transform" />
               <span>Leer guía completa online</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>

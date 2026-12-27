@@ -8,14 +8,7 @@ import { CALENDLY_URL } from '../config';
 import { LOGO_PEDIATRIC } from '../logos';
 import ConsultationOptions from './ConsultationOptions';
 import {
-  Sparkles,
   ArrowRight,
-  Utensils,
-  Baby,
-  TrendingUp,
-  Stethoscope,
-  Calendar,
-  BookOpen,
 } from 'lucide-react';
 
 export default function PediatricView() {
@@ -60,7 +53,7 @@ export default function PediatricView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <h1>
-                <img src={LOGO_PEDIATRIC} alt="KEM Pediatric" width={900} height={565} className="w-full max-w-[340px] h-auto mx-auto lg:mx-0" />
+                <img src={LOGO_PEDIATRIC} alt="KEM Pediatric" width={862} height={435} className="w-full max-w-[340px] h-auto mx-auto lg:mx-0" />
               </h1>
 
               <p className="text-base sm:text-xl text-[#514F5C] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
@@ -75,7 +68,6 @@ export default function PediatricView() {
                   className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#5DA88C] hover:bg-[#4B8E74] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2"
                   id="pediatric-hero-agenda"
                 >
-                  <Calendar className="w-4 h-4" />
                   <span>Agenda aquí</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -119,9 +111,6 @@ export default function PediatricView() {
           <div className="space-y-6 sm:space-y-8">
             <div className="p-6 sm:p-8 bg-[#FBF9F6]/60 rounded-2xl border border-stone-200/70 shadow-xs hover:border-[#5DA88C]/40 transition-colors grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="md:col-span-7 space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#5DA88C]/15 text-[#4B8E74] flex items-center justify-center">
-                  <Utensils className="w-5 h-5" />
-                </div>
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-carbon-title">
                   Selectividad alimentaria
                 </h3>
@@ -144,9 +133,6 @@ export default function PediatricView() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               <div className="p-6 sm:p-8 bg-[#FBF9F6]/60 rounded-2xl border border-stone-200/70 space-y-3 shadow-xs hover:border-[#5DA88C]/40 transition-colors">
-                <div className="w-10 h-10 rounded-lg bg-[#5DA88C]/15 text-[#4B8E74] flex items-center justify-center">
-                  <Baby className="w-5 h-5" />
-                </div>
                 <h3 className="font-serif font-bold text-lg text-carbon-title">
                   Alimentación complementaria
                 </h3>
@@ -156,9 +142,6 @@ export default function PediatricView() {
               </div>
 
               <div className="p-6 sm:p-8 bg-[#FBF9F6]/60 rounded-2xl border border-stone-200/70 space-y-3 shadow-xs hover:border-[#5DA88C]/40 transition-colors">
-                <div className="w-10 h-10 rounded-lg bg-[#5DA88C]/15 text-[#4B8E74] flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5" />
-                </div>
                 <h3 className="font-serif font-bold text-lg text-carbon-title">
                   Crecimiento y estado nutricional
                 </h3>
@@ -168,9 +151,6 @@ export default function PediatricView() {
               </div>
 
               <div className="p-6 sm:p-8 bg-[#FBF9F6]/60 rounded-2xl border border-stone-200/70 space-y-3 shadow-xs hover:border-[#5DA88C]/40 transition-colors">
-                <div className="w-10 h-10 rounded-lg bg-[#5DA88C]/15 text-[#4B8E74] flex items-center justify-center">
-                  <Stethoscope className="w-5 h-5" />
-                </div>
                 <h3 className="font-serif font-bold text-lg text-carbon-title">
                   Derivaciones profesionales
                 </h3>
@@ -248,9 +228,6 @@ export default function PediatricView() {
       {/* 5. Próximamente */}
       <section className="py-12 sm:py-16 bg-[#F4FAF7]/60 border-t border-stone-200/60">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="w-11 h-11 rounded-2xl bg-[#5DA88C]/15 text-[#4B8E74] flex items-center justify-center mx-auto">
-            <BookOpen className="w-5 h-5" />
-          </div>
           <h2 className="font-serif text-2xl sm:text-3xl text-carbon-title font-semibold tracking-tight">
             Próximamente
           </h2>
@@ -278,7 +255,6 @@ export default function PediatricView() {
               className="px-8 py-4 rounded-full bg-[#5DA88C] hover:bg-[#4B8E74] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all inline-flex gap-2 items-center cursor-pointer"
               id="pediatric-footer-agenda"
             >
-              <Calendar className="w-4 h-4" />
               <span>Agenda aquí</span>
               <ArrowRight className="w-4 h-4" />
             </a>

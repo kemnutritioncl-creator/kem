@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { PageId } from '../types';
 import { CALENDLY_URL } from '../config';
-import { Menu, X, Heart, Sparkles, Calendar } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -25,15 +25,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // KEM Adult no tiene página propia: lleva a su tarjeta en Inicio
-  const handleAdultClick = () => {
-    setCurrentPage('home');
-    setIsOpen(false);
-    setTimeout(() => {
-      document.getElementById('line-card-kem-adult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 150);
-  };
-
   const handleTeacherClick = () => {
     setIsOpen(false);
     onScrollToTeacher();
@@ -50,16 +41,18 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
             id="nav-logo-btn"
           >
             {!logoError ? (
+              <div className="relative overflow-hidden w-[140px] h-[64px]">
               <img 
-                src={logoUrl} 
-                alt="KEM Nutrition" 
-                className="h-20 sm:h-[88px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                onError={() => {
-                  console.warn("Logo from Google Drive failed to load, falling back to clean text rendering.");
-                  setLogoError(true);
-                }}
-              />
+                  src={logoUrl} 
+                  alt="KEM Nutrition" 
+                  className="absolute max-w-none w-[176px] h-[176px] -left-[15px] -top-[57px]"
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    console.warn("Logo from Google Drive failed to load, falling back to clean text rendering.");
+                    setLogoError(true);
+                  }}
+                />
+              </div>
             ) : (
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-serif font-bold text-lg bg-gradient-to-tr from-naranja via-verde to-violeta animate-flow shadow-sm group-hover:scale-105 transition-transform">
@@ -96,7 +89,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               id="nav-link-mom"
             >
               <span className="flex items-center gap-1">
-                <Heart className="w-3.5 h-3.5 inline text-naranja fill-naranja/20" />
                 KEM Mom
               </span>
               {currentPage === 'kem-mom' && (
@@ -111,7 +103,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               id="nav-link-pediatric"
             >
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 inline text-[#5DA88C]" />
                 KEM Pediatric
               </span>
               {currentPage === 'kem-pediatric' && (
@@ -119,11 +110,16 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               )}
             </button>
             <button
-              onClick={handleAdultClick}
-              className="font-sans text-sm font-medium tracking-wide transition-colors relative py-2 cursor-pointer text-carbon-body hover:text-carbon-title"
+              onClick={() => handleNavClick('kem-adult')}
+              className={`font-sans text-sm font-medium tracking-wide transition-colors relative py-2 cursor-pointer ${
+                currentPage === 'kem-adult' ? 'text-violeta font-semibold' : 'text-carbon-body hover:text-violeta'
+              }`}
               id="nav-link-adult"
             >
               KEM Adult
+              {currentPage === 'kem-adult' && (
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-violeta rounded-full" />
+              )}
             </button>
           </div>
 
@@ -136,7 +132,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               className="px-4 py-2.5 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
               id="nav-agenda-btn"
             >
-              <Calendar className="w-3.5 h-3.5 text-emerald-600" />
               <span>Agenda aquí</span>
             </a>
           </div>
@@ -186,8 +181,10 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
             KEM Pediatric
           </button>
           <button
-            onClick={handleAdultClick}
-            className="w-full text-left px-4 py-3 rounded-xl font-sans text-base font-medium transition-colors text-carbon-body hover:bg-stone-50"
+            onClick={() => handleNavClick('kem-adult')}
+            className={`w-full text-left px-4 py-3 rounded-xl font-sans text-base font-medium transition-colors ${
+              currentPage === 'kem-adult' ? 'bg-violeta/10 text-violeta font-semibold' : 'text-carbon-body hover:bg-stone-50'
+            }`}
             id="mobile-nav-adult"
           >
             KEM Adult
@@ -202,7 +199,6 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               className="w-full text-center py-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
               id="mobile-nav-agenda"
             >
-              <Calendar className="w-4 h-4 text-emerald-600" />
               <span>Agenda aquí</span>
             </a>
           </div>
