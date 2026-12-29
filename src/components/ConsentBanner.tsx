@@ -35,7 +35,7 @@ export default function ConsentBanner({ setCurrentPage }: { setCurrentPage: (pag
       className="fixed bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-[60] bg-white rounded-2xl border border-stone-200 shadow-xl p-4 space-y-3 font-sans"
     >
       <p className="text-xs text-stone-600 leading-relaxed">
-        Si aceptas, usamos el píxel de Meta para saber si nuestros anuncios funcionan. No enviamos tu ficha, tu correo ni tus datos de salud.{' '}
+        Si la persona acepta, este sitio usa el píxel de Meta para saber si los anuncios funcionan. Meta recibe la visita, los botones usados y datos técnicos. KEM Nutrition no le envía su ficha, su nombre ni su correo.{' '}
         <button
           type="button"
           onClick={() => {

@@ -106,7 +106,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   8. Propiedad intelectual y uso del material
                 </h2>
                 <p>
-                  Todo el contenido de KEM Mom (láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
+                  Todo el contenido de KEM Mom (láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. Las planillas con botón para imprimir se pueden imprimir para uso personal. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
                 </p>
               </section>
 

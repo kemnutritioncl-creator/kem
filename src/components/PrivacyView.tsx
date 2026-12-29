@@ -12,6 +12,36 @@ interface PrivacyViewProps {
 
 import { ABRIR_AVISO } from './ConsentBanner';
 
+/** Tabla que en el teléfono se lee como lista, con el nombre de cada columna. */
+function Tabla({ titulo, columnas, filas }: { titulo: string; columnas: string[]; filas: string[][] }) {
+  return (
+    <table className="block sm:table w-full text-left text-[13px] leading-relaxed">
+      <caption className="sr-only">{titulo}</caption>
+      <thead className="sr-only sm:not-sr-only sm:table-header-group">
+        <tr>
+          {columnas.map((c) => (
+            <th key={c} scope="col" className="py-2 pr-4 font-semibold text-stone-900 border-b border-stone-300">
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="block sm:table-row-group">
+        {filas.map((fila) => (
+          <tr key={fila[0]} className="block sm:table-row py-3 sm:py-0 border-b border-stone-200">
+            {fila.map((celda, i) => (
+              <td key={columnas[i]} className={`block sm:table-cell sm:py-2 pr-4 align-top ${i === 0 ? 'font-semibold text-stone-900' : ''}`}>
+                {i > 0 && <span className="sm:hidden text-stone-500">{columnas[i]}: </span>}
+                {celda}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
   return (
     <div className="pt-24 font-sans bg-bg-warm min-h-screen">
@@ -35,95 +65,136 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                 Política de privacidad
               </h1>
               <p className="text-xs text-stone-500">
-                Última actualización: diciembre de 2026
+                Versión 2.0, publicada el 28 de diciembre de 2026
               </p>
             </header>
 
             <div className="space-y-6 text-sm leading-relaxed">
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
                   1. Responsable
                 </h2>
                 <p>
-                  KEM NUTRITION SpA, RUT 78.447.702-9, con domicilio en La Serena, Chile. Contacto: kemnutritioncl@gmail.com.
+                  KEM NUTRITION SpA, RUT 78.447.702-9, con domicilio en La Serena, Chile, es responsable de los datos personales que se tratan en su sitio web, en sus consultas y en el Classroom. Su representante legal es Katherinne Elgueta Mora. Las consultas y solicitudes se reciben en kemnutritioncl@gmail.com.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  2. Qué datos recopilamos
+                  2. Qué datos se tratan y de quiénes
                 </h2>
                 <p>
-                  Datos de identificación y contacto (nombre, correo y, si nos escribes por WhatsApp, tu número), datos de tu uso de la plataforma (avance en los contenidos) y los datos de salud y alimentación que nos entregas voluntariamente en la ficha de ingreso y en las consultas. Los datos de tu tarjeta los procesa Flow; nosotros no los recibimos ni los guardamos.
+                  Se tratan datos de pacientes, de madres, padres o representantes de pacientes menores de edad, de participantes de los programas y de visitantes del sitio web.
+                </p>
+                <Tabla
+                  titulo="Datos que se tratan"
+                  columnas={['Origen', 'Datos', 'Para qué se usan']}
+                  filas={[
+                    ['Agenda', 'Nombre, correo y motivo general de consulta', 'Reservar y coordinar la hora'],
+                    ['Ficha de ingreso y consultas', 'Identificación, contacto, salud, gestación y alimentación', 'Entregar la atención nutricional y llevar la ficha clínica'],
+                    ['Certificado de Fonasa', 'Datos del certificado', 'Aplicar el valor preferencial'],
+                    ['Pagos y boletas', 'Datos de la compra y de la boleta', 'Cobrar y cumplir obligaciones tributarias'],
+                    ['WhatsApp y correo', 'Número o correo y contenido del mensaje', 'Responder y coordinar'],
+                    ['Classroom', 'Correo, nombre, foto si se ingresa con Google, programa habilitado, fecha de habilitación y autorizaciones marcadas', 'Dar acceso al programa'],
+                    ['Promociones', 'Correo', 'Enviar novedades'],
+                    ['Medición de anuncios', 'Página visitada, uso de los botones de pago, agenda y WhatsApp, dirección IP y navegador', 'Saber si los anuncios funcionan'],
+                  ]}
+                />
+                <p>
+                  Los datos los entrega la propia persona o quien la representa. También pueden venir en exámenes o informes que la persona decida compartir. Los datos de la tarjeta los recibe Flow, no KEM Nutrition.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  3. Para qué los usamos
+                  3. Por qué se pueden tratar
                 </h2>
                 <p>
-                  Para darte acceso al programa, prestar las consultas, emitir boletas y comunicarnos contigo sobre los servicios que contrataste. No usamos tus datos para publicidad de terceros. Si lo aceptas, medimos el resultado de nuestros propios anuncios (ver punto 9).
+                  El tratamiento de los datos se rige por la Ley 19.628, sobre protección de la vida privada. La atención de salud y la ficha clínica se rigen por la Ley 20.584 y el Decreto 41 del Ministerio de Salud. Los datos se tratan con la autorización expresa y escrita de la persona. La ficha clínica y las boletas se mantienen, además, porque la ley obliga a llevarlas. Las promociones y la medición de anuncios son voluntarias, y no aceptarlas no afecta la atención ni el acceso a los programas.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  4. Datos de salud
+                  4. Datos de salud y ficha clínica
                 </h2>
                 <p>
-                  Los datos de salud son datos sensibles. Los tratamos solo con tu consentimiento expreso, exclusivamente para tu atención nutricional y bajo confidencialidad profesional.
+                  Los datos de salud son sensibles. Se usan para la atención nutricional de la persona y no para publicidad. KEM Nutrition lleva su propia ficha clínica, tanto en la atención online como en la presencial en Centro Nuup.
+                </p>
+                <p>
+                  La persona puede pedir copia de su ficha. También puede autorizar a otra persona a retirarla mediante un poder notarial simple.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  5. Con quién los compartimos
+                  5. Niños, niñas y adolescentes
                 </h2>
                 <p>
-                  No vendemos ni cedemos tus datos. Para operar usamos proveedores tecnológicos que los tratan por cuenta nuestra: Google (Firebase y Formularios), Flow (pagos), Calendly (agenda), WhatsApp (mensajes), Meta (medición de anuncios, solo si la aceptas), Netlify (alojamiento del sitio) y YouTube (videos). Algunos de ellos almacenan información fuera de Chile.
+                  Para atender a una persona menor de 16 años, la autorización sobre sus datos la entrega su madre, su padre, su representante legal o quien tenga su cuidado personal. Entre los 16 y los 17 años se pide la autorización de la propia persona y también la de una de esas personas adultas. A niños, niñas y adolescentes se les explica la atención de acuerdo con su edad.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  6. Cuánto tiempo los guardamos
+                  6. Quiénes reciben datos
                 </h2>
                 <p>
-                  Mientras mantengas una relación con nosotros y por los plazos que exija la ley.
+                  KEM Nutrition no vende datos personales. Para funcionar usa estos servicios:
                 </p>
-              </section>
-
-              <section className="space-y-2">
-                <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  7. Tus derechos
-                </h2>
+                <Tabla
+                  titulo="Servicios que reciben datos"
+                  columnas={['Servicio', 'Para qué', 'Qué datos recibe']}
+                  filas={[
+                    ['Google', 'Correo, formularios, videollamadas, acceso al Classroom, y tipografías e imágenes del sitio', 'Contacto, ficha de ingreso, cuenta de acceso y datos técnicos de la visita'],
+                    ['Netlify', 'Alojamiento del sitio y del Classroom', 'Datos técnicos de la visita'],
+                    ['Calendly', 'Agenda', 'Nombre, correo y motivo general'],
+                    ['Flow', 'Pagos', 'Datos de la compra y de la tarjeta'],
+                    ['WhatsApp', 'Mensajes', 'Número y contenido del mensaje'],
+                    ['YouTube', 'Videos de los programas', 'Datos técnicos de reproducción'],
+                    ['Meta', 'Medición de anuncios, solo si se acepta', 'Datos indicados en el punto 9'],
+                  ]}
+                />
                 <p>
-                  Puedes pedir acceso, rectificación, eliminación u oposición al tratamiento de tus datos escribiendo a kemnutritioncl@gmail.com. Responderemos dentro de los plazos que establece la normativa chilena de protección de datos personales.
+                  Google, YouTube, Netlify, Calendly, WhatsApp y Meta pueden guardar o procesar datos fuera de Chile, principalmente en Estados Unidos, según sus propios términos de tratamiento de datos. La base de datos del Classroom, que pertenece a Google, está en Alemania.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
+                <h2 className="font-serif text-lg font-semibold text-stone-900">
+                  7. Cuánto tiempo se guardan
+                </h2>
+                <Tabla
+                  titulo="Plazos de conservación"
+                  columnas={['Datos', 'Plazo']}
+                  filas={[
+                    ['Ficha clínica', 'Al menos 15 años desde el último registro'],
+                    ['Boletas electrónicas', 'Seis años'],
+                    ['Reservas sin atención', 'Tres meses'],
+                    ['Mensajes de coordinación', 'Seis meses. Lo que sea importante para la atención pasa a la ficha clínica'],
+                    ['Certificado de Fonasa', 'Hasta aplicar el valor preferencial'],
+                    ['Cuenta del Classroom', 'Mientras dure el acceso y 90 días más'],
+                    ['Correo para promociones', 'Hasta que la persona pida no recibirlas'],
+                    ['Registro de autorizaciones', 'Las de pacientes, junto con la ficha clínica. Las demás, mientras se usen los datos y cinco años más'],
+                  ]}
+                />
+              </section>
+
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
                   8. Seguridad
                 </h2>
                 <p>
-                  Aplicamos medidas razonables para proteger tu información, como acceso con inicio de sesión y permisos restringidos.
+                  El acceso a los datos requiere una cuenta con contraseña y verificación en dos pasos. La única persona que accede a la ficha clínica es la nutricionista tratante. Ningún sistema es infalible. Si alguien detecta un problema de seguridad, puede avisar a kemnutritioncl@gmail.com.
                 </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  9. Cookies, medición y almacenamiento local
+                  9. Medición de anuncios y datos en el dispositivo
                 </h2>
                 <p>
-                  El sitio y la plataforma de contenidos usan solo el almacenamiento necesario para funcionar, mantener tu sesión y recordar tu elección.
-                </p>
-                <p>
-                  Solo si aceptas, este sitio usa el píxel de Meta (Facebook e Instagram), que instala cookies publicitarias. Le informa a Meta qué página del sitio visitaste, si viste los planes o si apretaste un botón de pago, agenda o WhatsApp, junto con datos técnicos como tu dirección IP y tu navegador. No le enviamos tu nombre, tu correo ni tus datos de salud. La plataforma de contenidos no usa el píxel.
-                </p>
-                <p>
-                  El cuestionario de KEM Mom funciona solo en tu dispositivo. No guardamos tus respuestas ni las enviamos a Meta o a otros servicios.
+                  El sitio usa el píxel de Meta solo si la persona elige «Aceptar». En ese caso, Meta recibe la visita, el uso de los botones de pago, agenda y WhatsApp, y datos técnicos como la dirección IP y el navegador. KEM Nutrition no le envía el nombre, el correo ni la ficha de la persona. Meta puede relacionar la visita con una cuenta de Facebook o Instagram. La elección se puede cambiar aquí:
                 </p>
                 <p>
                   <button
@@ -135,14 +206,46 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                     Cambiar mi elección
                   </button>
                 </p>
+                <p>
+                  El Classroom no usa el píxel. Las planillas de las guías se imprimen y se llenan a mano, por lo que KEM Nutrition no recibe ni guarda lo que la persona anota en ellas. El navegador solo recuerda la sesión, el nombre, el correo y el avance en los contenidos, y ese avance no se envía a KEM Nutrition. El cuestionario de KEM Mom de la web funciona en el dispositivo y no guarda las respuestas.
+                </p>
               </section>
 
-              <section className="space-y-2">
+              <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  10. Cambios
+                  10. Derechos de las personas
                 </h2>
                 <p>
-                  Si actualizamos esta política, publicaremos la nueva versión en esta página con su fecha.
+                  Cada persona puede pedir, sin costo:
+                </p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Saber qué datos suyos se tratan, de dónde vienen y quién los recibe.</li>
+                  <li>Corregir los que estén errados o incompletos.</li>
+                  <li>Eliminarlos o bloquearlos, salvo los que la ley obliga a conservar.</li>
+                  <li>Dejar de recibir promociones.</li>
+                  <li>Recibir su ficha clínica en un formato digital de uso común.</li>
+                  <li>Retirar por escrito una autorización. El retiro no afecta lo realizado antes.</li>
+                </ul>
+                <p>
+                  La solicitud se envía a kemnutritioncl@gmail.com. KEM Nutrition responde dentro de 2 días hábiles. Si no lo hace o rechaza la solicitud, la persona puede acudir al juez civil, según el artículo 16 de la Ley 19.628.
+                </p>
+              </section>
+
+              <section className="space-y-3">
+                <h2 className="font-serif text-lg font-semibold text-stone-900">
+                  11. Decisiones automatizadas
+                </h2>
+                <p>
+                  KEM Nutrition no toma decisiones automáticas sobre la atención de las personas.
+                </p>
+              </section>
+
+              <section className="space-y-3">
+                <h2 className="font-serif text-lg font-semibold text-stone-900">
+                  12. Cambios
+                </h2>
+                <p>
+                  Los cambios se publican en esta página con su fecha y número de versión. Si se quiere usar los datos para algo nuevo, se pide antes una nueva autorización.
                 </p>
               </section>
             </div>
