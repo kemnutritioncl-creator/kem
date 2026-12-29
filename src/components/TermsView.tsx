@@ -52,7 +52,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   2. Servicios
                 </h2>
                 <p>
-                  KEM Nutrition ofrece KEM Mom, un acompañamiento nutricional, en dos modalidades (Plan Esencial y Plan Completo + Acompañamiento) y la consulta clínica individual, online o presencial. La consulta presencial se realiza en Centro Nuup, Gómez Carreño 252, La Serena, y se coordina por WhatsApp. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
+                  KEM Nutrition ofrece programas de contenido nutricional y la consulta clínica individual, online o presencial. Cada programa indica en su página a quién está dirigido y sus modalidades de compra. La consulta presencial se realiza en Centro Nuup, Gómez Carreño 252, La Serena, y se coordina por WhatsApp. El contenido y alcance de cada servicio es el que se describe en su página al momento de la compra.
                 </p>
               </section>
 
@@ -61,7 +61,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   3. Precios y pago
                 </h2>
                 <p>
-                  Los precios están expresados en pesos chilenos. El pago de KEM Mom y de la consulta online se realiza a través de Flow, con los medios que esa plataforma habilite. La consulta presencial se paga por transferencia bancaria o con tarjeta, mediante un link de pago de Flow que enviamos por WhatsApp al coordinar la hora. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
+                  Los precios están expresados en pesos chilenos. El pago de los programas y de la consulta online se realiza a través de Flow, con los medios que esa plataforma habilite. La consulta presencial se paga por transferencia bancaria o con tarjeta, mediante un link de pago de Flow que enviamos por WhatsApp al coordinar la hora. Las cuotas precio contado dependen de las condiciones de tu tarjeta. Por cada pago se emite la boleta correspondiente. El valor preferente para beneficiarias Fonasa requiere enviar el certificado de afiliación vigente antes del pago.
                 </p>
               </section>
 
@@ -70,7 +70,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   4. Acceso al programa
                 </h2>
                 <p>
-                  Una vez confirmado el pago, habilitamos tu acceso a la plataforma de contenidos con el correo que indicaste, dentro de 2 días hábiles. El acceso es personal e intransferible y dura 12 meses desde su habilitación. Ingresas con tu cuenta de Google o con un enlace que llega a tu correo.
+                  Una vez confirmado el pago, habilitamos tu acceso a la plataforma de contenidos con el correo que indicaste, dentro de 2 días hábiles. El acceso es personal e intransferible y dura 12 meses desde su habilitación. Si compras más de un programa, cada uno tiene su propio plazo. Al terminar, puedes pedir un mes más gratis, una sola vez por programa. Para seguir después de ese mes, debes volver a comprar el programa. Ingresas con tu cuenta de Google o con un enlace que llega a tu correo.
                 </p>
               </section>
 
@@ -106,7 +106,7 @@ export default function TermsView({ setCurrentPage }: TermsViewProps) {
                   8. Propiedad intelectual y uso del material
                 </h2>
                 <p>
-                  Todo el contenido de KEM Mom (láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. Las planillas con botón para imprimir se pueden imprimir para uso personal. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
+                  Todo el contenido de los programas (láminas, videos, guías, planillas y recetarios) es de propiedad de KEM NUTRITION SpA. Es para tu uso personal. No está permitido descargarlo, copiarlo, grabarlo, compartirlo ni distribuirlo. Las planillas con botón para imprimir se pueden imprimir para uso personal. El material lleva una marca de agua con tu correo. El incumplimiento permite suspender el acceso sin devolución.
                 </p>
               </section>
 

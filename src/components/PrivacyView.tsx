@@ -75,7 +75,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   1. Responsable
                 </h2>
                 <p>
-                  KEM NUTRITION SpA, RUT 78.447.702-9, con domicilio en La Serena, Chile, es responsable de los datos personales que se tratan en su sitio web, en sus consultas y en el Classroom. Su representante legal es Katherinne Elgueta Mora. Las consultas y solicitudes se reciben en kemnutritioncl@gmail.com.
+                  KEM NUTRITION SpA, RUT 78.447.702-9, con domicilio en La Serena, Chile, es responsable de los datos personales que se tratan en su sitio web, en sus consultas y en todos sus programas. Su representante legal es Katherinne Elgueta Mora. Las consultas y solicitudes se reciben en kemnutritioncl@gmail.com.
                 </p>
               </section>
 
@@ -91,17 +91,19 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   columnas={['Origen', 'Datos', 'Para qué se usan']}
                   filas={[
                     ['Agenda', 'Nombre, correo y motivo general de consulta', 'Reservar y coordinar la hora'],
-                    ['Ficha de ingreso y consultas', 'Identificación, contacto, salud, gestación y alimentación', 'Entregar la atención nutricional y llevar la ficha clínica'],
+                    ['Ficha de ingreso y consultas, online y presenciales', 'Identificación, contacto, salud, alimentación y, según el caso, gestación o crecimiento', 'Entregar la atención nutricional y llevar la ficha clínica'],
                     ['Certificado de Fonasa', 'Datos del certificado', 'Aplicar el valor preferencial'],
-                    ['Pagos y boletas', 'Datos de la compra y de la boleta', 'Cobrar y cumplir obligaciones tributarias'],
-                    ['WhatsApp y correo', 'Número o correo y contenido del mensaje', 'Responder y coordinar'],
+                    ['Pagos y boletas', 'Datos de la compra, de la transferencia y de la boleta', 'Cobrar y cumplir obligaciones tributarias'],
+                    ['WhatsApp, Instagram y correo', 'Número, usuario o correo y contenido del mensaje', 'Responder y coordinar'],
                     ['Classroom', 'Correo, nombre, foto si se ingresa con Google, programa habilitado, fecha de habilitación y autorizaciones marcadas', 'Dar acceso al programa'],
+                    ['Inscripción a programas', 'Antecedentes que el programa pida para inscribirse o para emitir una constancia', 'Comprobar los requisitos y emitir la constancia'],
+                    ['Testimonios', 'Iniciales, etapa y comentario', 'Publicarlos en el sitio, solo con autorización'],
                     ['Promociones', 'Correo', 'Enviar novedades'],
                     ['Medición de anuncios', 'Página visitada, uso de los botones de pago, agenda y WhatsApp, dirección IP y navegador', 'Saber si los anuncios funcionan'],
                   ]}
                 />
                 <p>
-                  Los datos los entrega la propia persona o quien la representa. También pueden venir en exámenes o informes que la persona decida compartir. Los datos de la tarjeta los recibe Flow, no KEM Nutrition.
+                  Los datos los entrega la propia persona o quien la representa. También pueden venir en exámenes o informes que la persona decida compartir. Los datos de la tarjeta los recibe Flow, no KEM Nutrition. Quien compra un programa sin consultas no completa la ficha de ingreso. Si en un programa se comenta el caso de otra persona, debe hacerse sin datos que permitan identificarla.
                 </p>
               </section>
 
@@ -119,7 +121,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   4. Datos de salud y ficha clínica
                 </h2>
                 <p>
-                  Los datos de salud son sensibles. Se usan para la atención nutricional de la persona y no para publicidad. KEM Nutrition lleva su propia ficha clínica, tanto en la atención online como en la presencial en Centro Nuup.
+                  Los datos de salud son sensibles. Se usan para la atención nutricional de la persona y no para publicidad. Un testimonio se publica solo si la persona lo autoriza. KEM Nutrition lleva su propia ficha clínica, tanto en la atención online como en la presencial en Centro Nuup.
                 </p>
                 <p>
                   La persona puede pedir copia de su ficha. También puede autorizar a otra persona a retirarla mediante un poder notarial simple.
@@ -150,13 +152,15 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                     ['Netlify', 'Alojamiento del sitio y del Classroom', 'Datos técnicos de la visita'],
                     ['Calendly', 'Agenda', 'Nombre, correo y motivo general'],
                     ['Flow', 'Pagos', 'Datos de la compra y de la tarjeta'],
-                    ['WhatsApp', 'Mensajes', 'Número y contenido del mensaje'],
+                    ['Global66', 'Transferencias', 'Nombre, RUT y monto de la transferencia'],
+                    ['Servicio de Impuestos Internos', 'Boletas', 'Datos de la boleta'],
+                    ['WhatsApp e Instagram', 'Mensajes', 'Número o usuario y contenido del mensaje'],
                     ['YouTube', 'Videos de los programas', 'Datos técnicos de reproducción'],
                     ['Meta', 'Medición de anuncios, solo si se acepta', 'Datos indicados en el punto 9'],
                   ]}
                 />
                 <p>
-                  Google, YouTube, Netlify, Calendly, WhatsApp y Meta pueden guardar o procesar datos fuera de Chile, principalmente en Estados Unidos, según sus propios términos de tratamiento de datos. La base de datos del Classroom, que pertenece a Google, está en Alemania.
+                  Google, YouTube, Netlify, Calendly, WhatsApp, Instagram y Meta pueden guardar o procesar datos fuera de Chile, principalmente en Estados Unidos, según sus propios términos de tratamiento de datos. La base de datos del Classroom, que pertenece a Google, está en Alemania.
                 </p>
               </section>
 
@@ -174,6 +178,8 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                     ['Mensajes de coordinación', 'Seis meses. Lo que sea importante para la atención pasa a la ficha clínica'],
                     ['Certificado de Fonasa', 'Hasta aplicar el valor preferencial'],
                     ['Cuenta del Classroom', 'Mientras dure el acceso y 90 días más'],
+                    ['Antecedentes de inscripción', 'Hasta comprobar los requisitos. El registro de las constancias, cinco años'],
+                    ['Testimonios', 'Hasta que la persona pida retirarlos'],
                     ['Correo para promociones', 'Hasta que la persona pida no recibirlas'],
                     ['Registro de autorizaciones', 'Las de pacientes, junto con la ficha clínica. Las demás, mientras se usen los datos y cinco años más'],
                   ]}
@@ -185,7 +191,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   8. Seguridad
                 </h2>
                 <p>
-                  El acceso a los datos requiere una cuenta con contraseña y verificación en dos pasos. La única persona que accede a la ficha clínica es la nutricionista tratante. Ningún sistema es infalible. Si alguien detecta un problema de seguridad, puede avisar a kemnutritioncl@gmail.com.
+                  Las fichas clínicas se llevan en papel y se guardan en un lugar seguro. El acceso a los datos digitales requiere una cuenta con contraseña y verificación en dos pasos. La única persona que accede a la ficha clínica es la nutricionista tratante. Ningún sistema es infalible. Si alguien detecta un problema de seguridad, puede avisar a kemnutritioncl@gmail.com.
                 </p>
               </section>
 
@@ -223,7 +229,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
                   <li>Corregir los que estén errados o incompletos.</li>
                   <li>Eliminarlos o bloquearlos, salvo los que la ley obliga a conservar.</li>
                   <li>Dejar de recibir promociones.</li>
-                  <li>Recibir su ficha clínica en un formato digital de uso común.</li>
+                  <li>Recibir copia de su ficha clínica.</li>
                   <li>Retirar por escrito una autorización. El retiro no afecta lo realizado antes.</li>
                 </ul>
                 <p>
@@ -233,16 +239,7 @@ export default function PrivacyView({ setCurrentPage }: PrivacyViewProps) {
 
               <section className="space-y-3">
                 <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  11. Decisiones automatizadas
-                </h2>
-                <p>
-                  KEM Nutrition no toma decisiones automáticas sobre la atención de las personas.
-                </p>
-              </section>
-
-              <section className="space-y-3">
-                <h2 className="font-serif text-lg font-semibold text-stone-900">
-                  12. Cambios
+                  11. Cambios
                 </h2>
                 <p>
                   Los cambios se publican en esta página con su fecha y número de versión. Si se quiere usar los datos para algo nuevo, se pide antes una nueva autorización.
