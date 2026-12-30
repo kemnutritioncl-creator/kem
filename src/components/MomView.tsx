@@ -471,7 +471,7 @@ export default function MomView({ urls, priceEsencial, priceAcompañamiento, pri
 
                 <div className="bg-[#6FA987]/10 p-4 rounded-xl space-y-1">
                   <p className="text-sm font-bold text-carbon-title">¿Sale a cuenta?</p>
-                  <p className="text-xs text-stone-700 leading-relaxed">3 consultas online sueltas suman $105.000 ($90.000 con Fonasa). El Plan Completo + Acompañamiento incluye esas 3 sesiones, más 12 meses de material y 3 meses de respuestas a tus dudas por correo.</p>
+                  <p className="text-xs text-stone-700 leading-relaxed">El Plan Esencial más 3 consultas online sueltas suma $202.000 ($187.000 con Fonasa). Este plan incluye lo mismo por $179.880: son $22.120 menos ($7.120 con Fonasa). Además, resuelvo tus dudas por correo durante 3 meses.</p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-stone-600 leading-relaxed font-sans text-left">

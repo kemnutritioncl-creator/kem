@@ -19,7 +19,7 @@ const MODULOS: Record<number, { titulo: string; texto: string }> = {
   2: { titulo: 'Primer trimestre: los primeros cambios', texto: 'Náuseas, cansancio y cómo comer con seguridad en las primeras semanas.' },
   3: { titulo: 'Alimentación y nutrición en la gestación', texto: 'Cuánto y qué comer, qué nutrientes necesitas y cómo armar tu plato.' },
   4: { titulo: 'Situaciones frecuentes durante la gestación', texto: 'Acidez, estreñimiento, hinchazón y antojos, con medidas prácticas para el día a día.' },
-  5: { titulo: 'Carbohidratos y salud metabólica', texto: 'En este módulo vemos cómo equilibrar los carbohidratos en el embarazo, leer etiquetas y armar tu plato.' },
+  5: { titulo: 'Carbohidratos y salud metabólica', texto: 'En esta etapa vemos cómo equilibrar los carbohidratos en el embarazo, leer etiquetas y armar tu plato.' },
   6: { titulo: 'Preparándome para el nacimiento y la lactancia', texto: 'La recta final, el calostro y las primeras tomas.' },
   7: { titulo: 'Nutrición integral en el posparto', texto: 'Cómo recuperarte y reponer reservas después del parto, a tu ritmo.' },
   8: { titulo: 'Lactancia y bienestar de la madre', texto: 'Cómo comer durante la lactancia, la producción de leche y los mitos más comunes.' },
@@ -183,7 +183,7 @@ export default function CuestionarioMom() {
     <div className={`rounded-2xl p-5 text-left space-y-1.5 ${etiqueta === 'Parte por aquí' ? 'bg-naranja/10' : 'bg-violeta/5'}`}>
       <p className="text-xs font-bold text-stone-600">{etiqueta}</p>
       <p className="font-serif text-lg font-bold text-carbon-title leading-snug">
-        Módulo {n}. {MODULOS[n].titulo}
+        Etapa {n}. {MODULOS[n].titulo}
       </p>
       <p className="text-sm text-stone-600 leading-relaxed">{MODULOS[n].texto}</p>
     </div>
@@ -299,7 +299,7 @@ export default function CuestionarioMom() {
               {mayuscula(`${saludo}mira con calma`)}
             </h3>
             <p className="text-base text-stone-600 leading-relaxed">
-              KEM Mom incluye 8 módulos, desde antes del embarazo hasta la lactancia. Si quieres conocer cómo trabajo, parte por la guía gratuita de suplementos.
+              KEM Mom incluye 8 etapas, desde antes del embarazo hasta la lactancia. Si quieres conocer cómo trabajo, parte por la guía gratuita de suplementos.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <button type="button" onClick={() => setVerGuia(true)} className={btnPrincipal}>
@@ -325,7 +325,7 @@ export default function CuestionarioMom() {
             {recomendado && modulo(recomendado, 'También te recomiendo')}
 
             <p className="text-sm text-carbon-title leading-relaxed text-center">
-              <strong>KEM Mom incluye los 8 módulos.</strong> No se compran por separado: con cualquiera de los dos planes los tienes todos por 12 meses.
+              <strong>KEM Mom incluye las 8 etapas.</strong> No se compran por separado: con cualquiera de los dos planes las tienes todas por 12 meses.
             </p>
 
             <div className="rounded-3xl border-2 border-naranja p-6 text-center space-y-3">

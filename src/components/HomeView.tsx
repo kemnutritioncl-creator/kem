@@ -1,4 +1,4 @@
-import { IMG_CONGRESO } from '../images';
+import { IMG_SOBRE_MI, IMG_MAGISTER } from '../images';
 import { LOGO_MOM, LOGO_PEDIATRIC, LOGO_ADULT } from '../logos';
 
 const LINE_LOGOS: Record<string, string> = {
@@ -232,12 +232,12 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
               {/* Main Heading */}
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.12] text-carbon-title font-semibold tracking-tight">
-                KEM Nutrition
+                Nutrición clínica para tu embarazo, tu hijo o hija y tu salud
               </h1>
 
               {/* Subheading */}
               <p className="text-base sm:text-lg text-carbon-body leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                Nutrición clínica por etapas de la vida, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile).
+                Atención online y presencial en La Serena, con respaldo científico y cercanía. Katherinne Elgueta Mora, nutricionista, magíster en Nutrición y Alimentos, mención Nutrición Clínica (INTA, Universidad de Chile).
               </p>
 
               {/* Main CTA */}
@@ -326,9 +326,9 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             {/* Left Photo representation */}
             <div className="lg:col-span-5 flex justify-center order-last lg:order-first animate-fade-in">
               <img
-                src={IMG_CONGRESO}
-                alt="Katherinne Elgueta Mora junto a su póster en un congreso"
-                width="1050" height="1400" loading="lazy"
+                src={IMG_SOBRE_MI}
+                alt="Katherinne Elgueta Mora, nutricionista"
+                width="1000" height="748" loading="lazy"
                 className="w-full max-w-sm h-auto rounded-3xl"
               />
             </div>
@@ -345,7 +345,14 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
               <div className="pt-4 border-t border-stone-200">
                 <h5 className="text-xs font-bold text-carbon-title tracking-wide mb-2">Formación</h5>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-stone-600">
+                <div className="flex items-center gap-5">
+                <img
+                  src={IMG_MAGISTER}
+                  alt="Galvano del INTA, Universidad de Chile: Katherinne Elgueta Mora, magíster en Nutrición y Alimentos, mención Nutrición Clínica, 2020"
+                  width="365" height="487" loading="lazy"
+                  className="w-28 sm:w-36 h-auto rounded-2xl shrink-0"
+                />
+                <ul className="space-y-2 text-xs text-stone-600">
                   <li className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Nutricionista, licenciada en Nutrición y Dietética.
                   </li>
@@ -353,6 +360,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                     <Check className="w-3.5 h-3.5 text-verde shrink-0" /> Magíster en Nutrición y Alimentos, mención Nutrición Clínica, INTA, Universidad de Chile.
                   </li>
                 </ul>
+                </div>
               </div>
             </div>
           </div>

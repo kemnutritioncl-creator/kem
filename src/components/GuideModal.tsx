@@ -605,7 +605,7 @@ https://kemnutritionacademy.com/`;
                   <span className="font-mono font-bold text-rose-600 text-[11px]">04</span>
                   <h4 className="font-serif font-bold text-stone-900 text-sm">Vitamina A en dosis altas</h4>
                   <p className="text-stone-600 font-light leading-relaxed">
-                    El retinol sobre 3.000 µg al día es <strong>teratogénico</strong> (causa malformaciones). Revisa que tu multivitamínico no la traiga en exceso y evita hígado más de 1 vez por semana.
+                    El retinol sobre 3.000 µg al día es <strong>teratogénico</strong> (causa malformaciones). Revisa que tu multivitamínico no la traiga en exceso. Durante el embarazo, evita el hígado y sus derivados, como el paté.
                   </p>
                 </div>
 

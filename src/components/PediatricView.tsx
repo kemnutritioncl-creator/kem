@@ -1,3 +1,4 @@
+import { IMG_PAPILLA } from '../images';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -84,8 +85,8 @@ export default function PediatricView() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-md aspect-4/3 rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-stone-100">
                 <img
-                  src="/img/pediatric-hero.webp"
-                  alt="Conversación tranquila en consulta entre una nutricionista vista de espalda y un padre con su hijo en un espacio cálido"
+                  src={IMG_PAPILLA}
+                  alt="Ingredientes para preparar una papilla: verduras, arroz, papa y carne en pocillos, con jarro medidor y pesa de cocina"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
