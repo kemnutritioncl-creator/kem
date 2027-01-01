@@ -6,6 +6,7 @@
 import React from 'react';
 import {
   PRICES,
+  PRECIO_CONSULTA_FONASA,
   CALENDLY_URL,
   CONSULTA_ONLINE_PAGO_URL,
   PRECIO_CONSULTA_PRESENCIAL,
@@ -77,10 +78,18 @@ export default function ConsultationOptions({
             <p className={`font-serif font-extrabold text-[#2D3142] ${compact ? 'text-lg' : 'text-2xl'}`}>
               ${PRICES.consulta}
             </p>
-            <p className={`${compact ? 'text-[11px]' : 'text-xs'} text-stone-600 leading-snug`}>
-              Valor Fonasa: consúltalo al agendar.
+            <p className={`${compact ? 'text-xs' : 'text-sm'} text-stone-600 leading-snug`}>
+              Fonasa: ${PRECIO_CONSULTA_FONASA}, enviando el certificado de afiliación antes de pagar.
             </p>
           </div>
+
+          {showOnlineAgenda && (
+            <ol className={`list-decimal pl-5 pt-2 space-y-1.5 text-stone-700 leading-snug ${compact ? 'text-xs' : 'text-sm'}`}>
+              <li>Elige tu día y hora.</li>
+              <li>Paga por Flow. Tu hora queda confirmada solo con el pago.</li>
+              <li>Recibes en tu correo la boleta y el link de Google Meet.</li>
+            </ol>
+          )}
         </div>
 
         <div className="flex flex-col gap-2 pt-1 mt-auto">
@@ -89,9 +98,9 @@ export default function ConsultationOptions({
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${baseActionBtnClass} text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300`}
+              className={`${baseActionBtnClass} ${accentBtnClass}`}
             >
-              <span>1. Agendar online</span>
+              <span>Agendar consulta online</span>
             </a>
           )}
 
@@ -100,9 +109,11 @@ export default function ConsultationOptions({
               href={CONSULTA_ONLINE_PAGO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${baseActionBtnClass} ${accentBtnClass}`}
+              className={`${baseActionBtnClass} ${
+                showOnlineAgenda ? 'text-carbon-title bg-white hover:bg-stone-50 border border-stone-300' : accentBtnClass
+              }`}
             >
-              {showOnlineAgenda ? '2. Pagar consulta online' : 'Pagar consulta online'}
+              {showOnlineAgenda ? 'Ya agendé, quiero pagar' : 'Pagar consulta online'}
             </a>
           ) : (
             <button
@@ -151,6 +162,9 @@ export default function ConsultationOptions({
             </p>
             <p className={`${compact ? 'text-[11px]' : 'text-xs'} text-stone-500 leading-snug`}>
               Desde enero de 2027, fechas por confirmar
+            </p>
+            <p className={`${compact ? 'text-xs' : 'text-sm'} text-stone-700 leading-snug`}>
+              Se coordina por WhatsApp y se paga por transferencia o con tarjeta, con un link de Flow.
             </p>
             <a
               href={LUGAR_PRESENCIAL.instagram}

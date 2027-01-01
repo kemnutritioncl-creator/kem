@@ -12,8 +12,8 @@ const LINE_LOGOS: Record<string, string> = {
  */
 import React, { useState, useEffect } from 'react';
 import { PageId, CheckoutUrls, KemLine, KemLineColor } from '../types';
-import { CALENDLY_URL, SHOW_KEM_PRO } from '../config';
-import { generalFaqs, KEM_LINES } from '../data';
+import { CALENDLY_URL, SHOW_KEM_PRO, TEXTO_AGENDAR_ONLINE } from '../config';
+import { generalFaqs, KEM_LINES, MOM_TESTIMONIOS } from '../data';
 import GuideModal from './GuideModal';
 import ConsultationOptions from './ConsultationOptions';
 import {
@@ -118,7 +118,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
     return (
       <div
         key={line.id}
-        className={`scroll-mt-28 h-full ${line.id === 'kem-adult' && !SHOW_KEM_PRO ? 'md:col-span-2' : ''} bg-white rounded-[32px] border border-stone-200/60 ${style.borderHover} p-6 lg:p-10 shadow-lg transition-all relative overflow-hidden flex flex-col justify-between`}
+        className={`scroll-mt-28 h-full bg-white rounded-[32px] border border-stone-200/60 ${style.borderHover} p-6 lg:p-10 shadow-lg transition-all relative overflow-hidden flex flex-col justify-between`}
         id={`line-card-${line.id}`}
       >
         <div className={`absolute right-0 top-0 w-64 h-64 ${style.glow} rounded-full blur-3xl pointer-events-none`} />
@@ -170,16 +170,10 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
           <p className="text-base text-stone-600 leading-relaxed font-light">
             {line.texto}
           </p>
-
-          {line.id === 'kem-adult' && (
-            <div className="pt-2">
-              <ConsultationOptions compact />
-            </div>
-          )}
         </div>
 
-        {(line.pagina || (line.muestraAgenda && line.id !== 'kem-adult')) && (
-          <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:gap-3 relative z-10">
+        {(line.pagina || line.muestraAgenda) && (
+          <div className="pt-8 flex flex-col items-stretch gap-2.5 relative z-10">
             {line.pagina && (
               <button
                 onClick={() => {
@@ -194,11 +188,13 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
               </button>
             )}
 
-            {line.muestraAgenda && line.id !== 'kem-adult' && (
+            {line.muestraAgenda && (
               <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#consultas"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('consultas')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className={
                   line.pagina
                     ? 'h-12 px-3.5 lg:px-5 rounded-full text-[11px] xl:text-xs font-bold tracking-wide text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs inline-flex items-center justify-center gap-1.5 lg:gap-2 whitespace-nowrap'
@@ -249,7 +245,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#2D3142] hover:bg-[#1a1c27] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 group"
                   id="hero-agenda-btn"
                 >
-                  <span>Agenda aquí</span>
+                  <span>{TEXTO_AGENDAR_ONLINE}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a
@@ -304,8 +300,40 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div className={`grid grid-cols-1 ${SHOW_KEM_PRO ? 'md:grid-cols-2' : 'lg:grid-cols-3'} gap-8 items-stretch`}>
             {KEM_LINES.map((line) => renderLineCard(line))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2b. Consultas, comunes a todas las líneas */}
+      <section className="scroll-mt-24 py-12 sm:py-20 bg-white border-t border-stone-100" id="consultas">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-3">
+            <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight">
+              Consulta online o presencial
+            </h2>
+            <p className="text-base text-stone-600">
+              Para embarazo, niñas y niños, y personas adultas. El valor es el mismo en todas las líneas.
+            </p>
+          </div>
+          <ConsultationOptions />
+        </div>
+      </section>
+
+      {/* 2c. Testimonios */}
+      <section className="py-12 sm:py-16 bg-bg-warm/40 border-t border-stone-100" id="testimonios-inicio">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <h2 className="font-serif text-3xl sm:text-4xl text-carbon-title font-semibold tracking-tight text-center">
+            Lo que dicen
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {MOM_TESTIMONIOS.map((t) => (
+              <figure key={t.firma} className="h-full rounded-2xl border border-stone-200/70 bg-white p-6 sm:p-8 flex flex-col justify-between gap-4">
+                <blockquote className="font-serif text-lg text-stone-700 leading-relaxed">“{t.texto}”</blockquote>
+                <figcaption className="text-sm text-stone-500">{t.firma}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

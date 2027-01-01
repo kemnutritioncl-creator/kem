@@ -13,6 +13,9 @@ export const PRICES = {
   consulta: '35.000',
 } as const;
 
+export const TEXTO_AGENDAR_ONLINE = `Agendar consulta online, $${PRICES.consulta}`;
+export const PRECIO_CONSULTA_FONASA = '30.000';
+
 export const CALENDLY_URL = 'https://calendly.com/kemnutritioncl/30min';
 
 export const WHATSAPP_NUMBER = '56950732765';

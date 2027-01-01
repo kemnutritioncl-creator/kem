@@ -176,6 +176,10 @@ export const MOM_TESTIMONIOS = [
   {
     texto: "Agradecerle por la información que me envió al correo. Estoy tratando de adecuarme a lo que me envió, paso a paso.",
     firma: "E. R., paciente en gestación"
+  },
+  {
+    texto: "He revisado según las semanas en las que estoy y siento que me ha ayudado, ya que no tenía tanta información y en el sistema público no siempre dan todo lo que una quiere saber. El otro día hice una receta y me quedó muy rico.",
+    firma: "C. S., en gestación"
   }
 ];
 
@@ -190,7 +194,7 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     question: "¿Cómo puedo agendar una consulta?",
-    answer: "Para la consulta online, elige tu hora con el botón Agenda aquí. La consulta presencial es en Centro Nuup, en La Serena, y se coordina por WhatsApp."
+    answer: "Para la consulta online, primero elige tu día y hora con el botón Agendar consulta online y después paga por Flow. Tu hora queda confirmada solo con el pago. La consulta presencial es en Centro Nuup, en La Serena, y se coordina por WhatsApp."
   },
   {
     question: "¿Qué métodos de pago están disponibles?",

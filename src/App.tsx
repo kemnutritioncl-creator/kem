@@ -216,7 +216,7 @@ export default function App() {
           aria-label="WhatsApp"
           title="WhatsApp"
           id="floating-whatsapp-btn"
-          className="fixed bottom-[96px] right-1 md:right-5 z-50 w-10 h-10 md:w-14 md:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white shadow-lg hover:shadow-xl transition-all flex items-center justify-center hover:scale-105 active:scale-95"
+          className="fixed bottom-[152px] md:bottom-[96px] right-1 md:right-5 z-50 w-10 h-10 md:w-14 md:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white shadow-lg hover:shadow-xl transition-all flex items-center justify-center hover:scale-105 active:scale-95"
         >
           <MessageCircle className="w-5 h-5 md:w-7 md:h-7" />
         </a>

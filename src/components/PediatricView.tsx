@@ -5,7 +5,7 @@ import { IMG_PAPILLA } from '../images';
  */
 
 import React, { useEffect } from 'react';
-import { CALENDLY_URL } from '../config';
+import { CALENDLY_URL, TEXTO_AGENDAR_ONLINE } from '../config';
 import { LOGO_PEDIATRIC } from '../logos';
 import ConsultationOptions from './ConsultationOptions';
 import {
@@ -69,7 +69,7 @@ export default function PediatricView() {
                   className="w-full sm:w-auto text-center px-8 py-4 rounded-full bg-[#5DA88C] hover:bg-[#4B8E74] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2"
                   id="pediatric-hero-agenda"
                 >
-                  <span>Agenda aquí</span>
+                  <span>{TEXTO_AGENDAR_ONLINE}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
@@ -256,7 +256,7 @@ export default function PediatricView() {
               className="px-8 py-4 rounded-full bg-[#5DA88C] hover:bg-[#4B8E74] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all inline-flex gap-2 items-center cursor-pointer"
               id="pediatric-footer-agenda"
             >
-              <span>Agenda aquí</span>
+              <span>{TEXTO_AGENDAR_ONLINE}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

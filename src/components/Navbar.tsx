@@ -132,7 +132,7 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               className="px-4 py-2.5 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
               id="nav-agenda-btn"
             >
-              <span>Agenda aquí</span>
+              <span>Agendar online</span>
             </a>
           </div>
 
@@ -199,7 +199,7 @@ export default function Navbar({ currentPage, setCurrentPage, onScrollToTeacher 
               className="w-full text-center py-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2 hover:bg-emerald-100 transition-colors"
               id="mobile-nav-agenda"
             >
-              <span>Agenda aquí</span>
+              <span>Agendar online</span>
             </a>
           </div>
         </div>

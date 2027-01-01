@@ -32,10 +32,10 @@ export default function ConsentBanner({ setCurrentPage }: { setCurrentPage: (pag
       role="region"
       aria-label="Aviso de medición"
       id="consent-banner"
-      className="fixed bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-[60] bg-white rounded-2xl border border-stone-200 shadow-xl p-4 space-y-3 font-sans"
+      className="fixed bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-[60] bg-white rounded-2xl border border-stone-200 shadow-xl p-3 space-y-2 font-sans"
     >
-      <p className="text-xs text-stone-600 leading-relaxed">
-        Si la persona acepta, este sitio usa el píxel de Meta para saber si los anuncios funcionan. Meta recibe la visita, los botones usados y datos técnicos. KEM Nutrition no le envía su ficha, su nombre ni su correo.{' '}
+      <p className="text-xs text-stone-600 leading-snug">
+        ¿Aceptas el píxel de Meta para medir nuestros anuncios? Recibe tu visita, los botones que usas y datos técnicos, no tu ficha, nombre ni correo.{' '}
         <button
           type="button"
           onClick={() => {
